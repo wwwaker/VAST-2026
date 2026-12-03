@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>MC1 · 危机故事线 | Shadow-Ribbon</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1a20'/%3E%3Cpath d='M6 21c5-12 14 8 20-8' stroke='%239befd7' fill='none' stroke-width='2'/%3E%3Ccircle cx='25' cy='13' r='2.5' fill='%23ff5362'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="./styles.css"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">✦</span>
+          <div>
+            <h1>MC1 · 危机故事线</h1>
+            <p>Shadow-Ribbon · 912 messages · 7 agents</p>
+          </div>
+        </div>
+        <div
+          class="toolbar"
+          role="toolbar"
+          aria-label="故事线工具"
+        >
+          <button
+            id="toggle-arcs"
+            class="tool-button"
+            type="button"
+            aria-pressed="true"
+          >
+            <span class="tool-icon">↔</span>
+            回复 / 逆时弧线
+          </button>
+          <div
+            class="segmented"
+            role="group"
+            aria-label="时间范围"
+          >
+            <button
+              type="button"
+              data-view="global"
+              class="is-active"
+            >
+              全局
+            </button>
+            <button
+              type="button"
+              data-view="crisis"
+            >
+              6/5 危机日
+            </button>
+          </div>
+          <button
+            id="reset-highlight"
+            class="tool-button"
+            type="button"
+          >
+            重置高亮
+          </button>
+        </div>
+      </header>
+      <main
+        id="chart-shell"
+        aria-label="MC1 危机故事线图"
+      >
+        <svg
+          id="chart"
+          role="img"
+          aria-label="MC1 带影子轨的危机故事线图"
+        ></svg>
+        <div
+          id="hover-card"
+          class="hover-card"
+          hidden
+        ></div>
+        <div
+          id="popover"
+          class="parallel-card"
+          hidden
+          role="dialog"
+          aria-modal="false"
+          aria-label="内部状态与公开正文对读"
+        ></div>
+      </main>
+    </div>
+    <script src="./vendor/d3.min.js"></script>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
