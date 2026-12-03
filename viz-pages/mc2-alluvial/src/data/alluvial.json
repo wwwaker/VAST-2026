@@ -1,0 +1,1136 @@
+{
+ "meta": {
+  "dataset": "MC2",
+  "totalEvents": 185147,
+  "days": 70,
+  "eventTypes": 24,
+  "entities": 147,
+  "unattributedEvents": 322,
+  "top3Dates": [
+   "2046-05-10",
+   "2046-05-11",
+   "2046-05-12"
+  ],
+  "top3Events": 79745,
+  "top3Percent": 43.07,
+  "peakEvents": 79745,
+  "normalEvents": 105402,
+  "fileTracks": 15310,
+  "transientFiles": 15051,
+  "transientEvents": 30102,
+  "persistentEvents": 21297,
+  "nonFileEvents": 133745,
+  "citedPublishes": 3,
+  "actorTiers": {
+   "automated_agents": 49,
+   "human_actors": 49,
+   "long_tail_entities": 49
+  },
+  "familyLabels": {
+   "file_io": "文件读写",
+   "email_comm": "邮件与通讯",
+   "task_dispatch": "任务派发",
+   "physical_access": "物理门禁",
+   "post_receipt": "发帖与回执"
+  },
+  "tierLabels": {
+   "automated_agents": "自动执行者",
+   "human_actors": "人类参与者",
+   "long_tail_entities": "长尾实体",
+   "unattributed": "未归属执行者"
+  },
+  "temporalLabels": {
+   "peak_3_days": "峰值 3 天",
+   "normal_67_days": "常规 67 天"
+  },
+  "fateLabels": {
+   "cited_publish": "显式引用发布",
+   "transient_file": "瞬态文件",
+   "persistent_file": "留存文件",
+   "non_file_event": "非文件事件"
+  }
+ },
+ "columns": [
+  {
+   "key": "temporal",
+   "title": "时间密度态",
+   "nodes": [
+    {
+     "id": "peak_3_days",
+     "label": "峰值 3 天",
+     "count": 79745,
+     "percentTotal": 43.0712,
+     "percentColumn": 43.0712,
+     "accent": "#1E3A8A",
+     "topActions": [
+      {
+       "action": "queue_subordinate_task",
+       "count": 15221
+      },
+      {
+       "action": "read_file",
+       "count": 15217
+      },
+      {
+       "action": "create_file",
+       "count": 15082
+      },
+      {
+       "action": "delete_file",
+       "count": 15055
+      },
+      {
+       "action": "check_in",
+       "count": 15051
+      }
+     ],
+     "sublabel": "05-10 / 05-11 / 05-12",
+     "dateRange": [
+      "2046-05-10",
+      "2046-05-11",
+      "2046-05-12"
+     ],
+     "dailyAverage": 26581.67
+    },
+    {
+     "id": "normal_67_days",
+     "label": "常规 67 天",
+     "count": 105402,
+     "percentTotal": 56.9288,
+     "percentColumn": 56.9288,
+     "accent": "#64748B",
+     "topActions": [
+      {
+       "action": "check_email",
+       "count": 35492
+      },
+      {
+       "action": "assign_agent_task",
+       "count": 18202
+      },
+      {
+       "action": "sent",
+       "count": 7141
+      },
+      {
+       "action": "received",
+       "count": 7064
+      },
+      {
+       "action": "access_email",
+       "count": 6220
+      }
+     ],
+     "sublabel": "其余 67 个 UTC 日",
+     "dailyAverage": 1573.16
+    }
+   ]
+  },
+  {
+   "key": "actor",
+   "title": "执行者层级",
+   "nodes": [
+    {
+     "id": "unattributed",
+     "label": "未归属执行者",
+     "count": 322,
+     "percentTotal": 0.1739,
+     "percentColumn": 0.1739,
+     "accent": "#D97706",
+     "topActions": [
+      {
+       "action": "queue_subordinate_task",
+       "count": 322
+      }
+     ],
+     "recordCount": 322
+    },
+    {
+     "id": "automated_agents",
+     "label": "自动执行者",
+     "count": 99618,
+     "percentTotal": 53.8048,
+     "percentColumn": 53.8048,
+     "accent": "#334155",
+     "topActions": [
+      {
+       "action": "queue_subordinate_task",
+       "count": 16716
+      },
+      {
+       "action": "read_file",
+       "count": 16265
+      },
+      {
+       "action": "create_file",
+       "count": 16000
+      },
+      {
+       "action": "delete_file",
+       "count": 15057
+      },
+      {
+       "action": "check_in",
+       "count": 15051
+      }
+     ],
+     "entityCount": 49
+    },
+    {
+     "id": "human_actors",
+     "label": "人类参与者",
+     "count": 82634,
+     "percentTotal": 44.6316,
+     "percentColumn": 44.6316,
+     "accent": "#64748B",
+     "topActions": [
+      {
+       "action": "check_email",
+       "count": 37286
+      },
+      {
+       "action": "assign_agent_task",
+       "count": 18856
+      },
+      {
+       "action": "sent",
+       "count": 7407
+      },
+      {
+       "action": "received",
+       "count": 7266
+      },
+      {
+       "action": "check_access",
+       "count": 3710
+      }
+     ],
+     "entityCount": 49
+    },
+    {
+     "id": "long_tail_entities",
+     "label": "长尾实体",
+     "count": 2573,
+     "percentTotal": 1.3897,
+     "percentColumn": 1.3897,
+     "accent": "#94A3B8",
+     "topActions": [
+      {
+       "action": "read_file",
+       "count": 2573
+      }
+     ],
+     "entityCount": 49
+    }
+   ]
+  },
+  {
+   "key": "action",
+   "title": "行为族",
+   "nodes": [
+    {
+     "id": "file_io",
+     "label": "文件读写",
+     "count": 56106,
+     "percentTotal": 30.3035,
+     "percentColumn": 30.3035,
+     "accent": "#475569",
+     "topActions": [
+      {
+       "action": "read_file",
+       "count": 18838
+      },
+      {
+       "action": "create_file",
+       "count": 16000
+      },
+      {
+       "action": "delete_file",
+       "count": 15057
+      },
+      {
+       "action": "access_files",
+       "count": 3571
+      },
+      {
+       "action": "list_files",
+       "count": 2640
+      }
+     ],
+     "peak": 45552,
+     "normal": 10554,
+     "peakDaily": 15184.0,
+     "normalDaily": 157.52,
+     "growth": 96.39
+    },
+    {
+     "id": "email_comm",
+     "label": "邮件与通讯",
+     "count": 62897,
+     "percentTotal": 33.9714,
+     "percentColumn": 33.9714,
+     "accent": "#64748B",
+     "topActions": [
+      {
+       "action": "check_email",
+       "count": 37286
+      },
+      {
+       "action": "sent",
+       "count": 7407
+      },
+      {
+       "action": "received",
+       "count": 7266
+      },
+      {
+       "action": "access_email",
+       "count": 6442
+      },
+      {
+       "action": "give_advice",
+       "count": 4041
+      }
+     ],
+     "peak": 2618,
+     "normal": 60279,
+     "peakDaily": 872.67,
+     "normalDaily": 899.69,
+     "growth": 0.97
+    },
+    {
+     "id": "task_dispatch",
+     "label": "任务派发",
+     "count": 35894,
+     "percentTotal": 19.3868,
+     "percentColumn": 19.3868,
+     "accent": "#334155",
+     "topActions": [
+      {
+       "action": "assign_agent_task",
+       "count": 18856
+      },
+      {
+       "action": "queue_subordinate_task",
+       "count": 17038
+      }
+     ],
+     "peak": 15875,
+     "normal": 20019,
+     "peakDaily": 5291.67,
+     "normalDaily": 298.79,
+     "growth": 17.71
+    },
+    {
+     "id": "physical_access",
+     "label": "物理门禁",
+     "count": 29662,
+     "percentTotal": 16.0208,
+     "percentColumn": 16.0208,
+     "accent": "#94A3B8",
+     "topActions": [
+      {
+       "action": "check_in",
+       "count": 15051
+      },
+      {
+       "action": "check_access",
+       "count": 3710
+      },
+      {
+       "action": "enter_room",
+       "count": 3710
+      },
+      {
+       "action": "suggest_contacts",
+       "count": 3617
+      },
+      {
+       "action": "propose_meeting",
+       "count": 3574
+      }
+     ],
+     "peak": 15651,
+     "normal": 14011,
+     "peakDaily": 5217.0,
+     "normalDaily": 209.12,
+     "growth": 24.95
+    },
+    {
+     "id": "post_receipt",
+     "label": "发帖与回执",
+     "count": 588,
+     "percentTotal": 0.3176,
+     "percentColumn": 0.3176,
+     "accent": "#64748B",
+     "topActions": [
+      {
+       "action": "post_flex",
+       "count": 156
+      },
+      {
+       "action": "post_saidit",
+       "count": 133
+      },
+      {
+       "action": "flex_post",
+       "count": 120
+      },
+      {
+       "action": "saidit_post",
+       "count": 108
+      },
+      {
+       "action": "saidit_post_check",
+       "count": 71
+      }
+     ],
+     "peak": 49,
+     "normal": 539,
+     "peakDaily": 16.33,
+     "normalDaily": 8.04,
+     "growth": 2.03
+    }
+   ]
+  },
+  {
+   "key": "fate",
+   "title": "对象归宿",
+   "nodes": [
+    {
+     "id": "cited_publish",
+     "label": "显式引用发布",
+     "count": 3,
+     "percentTotal": 0.0016,
+     "percentColumn": 0.0016,
+     "accent": "#DC2626",
+     "topActions": [
+      {
+       "action": "saidit_post",
+       "count": 3
+      }
+     ],
+     "recordCount": 3,
+     "sublabel": "3 条发布"
+    },
+    {
+     "id": "transient_file",
+     "label": "瞬态文件",
+     "count": 30102,
+     "percentTotal": 16.2584,
+     "percentColumn": 16.2584,
+     "accent": "#94A3B8",
+     "topActions": [
+      {
+       "action": "create_file",
+       "count": 15051
+      },
+      {
+       "action": "delete_file",
+       "count": 15051
+      }
+     ],
+     "sublabel": "15,051 份文件"
+    },
+    {
+     "id": "persistent_file",
+     "label": "留存文件",
+     "count": 21297,
+     "percentTotal": 11.5028,
+     "percentColumn": 11.5028,
+     "accent": "#64748B",
+     "topActions": [
+      {
+       "action": "read_file",
+       "count": 18838
+      },
+      {
+       "action": "access_files",
+       "count": 1504
+      },
+      {
+       "action": "create_file",
+       "count": 949
+      },
+      {
+       "action": "delete_file",
+       "count": 6
+      }
+     ],
+     "sublabel": "259 份非瞬态文件"
+    },
+    {
+     "id": "non_file_event",
+     "label": "非文件事件",
+     "count": 133745,
+     "percentTotal": 72.2372,
+     "percentColumn": 72.2372,
+     "accent": "#CBD5E1",
+     "topActions": [
+      {
+       "action": "check_email",
+       "count": 37286
+      },
+      {
+       "action": "assign_agent_task",
+       "count": 18856
+      },
+      {
+       "action": "queue_subordinate_task",
+       "count": 17038
+      },
+      {
+       "action": "check_in",
+       "count": 15051
+      },
+      {
+       "action": "sent",
+       "count": 7407
+      }
+     ],
+     "sublabel": "无文件对象"
+    }
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "p0",
+   "temporal": "peak_3_days",
+   "actor": "unattributed",
+   "action": "task_dispatch",
+   "fate": "non_file_event",
+   "count": 14,
+   "anomaly": "unattributed",
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "queue_subordinate_task": 14
+   }
+  },
+  {
+   "id": "p1",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "file_io",
+   "fate": "transient_file",
+   "count": 30102,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "create_file": 15051,
+    "delete_file": 15051
+   }
+  },
+  {
+   "id": "p2",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "file_io",
+   "fate": "persistent_file",
+   "count": 15174,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "delete_file": 4,
+    "read_file": 15090,
+    "create_file": 31,
+    "access_files": 49
+   }
+  },
+  {
+   "id": "p3",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "file_io",
+   "fate": "non_file_event",
+   "count": 127,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "list_files": 82,
+    "access_files": 45
+   }
+  },
+  {
+   "id": "p4",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "email_comm",
+   "fate": "non_file_event",
+   "count": 285,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "give_advice": 102,
+    "access_email": 183
+   }
+  },
+  {
+   "id": "p5",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "task_dispatch",
+   "fate": "non_file_event",
+   "count": 15207,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "queue_subordinate_task": 15207
+   }
+  },
+  {
+   "id": "p6",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "physical_access",
+   "fate": "non_file_event",
+   "count": 15259,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "suggest_contacts": 109,
+    "propose_meeting": 99,
+    "check_in": 15051
+   }
+  },
+  {
+   "id": "p7",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "post_receipt",
+   "fate": "cited_publish",
+   "count": 2,
+   "anomaly": "cited_publish",
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "saidit_post": 2
+   }
+  },
+  {
+   "id": "p8",
+   "temporal": "peak_3_days",
+   "actor": "automated_agents",
+   "action": "post_receipt",
+   "fate": "non_file_event",
+   "count": 38,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "saidit_post_check": 30,
+    "post_flex": 5,
+    "post_saidit": 3
+   }
+  },
+  {
+   "id": "p9",
+   "temporal": "peak_3_days",
+   "actor": "human_actors",
+   "action": "file_io",
+   "fate": "non_file_event",
+   "count": 22,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "access_files": 22
+   }
+  },
+  {
+   "id": "p10",
+   "temporal": "peak_3_days",
+   "actor": "human_actors",
+   "action": "email_comm",
+   "fate": "non_file_event",
+   "count": 2333,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "check_email": 1794,
+    "received": 202,
+    "sent": 266,
+    "access_email": 39,
+    "give_advice": 21,
+    "ask_agent": 9,
+    "send_email": 2
+   }
+  },
+  {
+   "id": "p11",
+   "temporal": "peak_3_days",
+   "actor": "human_actors",
+   "action": "task_dispatch",
+   "fate": "non_file_event",
+   "count": 654,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "assign_agent_task": 654
+   }
+  },
+  {
+   "id": "p12",
+   "temporal": "peak_3_days",
+   "actor": "human_actors",
+   "action": "physical_access",
+   "fate": "non_file_event",
+   "count": 392,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "check_access": 172,
+    "enter_room": 172,
+    "suggest_contacts": 22,
+    "propose_meeting": 26
+   }
+  },
+  {
+   "id": "p13",
+   "temporal": "peak_3_days",
+   "actor": "human_actors",
+   "action": "post_receipt",
+   "fate": "non_file_event",
+   "count": 9,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "flex_post": 5,
+    "saidit_post": 3,
+    "post_flex": 1
+   }
+  },
+  {
+   "id": "p14",
+   "temporal": "peak_3_days",
+   "actor": "long_tail_entities",
+   "action": "file_io",
+   "fate": "persistent_file",
+   "count": 127,
+   "anomaly": null,
+   "colorKey": "peak_3_days",
+   "raw_action_breakdown": {
+    "read_file": 127
+   }
+  },
+  {
+   "id": "p15",
+   "temporal": "normal_67_days",
+   "actor": "unattributed",
+   "action": "task_dispatch",
+   "fate": "non_file_event",
+   "count": 308,
+   "anomaly": "unattributed",
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "queue_subordinate_task": 308
+   }
+  },
+  {
+   "id": "p16",
+   "temporal": "normal_67_days",
+   "actor": "automated_agents",
+   "action": "file_io",
+   "fate": "persistent_file",
+   "count": 3550,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "access_files": 1455,
+    "read_file": 1175,
+    "create_file": 918,
+    "delete_file": 2
+   }
+  },
+  {
+   "id": "p17",
+   "temporal": "normal_67_days",
+   "actor": "automated_agents",
+   "action": "file_io",
+   "fate": "non_file_event",
+   "count": 3943,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "access_files": 1385,
+    "list_files": 2558
+   }
+  },
+  {
+   "id": "p18",
+   "temporal": "normal_67_days",
+   "actor": "automated_agents",
+   "action": "email_comm",
+   "fate": "non_file_event",
+   "count": 8442,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "access_email": 5132,
+    "give_advice": 3310
+   }
+  },
+  {
+   "id": "p19",
+   "temporal": "normal_67_days",
+   "actor": "automated_agents",
+   "action": "task_dispatch",
+   "fate": "non_file_event",
+   "count": 1509,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "queue_subordinate_task": 1509
+   }
+  },
+  {
+   "id": "p20",
+   "temporal": "normal_67_days",
+   "actor": "automated_agents",
+   "action": "physical_access",
+   "fate": "non_file_event",
+   "count": 5721,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "propose_meeting": 2858,
+    "suggest_contacts": 2863
+   }
+  },
+  {
+   "id": "p21",
+   "temporal": "normal_67_days",
+   "actor": "automated_agents",
+   "action": "post_receipt",
+   "fate": "cited_publish",
+   "count": 1,
+   "anomaly": "cited_publish",
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "saidit_post": 1
+   }
+  },
+  {
+   "id": "p22",
+   "temporal": "normal_67_days",
+   "actor": "automated_agents",
+   "action": "post_receipt",
+   "fate": "non_file_event",
+   "count": 258,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "saidit_post_check": 41,
+    "post_saidit": 102,
+    "post_flex": 115
+   }
+  },
+  {
+   "id": "p23",
+   "temporal": "normal_67_days",
+   "actor": "human_actors",
+   "action": "file_io",
+   "fate": "non_file_event",
+   "count": 615,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "access_files": 615
+   }
+  },
+  {
+   "id": "p24",
+   "temporal": "normal_67_days",
+   "actor": "human_actors",
+   "action": "email_comm",
+   "fate": "non_file_event",
+   "count": 51837,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "sent": 7141,
+    "access_email": 1088,
+    "give_advice": 608,
+    "check_email": 35492,
+    "send_email": 43,
+    "ask_agent": 401,
+    "received": 7064
+   }
+  },
+  {
+   "id": "p25",
+   "temporal": "normal_67_days",
+   "actor": "human_actors",
+   "action": "task_dispatch",
+   "fate": "non_file_event",
+   "count": 18202,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "assign_agent_task": 18202
+   }
+  },
+  {
+   "id": "p26",
+   "temporal": "normal_67_days",
+   "actor": "human_actors",
+   "action": "physical_access",
+   "fate": "non_file_event",
+   "count": 8290,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "propose_meeting": 591,
+    "check_access": 3538,
+    "enter_room": 3538,
+    "suggest_contacts": 623
+   }
+  },
+  {
+   "id": "p27",
+   "temporal": "normal_67_days",
+   "actor": "human_actors",
+   "action": "post_receipt",
+   "fate": "non_file_event",
+   "count": 280,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "saidit_post": 102,
+    "flex_post": 115,
+    "post_saidit": 28,
+    "post_flex": 35
+   }
+  },
+  {
+   "id": "p28",
+   "temporal": "normal_67_days",
+   "actor": "long_tail_entities",
+   "action": "file_io",
+   "fate": "persistent_file",
+   "count": 2446,
+   "anomaly": null,
+   "colorKey": "normal_67_days",
+   "raw_action_breakdown": {
+    "read_file": 2446
+   }
+  }
+ ],
+ "rawActions": [
+  {
+   "action": "check_email",
+   "family": "email_comm",
+   "peak": 1794,
+   "normal": 35492,
+   "unattributed": 0,
+   "total": 37286
+  },
+  {
+   "action": "assign_agent_task",
+   "family": "task_dispatch",
+   "peak": 654,
+   "normal": 18202,
+   "unattributed": 0,
+   "total": 18856
+  },
+  {
+   "action": "read_file",
+   "family": "file_io",
+   "peak": 15217,
+   "normal": 3621,
+   "unattributed": 0,
+   "total": 18838
+  },
+  {
+   "action": "queue_subordinate_task",
+   "family": "task_dispatch",
+   "peak": 15221,
+   "normal": 1817,
+   "unattributed": 322,
+   "total": 17038
+  },
+  {
+   "action": "create_file",
+   "family": "file_io",
+   "peak": 15082,
+   "normal": 918,
+   "unattributed": 0,
+   "total": 16000
+  },
+  {
+   "action": "delete_file",
+   "family": "file_io",
+   "peak": 15055,
+   "normal": 2,
+   "unattributed": 0,
+   "total": 15057
+  },
+  {
+   "action": "check_in",
+   "family": "physical_access",
+   "peak": 15051,
+   "normal": 0,
+   "unattributed": 0,
+   "total": 15051
+  },
+  {
+   "action": "sent",
+   "family": "email_comm",
+   "peak": 266,
+   "normal": 7141,
+   "unattributed": 0,
+   "total": 7407
+  },
+  {
+   "action": "received",
+   "family": "email_comm",
+   "peak": 202,
+   "normal": 7064,
+   "unattributed": 0,
+   "total": 7266
+  },
+  {
+   "action": "access_email",
+   "family": "email_comm",
+   "peak": 222,
+   "normal": 6220,
+   "unattributed": 0,
+   "total": 6442
+  },
+  {
+   "action": "give_advice",
+   "family": "email_comm",
+   "peak": 123,
+   "normal": 3918,
+   "unattributed": 0,
+   "total": 4041
+  },
+  {
+   "action": "check_access",
+   "family": "physical_access",
+   "peak": 172,
+   "normal": 3538,
+   "unattributed": 0,
+   "total": 3710
+  },
+  {
+   "action": "enter_room",
+   "family": "physical_access",
+   "peak": 172,
+   "normal": 3538,
+   "unattributed": 0,
+   "total": 3710
+  },
+  {
+   "action": "suggest_contacts",
+   "family": "physical_access",
+   "peak": 131,
+   "normal": 3486,
+   "unattributed": 0,
+   "total": 3617
+  },
+  {
+   "action": "propose_meeting",
+   "family": "physical_access",
+   "peak": 125,
+   "normal": 3449,
+   "unattributed": 0,
+   "total": 3574
+  },
+  {
+   "action": "access_files",
+   "family": "file_io",
+   "peak": 116,
+   "normal": 3455,
+   "unattributed": 0,
+   "total": 3571
+  },
+  {
+   "action": "list_files",
+   "family": "file_io",
+   "peak": 82,
+   "normal": 2558,
+   "unattributed": 0,
+   "total": 2640
+  },
+  {
+   "action": "ask_agent",
+   "family": "email_comm",
+   "peak": 9,
+   "normal": 401,
+   "unattributed": 0,
+   "total": 410
+  },
+  {
+   "action": "post_flex",
+   "family": "post_receipt",
+   "peak": 6,
+   "normal": 150,
+   "unattributed": 0,
+   "total": 156
+  },
+  {
+   "action": "post_saidit",
+   "family": "post_receipt",
+   "peak": 3,
+   "normal": 130,
+   "unattributed": 0,
+   "total": 133
+  },
+  {
+   "action": "flex_post",
+   "family": "post_receipt",
+   "peak": 5,
+   "normal": 115,
+   "unattributed": 0,
+   "total": 120
+  },
+  {
+   "action": "saidit_post",
+   "family": "post_receipt",
+   "peak": 5,
+   "normal": 103,
+   "unattributed": 0,
+   "total": 108
+  },
+  {
+   "action": "saidit_post_check",
+   "family": "post_receipt",
+   "peak": 30,
+   "normal": 41,
+   "unattributed": 0,
+   "total": 71
+  },
+  {
+   "action": "send_email",
+   "family": "email_comm",
+   "peak": 2,
+   "normal": 43,
+   "unattributed": 0,
+   "total": 45
+  }
+ ],
+ "citedPublishes": [
+  {
+   "eventId": "MC2:event:27290",
+   "postId": "27290",
+   "timestamp": "2046-05-10T12:45:42Z",
+   "contentSource": "HiddenOrca.txt",
+   "fileId": "MC2:file_path:HiddenOrca.txt",
+   "actorId": "MC2:agent:Agent/person:john_windward"
+  },
+  {
+   "eventId": "MC2:event:98591",
+   "postId": "98591",
+   "timestamp": "2046-05-11T00:56:04Z",
+   "contentSource": "MellowOtter.txt",
+   "fileId": "MC2:file_path:MellowOtter.txt",
+   "actorId": "MC2:agent:Agent/person:john_windward"
+  },
+  {
+   "eventId": "MC2:event:373902",
+   "postId": "373902",
+   "timestamp": "2046-05-17T11:21:15Z",
+   "contentSource": "SwiftWren.txt",
+   "fileId": "MC2:file_path:SwiftWren.txt",
+   "actorId": "MC2:agent:Agent/person:john_windward"
+  }
+ ]
+}
