@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  color: #e8eef7;
+  background: #0b1320;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0,1fr); height:100dvh; }
+.masthead { display:flex; align-items:center; gap:clamp(14px,3.5vw,52px); padding:12px clamp(14px,3vw,48px); border-bottom:1px solid #28394f; background:#0d1726; }
+.identity { display:flex; align-items:center; gap:11px; flex:none; }
+.mark { display:block; width:18px; height:18px; border:2px solid #71dbc4; border-radius:50%; border-right-color:#435c76; transform:rotate(-30deg); }
+.identity small { display:block; color:#a1b4cc; font:600 10px ui-monospace,monospace; letter-spacing:.08em; }
+h1 { margin:2px 0 0; font-size:19px; line-height:1.15; }
+nav { display:flex; align-items:center; gap:5px; overflow-x:auto; }
+a { color:#acbdd2; text-decoration:none; }
+nav a { white-space:nowrap; padding:9px 12px; border:1px solid transparent; border-radius:6px; font-size:13px; }
+nav a span { margin-right:6px; color:#94a9c5; font:600 11px ui-monospace,monospace; }
+nav a:hover, #standalone:hover { color:#fff; }
+nav a[aria-current="page"] { border-color:#365b60; background:#143238; color:#defff6; }
+nav a[aria-current="page"] span { color:#86dfcc; }
+a:focus-visible { outline:2px solid #80e5cf; outline-offset:-2px; }
+#standalone { margin-left:auto; flex:none; font-size:12px; }
+#standalone span { margin-left:3px; color:#86dfcc; }
+main { position:relative; min-height:0; }
+iframe { display:block; width:100%;height:100%;border:0;background:#101a29; }
+iframe[hidden] { display:none; }
+@media (max-width:760px) {
+  .masthead { display:grid; grid-template-columns:1fr auto; gap:7px 12px; padding:9px 12px; }
+  nav { grid-row:2;grid-column:1/-1; }
+  nav a { padding:8px; }
+  #standalone { grid-row:1;grid-column:2; }
+}
+
+.chart-caption{display:flex;align-items:baseline;gap:12px 20px;padding:10px clamp(14px,3vw,48px);border-bottom:1px solid #28394f;background:#0b1422}
+.chart-caption h2{font-size:17px;margin:0}
+.chart-caption p{font-size:12px;color:#b5c5d8;margin:0;line-height:1.45}
+@media(max-width:760px){.chart-caption{align-items:flex-start;flex-direction:column;gap:4px;padding:8px 12px}.chart-caption h2{font-size:15px}}
