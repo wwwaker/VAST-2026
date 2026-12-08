@@ -1,0 +1,301 @@
+.ex-landscape,
+.ex-agent-stage {
+  --ex-agent-a: light-dark(#136b5e, #8bddcf);
+  --ex-agent-b: light-dark(#8a4e15, #f3c789);
+}
+
+.ex-landscape-frame {
+  background:
+    radial-gradient(ellipse at 42% 50%, light-dark(#e2edf6b0, #162e4660), transparent 76%),
+    linear-gradient(180deg, light-dark(#f8fbfe, #0c1827), light-dark(#edf4f9, #0a1522));
+}
+
+.ex-landscape-chart {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-landscape-axis line {
+  stroke: light-dark(#d0dde7, #263a4d);
+  stroke-width: 1;
+}
+
+.ex-landscape-axis text,
+.ex-landscape-axis-title {
+  fill: var(--ex-muted);
+}
+
+.ex-landscape-axis-title {
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+}
+
+.ex-landscape-dot {
+  stroke: light-dark(#f5f9fc, #142a40);
+  stroke-width: 1.25px;
+  opacity: 0.87;
+}
+
+.ex-landscape-point:focus-visible {
+  outline: none;
+}
+
+.ex-landscape-point:hover .ex-landscape-dot,
+.ex-landscape-point:focus-visible .ex-landscape-dot,
+.ex-landscape-point[aria-pressed="true"] .ex-landscape-dot {
+  stroke: var(--ex-text);
+  opacity: 1;
+}
+
+.ex-landscape-marker {
+  pointer-events: none;
+  color: var(--ex-agent-a);
+}
+
+.ex-landscape-marker[data-slot="1"] {
+  color: var(--ex-agent-b);
+}
+
+.ex-landscape-marker line {
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.ex-landscape-marker circle {
+  fill: var(--ex-stage);
+  stroke: currentColor;
+}
+
+.ex-landscape-marker text {
+  fill: currentColor;
+  font-weight: 720;
+}
+
+.ex-landscape-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.ex-landscape-slots label {
+  display: flex;
+  flex: 1 1 120px;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  color: var(--ex-agent-a);
+}
+
+.ex-landscape-slots label[data-slot="1"] {
+  color: var(--ex-agent-b);
+}
+
+.ex-landscape-slots select {
+  width: 176px;
+  max-width: 100%;
+  color: var(--ex-text);
+  font-size: 13px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+.ex-landscape-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ex-line);
+  text-align: left;
+  font-size: 13px;
+}
+
+.ex-landscape-comparison th,
+.ex-landscape-comparison td {
+  padding: 7px clamp(8px, 2.4vw, 32px);
+  border-bottom: 1px solid light-dark(#dde7ee, #203246);
+  overflow-wrap: anywhere;
+}
+
+.ex-landscape-comparison th {
+  font-weight: 500;
+  color: var(--ex-muted);
+}
+
+.ex-landscape-comparison th small {
+  color: var(--ex-muted);
+  font-size: 0.9em;
+}
+
+.ex-landscape-comparison th a {
+  font-weight: 650;
+  color: var(--ex-text);
+}
+
+.ex-landscape-comparison th a:hover {
+  text-decoration: underline;
+}
+
+.ex-landscape-comparison th a span {
+  color: var(--ex-agent-a);
+}
+
+.ex-landscape-comparison th a span[data-slot="1"] {
+  color: var(--ex-agent-b);
+}
+
+.ex-landscape-comparison tr:last-child > * {
+  border-bottom: 0;
+}
+
+.ex-landscape-value {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  padding: 3px 5px;
+  background: light-dark(#f1f5f9, #0d1d2d);
+}
+
+.ex-landscape-value i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  border-bottom: 1px solid var(--ex-agent-a);
+  background: light-dark(#d6eee8, #8bddcf30);
+}
+
+.ex-landscape-value[data-slot="1"] i {
+  border-color: var(--ex-agent-b);
+  background: light-dark(#f6e7cf, #f3c78930);
+}
+
+.ex-landscape-value a {
+  display: block;
+  width: fit-content;
+}
+
+.ex-landscape-value a:hover {
+  text-decoration: underline;
+}
+
+.ex-agent-grid-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--ex-muted);
+}
+
+.ex-agent-grid-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ex-agent-grid-toolbar input {
+  accent-color: var(--ex-agent-a);
+}
+
+.exhibit .ex-agent-stage .ex-agent-card {
+  position: relative;
+}
+
+.exhibit .ex-agent-stage .ex-agent-card[aria-pressed="true"] {
+  color: var(--ex-text);
+  border-color: var(--ex-agent-a);
+  background: light-dark(#e7f4f0, #16303960);
+}
+
+.exhibit .ex-agent-stage .ex-agent-card[data-slot="1"] {
+  border-color: var(--ex-agent-b);
+  background: light-dark(#fbf1e3, #442f1b40);
+}
+
+.ex-agent-slot-badge {
+  position: absolute;
+  inset: 7px 9px auto auto;
+  color: var(--ex-agent-a);
+  font-weight: 700;
+}
+
+[data-slot="1"] > .ex-agent-slot-badge {
+  color: var(--ex-agent-b);
+}
+
+.ex-agent-card-detail {
+  color: var(--ex-muted);
+}
+
+.ex-agent-empty {
+  grid-column: 1 / -1;
+  margin: 56px 0;
+  color: var(--ex-muted);
+  text-align: center;
+}
+
+.exhibit .ex-agent-locate {
+  display: block;
+  padding: 2px 7px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.ex-landscape-chooser {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ex-landscape-chooser button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.ex-landscape-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  :is(.ex-landscape, .ex-agent-stage) .ex-stage-top {
+    position: relative;
+  }
+
+  :is(.ex-landscape, .ex-agent-stage) .ex-date-filter {
+    width: 100%;
+  }
+
+  .ex-agent-grid-toolbar {
+    padding-right: 36px;
+  }
+
+  :is(.ex-landscape, .ex-agent-stage) .ex-date-filter > span {
+    position: absolute;
+    top: 13px;
+    right: 12px;
+  }
+
+  .ex-landscape-slots {
+    width: 100%;
+  }
+
+  .ex-landscape-slots select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .ex-landscape-comparison {
+    font-size: 12px;
+  }
+}

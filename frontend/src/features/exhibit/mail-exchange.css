@@ -1,0 +1,249 @@
+.ex-exchange {
+  --exchange-forward: light-dark(#286d62, #7edac9);
+  --exchange-reverse: light-dark(#645098, #b6a8ee);
+  --exchange-label-width: clamp(98px, 15vw, 176px);
+  --exchange-difference-width: 96px;
+}
+
+.ex-exchange-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.ex-exchange-controls select {
+  max-width: min(100%, 185px);
+}
+
+.ex-exchange-chart {
+  padding: 14px clamp(12px, 2.4vw, 32px) 10px;
+  background: radial-gradient(ellipse at center, var(--ex-figure-wash), transparent 74%);
+}
+
+.ex-exchange-axis,
+.ex-exchange-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--exchange-difference-width);
+  gap: 16px;
+  align-items: center;
+}
+
+.ex-exchange-axis {
+  color: var(--ex-muted);
+  font-size: 13px;
+}
+
+.ex-exchange-pair {
+  display: grid;
+  grid-template-columns: var(--exchange-label-width) minmax(0, 1fr) var(--exchange-label-width);
+  gap: 12px;
+  align-items: center;
+}
+
+.ex-exchange-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ex-muted);
+}
+
+.ex-exchange-ticks span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ex-exchange-ticks span:first-child {
+  justify-content: flex-start;
+}
+.ex-exchange-ticks span:last-child {
+  justify-content: flex-end;
+}
+
+.ex-exchange-rows {
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ex-exchange-row {
+  min-height: 61px;
+  border-top: 1px solid var(--ex-line);
+}
+
+.ex-exchange-row:last-child {
+  border-bottom: 1px solid var(--ex-line);
+}
+.ex-exchange-row:focus-within {
+  background: light-dark(#eef5f5, #122333);
+}
+
+.ex-exchange-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ex-exchange-label:last-child {
+  text-align: right;
+}
+
+.ex-exchange-bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  position: relative;
+  background: repeating-linear-gradient(
+    to right,
+    light-dark(#7c929d6e, #34516b78) 0 1px,
+    transparent 1px 25%
+  );
+}
+
+.ex-exchange-bars::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  bottom: -8px;
+  width: 1px;
+  z-index: 1;
+  pointer-events: none;
+  background: light-dark(#6e8993, #7594aa);
+}
+
+.ex-exchange-half {
+  display: flex;
+  align-items: stretch;
+  min-height: 35px;
+}
+
+.ex-exchange-forward {
+  --bar-color: var(--exchange-forward);
+}
+.ex-exchange-reverse {
+  --bar-color: var(--exchange-reverse);
+  justify-content: flex-end;
+}
+
+.exhibit .ex-exchange-bar {
+  border: 0;
+  padding: 0 7px;
+  border-radius: 0;
+  background: transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  color: var(--ex-text);
+}
+
+.ex-exchange-reverse .ex-exchange-bar {
+  justify-content: flex-end;
+}
+.ex-exchange-bar b {
+  position: relative;
+  z-index: 1;
+}
+
+.ex-exchange-bar i {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  background: color-mix(in srgb, var(--bar-color) 54%, light-dark(#f8fcfc, #112536));
+  pointer-events: none;
+}
+
+.ex-exchange-forward i {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+.ex-exchange-reverse i {
+  left: 0;
+  border-radius: 0 3px 3px 0;
+}
+.ex-exchange-bar:is(:hover, :focus-visible) i {
+  background: var(--bar-color);
+}
+
+:root[data-theme="light"] .ex-exchange-bar:is(:hover, :focus-visible) i {
+  background: color-mix(in srgb, var(--bar-color) 67%, #f8fcfc);
+}
+
+.ex-exchange-bar[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--bar-color);
+}
+
+.ex-mail-reverse {
+  margin-bottom: 10px;
+}
+.exhibit .ex-exchange-bar:is(:hover, :focus-visible) {
+  color: light-dark(#0f2533, #fff);
+}
+.ex-exchange-bar:is(:hover, :focus-visible) b {
+  text-shadow:
+    0 1px 3px light-dark(transparent, #07131f),
+    0 0 5px light-dark(transparent, #07131f);
+}
+.ex-exchange-zero {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  color: var(--ex-muted);
+}
+.ex-exchange-empty {
+  margin: 20px 0;
+  color: var(--ex-muted);
+}
+
+.ex-exchange-difference {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--ex-line);
+  color: var(--ex-muted);
+  white-space: nowrap;
+}
+
+.ex-exchange-difference[data-direction="forward"] {
+  color: var(--exchange-forward);
+}
+.ex-exchange-difference[data-direction="reverse"] {
+  color: var(--exchange-reverse);
+}
+.ex-exchange-bottom {
+  min-height: 48px;
+}
+
+@media (max-width: 720px) {
+  .ex-exchange {
+    --exchange-difference-width: 54px;
+  }
+
+  .ex-exchange-axis,
+  .ex-exchange-row {
+    gap: 6px;
+  }
+
+  .ex-exchange-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 8px;
+  }
+
+  .ex-exchange-label:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ex-exchange-bars,
+  .ex-exchange-ticks {
+    grid-column: 1 / -1;
+  }
+  .ex-exchange-row {
+    padding: 4px 0;
+  }
+  .ex-exchange-axis > .ex-exchange-difference {
+    align-self: start;
+  }
+}

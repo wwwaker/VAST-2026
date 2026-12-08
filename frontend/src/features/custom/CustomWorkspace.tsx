@@ -185,13 +185,13 @@ export function CustomWorkspace({ onDatasetChange }: { onDatasetChange: (id: Dat
     }
     if (state.run) {
       url.searchParams.set("run", state.run);
-      url.searchParams.set("tab", state.tab);
+      url.searchParams.set("tab", state.view === "compare" ? state.comparisonTab : state.tab);
       if (state.view === "compare" && state.baseline) {
         url.searchParams.set("baseline", state.baseline);
       }
     }
     window.history.replaceState(null, "", url);
-  }, [state.run, state.view, state.tab, state.baseline]);
+  }, [state.run, state.view, state.tab, state.baseline, state.comparisonTab]);
   useEffect(() => {
     if (restoreScroll.current == null || detail.loading) {
       return;
@@ -210,7 +210,6 @@ export function CustomWorkspace({ onDatasetChange }: { onDatasetChange: (id: Dat
     >
       <WorkspaceHeader
         title="CUSTOM · 工作流运行调查"
-        description="比较同条件运行，核对版本、审核和本地复制证据。"
         dataset="CUSTOM"
         change={onDatasetChange}
       />

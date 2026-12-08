@@ -742,7 +742,6 @@ function Mc2Workspace({ onDatasetChange }: { onDatasetChange: (id: DatasetId) =>
       >
         <WorkspaceHeader
           title="MC2 · 系统活动调查"
-          description="从活动与明确关系进入局部过程，逐条核对原始证据。"
           dataset="MC2"
           change={onDatasetChange}
         ></WorkspaceHeader>

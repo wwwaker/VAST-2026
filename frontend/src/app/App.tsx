@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import type { DatasetId } from "../shared/types/dataset";
+import { DATASETS, type DatasetId } from "../shared/types/dataset";
 import { datasetFromUrl, selectDatasetUrl, normalizeWorkspaceUrl } from "./navigation";
+
+const Exhibit = lazy(() => import("../features/exhibit/Exhibit"));
 
 const Mc1Page = lazy(() =>
   import("../features/mc1/Mc1Page").then((module) => ({ default: module.Mc1Page })),
@@ -14,11 +16,13 @@ const CustomPage = lazy(() =>
   import("../features/custom/CustomPage").then((module) => ({ default: module.CustomPage })),
 );
 
-/** Each workspace owns its investigation state; the app only selects a dataset. */
+/** Explicit dataset links open the investigation workspace for that dataset. */
 export default function App() {
-  const [dataset, setDataset] = useState<DatasetId>(() =>
-    datasetFromUrl(new URL(window.location.href)),
-  );
+  const [url, setUrl] = useState(() => new URL(window.location.href));
+  const dataset = datasetFromUrl(url);
+
+  const workspace =
+    url.searchParams.has("run") || DATASETS.some((id) => url.searchParams.has(id.toLowerCase()));
 
   useEffect(() => {
     const sync = () => {
@@ -26,7 +30,7 @@ export default function App() {
       if (url.href !== window.location.href) {
         window.history.replaceState(null, "", url);
       }
-      setDataset(datasetFromUrl(url));
+      setUrl(url);
     };
 
     sync();
@@ -36,8 +40,9 @@ export default function App() {
   }, []);
 
   const select = (id: DatasetId) => {
-    window.history.replaceState(null, "", selectDatasetUrl(new URL(window.location.href), id));
-    setDataset(id);
+    const next = selectDatasetUrl(new URL(window.location.href), id);
+    window.history.replaceState(null, "", next);
+    setUrl(next);
   };
 
   return (
@@ -47,11 +52,13 @@ export default function App() {
           role="status"
           style={{ padding: 24 }}
         >
-          正在打开 {dataset}…
+          正在载入…
         </p>
       }
     >
-      {dataset === "MC1" ? (
+      {!workspace ? (
+        <Exhibit />
+      ) : dataset === "MC1" ? (
         <Mc1Page onDatasetChange={select} />
       ) : dataset === "MC2" ? (
         <Mc2Page onDatasetChange={select} />

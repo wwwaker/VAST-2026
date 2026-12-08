@@ -913,7 +913,6 @@ export default function Mc1Workspace({ onDatasetChange }) {
     <div className="app">
       <WorkspaceHeader
         title="MC1 · Agent 沟通分析"
-        description="结合角色活动、市场走势与沟通网络，逐条核对原始消息。"
         dataset="MC1"
         change={onDatasetChange}
       >

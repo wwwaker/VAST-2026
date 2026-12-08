@@ -23,6 +23,7 @@ from app.routers import (
     datasets,
     entities,
     events,
+    exhibit,
     files,
     findings,
     mc1,
@@ -68,6 +69,7 @@ async def mc2_timing(request, call_next):
 
 app.include_router(datasets.router)
 app.include_router(events.router)
+app.include_router(exhibit.router)
 app.include_router(entities.router)
 app.include_router(compare.router)
 app.include_router(notes.router)

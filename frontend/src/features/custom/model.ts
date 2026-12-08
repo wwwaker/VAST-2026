@@ -55,7 +55,7 @@ export function initialState(): Investigation {
     attempt: null,
     selected: null,
     baseline,
-    comparisonTab: "version",
+    comparisonTab: params.get("tab") === "trajectory" ? "trajectory" : "version",
     comparisonWindow: null,
     trajectory: emptyTrajectory(),
     scroll: 0,

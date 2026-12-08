@@ -1223,14 +1223,6 @@ summary {
   font-weight: 600;
   color: var(--text-primary);
 }
-.compact-header .workspace-description {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
 /* ---- heatmap cell numeric values ---- */
 .cell.cell-num {
   font-weight: 700;
