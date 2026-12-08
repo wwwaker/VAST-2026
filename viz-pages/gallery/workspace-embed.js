@@ -1,0 +1,38 @@
+const params = new URLSearchParams(location.search);
+const workspace = params.has('mc1') ? 'mc1' : params.has('mc2') ? 'mc2' : null;
+const rules = {
+  mc1: `
+    .app .compact-header, .app .heatmap-section,
+    .app > .global-controls > :is(.check,.gc-label),
+    .app > .global-controls > button[title^="热力图 / 网络并排"] { display:none !important }
+    .app .network-card :is(.provenance-note,.nv-head-left),
+    .app .global-controls > .gc-counts { display:none !important }
+    .app .compare-row { display:block; }
+    .app .network-section { margin-top:12px; }
+  `,
+  mc2: `
+    .w-app .compact-header, .w-app .global-controls > .gc-counts,
+    .w-app .mc2-activity-card > .mc2-note,
+    .w-app .mc2-activity-card .w-kicker,
+    .w-app .global-controls > :is(.check,.gc-label,.gc-compare-toggle),
+    .w-app .mc2-main > .mc2-card:not(.mc2-activity-card),
+    .w-app .mc2-activity-card .w-selection-notice > button:has(svg) { display:none !important }
+  `,
+};
+
+if (workspace) {
+  function install() {
+    const root = document.querySelector('[data-testid="' + workspace + '-reference"]')?.shadowRoot;
+    if (!root) return false;
+    const style = document.createElement('style');
+    style.textContent = rules[workspace];
+    root.append(style);
+    return true;
+  }
+
+  if (!install()) {
+    // The lazy-loaded workspace creates its own ShadowRoot after mounting.
+    const observer = new MutationObserver(() => { if (install()) observer.disconnect(); });
+    observer.observe(document.querySelector('#root'), {childList:true, subtree:true});
+  }
+}

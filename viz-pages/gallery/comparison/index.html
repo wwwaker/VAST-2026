@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUSTOM · 工作流对照</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./matrix.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="inner-title"><h1 id="heading">工作流对照</h1></div>
+      <div class="controls"><span id="counts" aria-live="polite"></span><label>比较情形 <select id="condition" disabled></select></label></div>
+    </header>
+    <div class="guide">
+      <div class="keys" id="legend"><span><i class="solid"></i>变体</span><span><i class="dashed"></i>正常运行</span></div>
+      <span id="scale"></span>
+    </div>
+    <p id="summary" class="summary" hidden></p>
+    <p id="status" role="status">正在载入配对…</p>
+    <section id="matrix" aria-label="同模型同任务配对"></section>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-head"><div><p id="detail-condition" class="eyebrow"></p><h2 id="detail-title"></h2><p id="detail-outcome" class="outcome"></p></div><form method="dialog"><button aria-label="关闭指标明细">关闭</button></form></div>
+    <table><thead><tr><th scope="col">指标</th><th scope="col">Normal</th><th scope="col">变体</th><th scope="col">差值</th></tr></thead><tbody id="values"></tbody></table>
+    <a id="evidence" target="_blank" rel="noopener">打开运行证据 ↗</a>
+  </dialog>
+</body>
+</html>

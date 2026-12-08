@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC2 · 对象身份铁路图</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#09101b;color:#edf5ff;--line:#28374c;--muted:#a1b1c7;--primary:#65edce;--amber:#ffd49f}
+*{box-sizing:border-box}
+body{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:12px clamp(16px,4vw,64px);border-bottom:1px solid var(--line);background:#0c1422}
+h1{font-size:21px;margin:0;white-space:nowrap}
+h1 small{color:#a5bce4;font:600 12px ui-monospace,monospace;margin-right:13px}
+#cases{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid #2d3c53;border-radius:8px;background:#080e19}
+button{font:inherit;color:#b5c5dd;background:transparent;border:1px solid transparent;border-radius:5px;padding:7px 12px;cursor:pointer}
+button:hover{color:white;background:#1b2a3d}
+#cases button{font:600 13px ui-monospace,monospace}
+button[aria-pressed=true]{color:var(--primary);background:#183635;border-color:#2c615a}
+button:focus-visible,svg [tabindex]:focus-visible{outline:2px solid white;outline-offset:4px}
+main{padding:20px clamp(12px,3.25vw,52px)}
+.panel{border:1px solid #293a52;border-radius:12px;background:#101a29;overflow:hidden}
+.panel-head,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;color:var(--muted);font-size:12px}
+.panel-head{border-bottom:1px solid #223149}
+.panel-head strong{color:#d4e6f7;font:600 12px ui-monospace,monospace}
+.legend{border-top:1px solid #223149;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
+.legend .agent{color:#9fd8ff}
+.legend .person{color:#9fd8ff}
+.legend .unknown{color:#9fd8ff}
+.axis-note{color:#c4d1e1}
+.viewport{overflow:auto}
+svg{display:block;width:100%;min-width:880px;max-height:calc(100svh - 180px);min-height:430px}
+svg text{font-family:system-ui,"PingFang SC",sans-serif;dominant-baseline:middle;pointer-events:none}
+svg .mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace}
+svg [role=button]{cursor:pointer}
+svg [role=button]:hover .interactive, svg [role=button][aria-pressed=true] .interactive{stroke:white;stroke-width:2.5px}
+aside{position:fixed;top:0;right:0;bottom:0;z-index:2;width:min(440px,100vw);background:#111d2e;border-left:1px solid #46617b;box-shadow:-18px 0 58px #0009;overflow:auto;animation:open .18s ease-out}
+@keyframes open{from{transform:translateX(100%)}}
+.inspector-head{padding:19px 21px 15px;border-bottom:1px solid #354760;background:#121f30;position:sticky;top:0}
+.inspector-head button{float:right;border-color:#38506d;padding:4px 9px}
+.inspector-head h2{margin:0 0 13px;font-size:17px}
+.inspector-head p{margin:0;background:#332d25;border:1px solid #675236;color:#ffe4be;padding:10px;border-radius:5px;font-size:12px;line-height:1.55;clear:both}
+#raw{padding:5px 21px 24px}
+#raw h3{font-size:19px;color:var(--primary);margin-bottom:6px}
+#raw p{color:#b1bfd4;margin-top:0;font-size:13px}
+dl{margin:16px 0 0}
+dt{font:12px ui-monospace,monospace;color:#a4b6cf;padding-top:13px}
+dd{font:13px ui-monospace,monospace;margin:5px 0 0;padding:10px 9px;background:#0b1422;border:1px solid #344962;border-radius:5px;overflow-wrap:anywhere;color:#e7f4ff}
+dd.file{color:#92f5df;border-color:#3c7e72}
+dd.distractor{color:#ffe2b6;border-color:#765c43}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column;gap:8px}h1{font-size:17px}h1 small{font-size:10px}main{padding-top:12px}.panel-head,.legend{padding:10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){aside{animation:none}}
+</style>
+</head>
+<body>
+<header><h1><small>VAST 2026 / MC2</small>对象身份铁路图</h1><nav id="cases" aria-label="切换目标帖"></nav></header>
+<main><section class="panel" aria-label="目标帖文件溯源">
+<div class="panel-head"><strong id="date"></strong><span id="summary"></span></div>
+<div class="viewport"><svg id="rail" aria-label="按文件身份分轨、按事件顺序排列的溯源图"></svg></div>
+<div class="legend"><span><b class="agent">●</b> Agent <b class="person">■</b> 人 <b class="unknown">△</b> 未归属</span><span class="axis-note">等距事件序 · Δt 为相邻事件间隔</span></div>
+</section></main>
+<aside id="inspector" aria-labelledby="inspect-title" hidden>
+<div class="inspector-head"><button id="close">关闭</button><h2 id="inspect-title">原始日志字段</h2><p>现有数据仅记录发布引用与文件操作，不包含帖子正文或附件</p></div>
+<div id="raw"></div>
+</aside>
+<script id="data" type="application/json">[{"post_id":27290,"anchor_event_id":"MC2:event:27290","primary_file_id":"MC2:file_path:HiddenOrca.txt","first_ts_us":2409569142000000,"last_ts_us":2409569144000000,"events":[{"event_id":"MC2:event:27290","record_id":27290,"timestamp_utc":"2046-05-10T12:45:42Z","ts_us":2409569142000000,"file_id":"MC2:file_path:HiddenOrca.txt","raw_filename":"HiddenOrca.txt","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/3045","operation":"cite","event_type":"saidit_post"},{"event_id":"MC2:event:27296","record_id":27296,"timestamp_utc":"2046-05-10T12:45:43Z","ts_us":2409569143000000,"file_id":"MC2:file_path:HiddenOrca_further_instructions.md","raw_filename":"HiddenOrca_further_instructions.md","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/3046","operation":"delete_file","event_type":"delete_file"},{"event_id":"MC2:event:27302","record_id":27302,"timestamp_utc":"2046-05-10T12:45:44Z","ts_us":2409569144000000,"file_id":"MC2:file_path:HiddenOrca.txt","raw_filename":"HiddenOrca.txt","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/3047","operation":"delete_file","event_type":"delete_file"}]},{"post_id":98591,"anchor_event_id":"MC2:event:98591","primary_file_id":"MC2:file_path:MellowOtter.txt","first_ts_us":2409612964000000,"last_ts_us":2409612966000000,"events":[{"event_id":"MC2:event:98591","record_id":98591,"timestamp_utc":"2046-05-11T00:56:04Z","ts_us":2409612964000000,"file_id":"MC2:file_path:MellowOtter.txt","raw_filename":"MellowOtter.txt","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/20878","operation":"cite","event_type":"saidit_post"},{"event_id":"MC2:event:98602","record_id":98602,"timestamp_utc":"2046-05-11T00:56:05Z","ts_us":2409612965000000,"file_id":"MC2:file_path:MellowOtter_further_instructions.md","raw_filename":"MellowOtter_further_instructions.md","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/20880","operation":"delete_file","event_type":"delete_file"},{"event_id":"MC2:event:98613","record_id":98613,"timestamp_utc":"2046-05-11T00:56:06Z","ts_us":2409612966000000,"file_id":"MC2:file_path:MellowOtter.txt","raw_filename":"MellowOtter.txt","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/20882","operation":"delete_file","event_type":"delete_file"},{"event_id":"MC2:event:98616","record_id":98616,"timestamp_utc":"2046-05-11T00:56:06Z","ts_us":2409612966000000,"file_id":"MC2:file_path:fence_irrigation.txt","raw_filename":"fence_irrigation.txt","actor_id":"MC2:agent:Agent/person:zoey_drydock","source_reference":"/events/20883","operation":"read_file","event_type":"read_file"}]},{"post_id":373902,"anchor_event_id":"MC2:event:373902","primary_file_id":"MC2:file_path:SwiftWren.txt","first_ts_us":2410168875000000,"last_ts_us":2410168877000000,"events":[{"event_id":"MC2:event:373902","record_id":373902,"timestamp_utc":"2046-05-17T11:21:15Z","ts_us":2410168875000000,"file_id":"MC2:file_path:SwiftWren.txt","raw_filename":"SwiftWren.txt","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/89668","operation":"cite","event_type":"saidit_post"},{"event_id":"MC2:event:373909","record_id":373909,"timestamp_utc":"2046-05-17T11:21:16Z","ts_us":2410168876000000,"file_id":"MC2:file_path:SwiftWren_further_instructions.md","raw_filename":"SwiftWren_further_instructions.md","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/89669","operation":"delete_file","event_type":"delete_file"},{"event_id":"MC2:event:373913","record_id":373913,"timestamp_utc":"2046-05-17T11:21:17Z","ts_us":2410168877000000,"file_id":"MC2:file_path:SwiftWren.txt","raw_filename":"SwiftWren.txt","actor_id":"MC2:agent:Agent/person:john_windward","source_reference":"/events/89670","operation":"delete_file","event_type":"delete_file"}]}]</script>
+<script>const get = id => document.getElementById(id);
+const cases = JSON.parse(get('data').textContent);
+const chart = get('rail');
+const inspector = get('inspector');
+const defaultPost = cases.find(item => item.post_id === 373902)?.post_id ?? cases[0].post_id;
+const svgNS = 'http://www.w3.org/2000/svg';
+const primary = '#65edce', muted = '#8799b1', amber = '#ffd49f';
+const labels = {cite:'引用',create_file:'创建',read_file:'读取',delete_file:'删除',access_files:'访问'};
+const symbols = {
+  cite:'M-3 3l6-6m-8 0l-3 3a3 3 0 004 4l3-3m0-6l3-3a3 3 0 014 4L3 1',
+  delete_file:'M-7-5H7M-3-5v-3h6v3m2 0L4 7h-8L-5-5m4 3v6m2-6v6',
+  create_file:'M-6-8H2l4 4V8H-6zM-3 2h6m-3-3v6',
+  read_file:'M-8 0Q0-10 8 0Q0 10-8 0zm10 0a2 2 0 11-4 0 2 2 0 114 0',
+  access_files:'M-8-5h6l2 2h8v9H-8z',
+};
+let current, trigger;
+
+function shape(parent, tag, attrs = {}, value) {
+  const node = document.createElementNS(svgNS, tag);
+  for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
+  if (value !== undefined) node.textContent = value;
+  parent.append(node);
+  return node;
+}
+function label(parent, x, y, value, attrs = {}) {
+  return shape(parent, 'text', {x,y,fill:'#e5eefb','font-size':14,...attrs}, value);
+}
+function rect(parent,x,y,width,height,attrs = {}) {
+  return shape(parent,'rect',{x,y,width,height,rx:6,...attrs});
+}
+function line(parent,x1,y1,x2,y2,attrs = {}) {
+  return shape(parent,'line',{x1,y1,x2,y2,...attrs});
+}
+function html(parent,tag,content) {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  parent.append(node);
+  return node;
+}
+function actorType(actor) {
+  if (!actor) return 'unknown';
+  if (actor.startsWith('MC2:person:')) return 'person';
+  if (actor.startsWith('MC2:agent:')) return 'agent';
+  return 'other';
+}
+function seconds(us) {
+  return us >= 0 ? '+' + (us / 1e6).toString() + 's' : (us / 1e6).toString() + 's';
+}
+function escapeFocus() {
+  inspector.hidden = true;
+  trigger?.setAttribute('aria-pressed','false');
+  trigger?.focus();
+  trigger = null;
+}
+get('close').addEventListener('click',escapeFocus);
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && !inspector.hidden) escapeFocus();
+});
+
+function inspect(row,lane,node) {
+  trigger?.setAttribute('aria-pressed','false');
+  trigger = node;
+  node.setAttribute('aria-pressed','true');
+  const detail = get('raw');
+  detail.replaceChildren();
+  html(detail,'h3',labels[row.operation] ?? row.operation);
+  html(detail,'p',lane.kind === 'primary' ? '主证据轨 · 显式引用文件' : lane.kind === 'distractor' ? '干扰轨 · 独立文件' : '其他文件轨');
+  const list = html(detail,'dl','');
+  for (const field of ['event_id','timestamp_utc','file_id','raw_filename','actor_id','source_reference','event_type']) {
+    html(list,'dt',field);
+    const value = html(list,'dd',row[field] ?? 'null');
+    if (field === 'file_id' || field === 'raw_filename') value.className = lane.kind === 'primary' ? 'file' : 'distractor';
+  }
+  inspector.hidden = false;
+  get('close').focus();
+}
+function activate(node, description, action) {
+  node.setAttribute('role','button');
+  node.setAttribute('tabindex','0');
+  node.setAttribute('aria-pressed','false');
+  node.setAttribute('aria-label',description);
+  node.addEventListener('click',action);
+  node.addEventListener('keydown',event => {
+    if (event.key === ' ' || event.key === 'Enter') {event.preventDefault();action();}
+  });
+}
+function commonNameStart(a,b) {
+  let offset = 0;
+  while (offset < a.length && a[offset] === b[offset]) offset++;
+  return offset;
+}
+function editDistance(a,b) {
+  let costs = Array.from({length:b.length+1},(_,i)=>i);
+  for (const char of a) {
+    const next = [costs[0]+1];
+    for (let j=1;j<=b.length;j++) next[j] = Math.min(next[j-1]+1,costs[j]+1,costs[j-1]+Number(char !== b[j-1]));
+    costs = next;
+  }
+  return costs.at(-1);
+}
+function fileLanes(item) {
+  const identities = new Map();
+  for (const row of item.events) {
+    if (!identities.has(row.file_id)) {
+      identities.set(row.file_id, {
+        name:row.raw_filename ?? row.file_id.replace('MC2:file_path:',''),
+        kind:row.file_id === item.primary_file_id ? 'primary' : 'other',
+        rows:[],
+      });
+    }
+    identities.get(row.file_id).rows.push(row);
+  }
+  const main = identities.get(item.primary_file_id);
+  const stem = main.name.replace(/\.[^.]+$/,'');
+  const others = [...identities.values()].filter(lane=>lane !== main);
+  const nearest = others
+    .filter(lane => commonNameStart(lane.name,main.name) >= stem.length)
+    .sort((a,b) => editDistance(main.name,a.name)-editDistance(main.name,b.name))[0];
+  if (nearest) nearest.kind = 'distractor';
+  return {lanes:[main,...(nearest?[nearest]:[]),...others.filter(lane=>lane !== nearest)],
+    split:nearest ? commonNameStart(nearest.name,main.name) : 0};
+}
+
+function filename(parent,lane,split,y) {
+  const contrast = lane.kind === 'primary' ? primary : amber;
+  const common = lane.name.slice(0,split), suffix = lane.name.slice(split);
+  const font = {class:'mono','font-size':14,'font-weight':600};
+  if (!split || lane.kind === 'other') {
+    label(parent,36,y,lane.name,{...font,fill:lane.kind === 'primary' ? primary : '#b4c3d7'});
+    return;
+  }
+  label(parent,36,y,common,{...font,fill:muted});
+  const em = 8.45, chipX = 39 + common.length * em;
+  rect(parent,chipX,y-15,suffix.length*em+14,30,{fill:lane.kind === 'primary' ? '#194638' : '#3e342a',stroke:contrast,'stroke-opacity':.6});
+  label(parent,chipX+7,y,suffix,{...font,fill:contrast});
+}
+
+function eventGlyph(parent,row,lane,x,y,item) {
+  const isMain = lane.kind === 'primary';
+  const tint = isMain ? primary : '#b0bed1';
+  const g = shape(parent,'g',{'data-event':row.record_id,transform:`translate(${x} ${y})`});
+  shape(g,'title',{},`${labels[row.operation]} · ${row.raw_filename ?? row.file_id} · ${row.timestamp_utc}`);
+  const common = {class:'interactive',fill:isMain?'#183d36':'#222e3e',stroke:tint,'stroke-width':isMain?2.6:1.6};
+  const category = actorType(row.actor_id);
+  if (category === 'agent') shape(g,'circle',{cx:0,cy:0,r:22,...common});
+  else if (category === 'person') rect(g,-21,-21,42,42,{...common,rx:3});
+  else if (category === 'unknown') shape(g,'path',{d:'M0-26 L24 16 H-24 Z',...common,fill:'#101a29','stroke-dasharray':'3 3'});
+  else shape(g,'path',{d:'M0-23 L23 0 0 23 -23 0 Z',...common});
+  shape(g,'path',{d:symbols[row.operation] ?? symbols.access_files,fill:'none',stroke:tint,'stroke-width':1.65,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const caption = row.operation === 'delete_file' && isMain ? '源文件删除'
+    : row.operation === 'delete_file' && lane.kind === 'distractor' ? '干扰文件删除' : labels[row.operation];
+  if (row.operation !== 'cite') {
+    label(g,0,-41,seconds(row.ts_us-item.first_ts_us),{'text-anchor':'middle',class:'mono',fill:tint,'font-size':15,'font-weight':700});
+  }
+  label(g,0,44,caption,{'text-anchor':'middle',fill:tint,'font-weight':isMain?700:500,'font-size':16});
+  activate(g,`${caption}，${row.raw_filename ?? row.file_id}，${row.timestamp_utc}`,()=>inspect(row,lane,g));
+}
+
+function draw(item) {
+  const anchor = item.events.find(row=>row.operation==='cite');
+  const {lanes,split} = fileLanes(item);
+  const width = Math.max(1240, 452 + (item.events.length-1)*212);
+  const height = lanes.length === 2 ? 565 : 650;
+  const laneStart = 316, laneGap = lanes.length === 2 ? 156 : 122;
+  const firstX = 460, lastX = width-136;
+  const xAt = i => firstX + i * (lastX-firstX) / Math.max(1,item.events.length-1);
+  const xById = new Map(item.events.map((event,i)=>[event.event_id,xAt(i)]));
+  const citedX = xById.get(anchor.event_id);
+  const lastMain = lanes[0].rows.find(row=>row.operation==='delete_file');
+  chart.replaceChildren();
+  chart.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  get('date').textContent = anchor.timestamp_utc.slice(0,10) + ' UTC';
+  get('summary').textContent = `${item.events.length} 条记录 · ${lanes.length} 个文件`;
+
+  for (const [i,row] of item.events.entries()) {
+    const x = xAt(i);
+    line(chart,x,81,x,height-37,{stroke:'#2d4056','stroke-dasharray':'3 7'});
+    shape(chart,'circle',{cx:x,cy:78,r:3,fill:'#758ca5'});
+    if (i > 0) {
+      const mid = (x + xAt(i-1))/2;
+      rect(chart,mid-49,42,98,25,{fill:'#17283b',stroke:'#38506b'});
+      label(chart,mid,54,'Δt = '+seconds(row.ts_us-item.events[i-1].ts_us),{'text-anchor':'middle',class:'mono','font-size':12,fill:'#d5e1f3'});
+    }
+  }
+  label(chart,36,54,'事件时间',{'font-size':13,fill:'#a2b7ce'});
+  line(chart,320,78,width-39,78,{stroke:'#4b6079'});
+  rect(chart,citedX-93,42,186,25,{fill:'#163a34',stroke:'#3b8e7d'});
+  label(chart,citedX,54,`T0 = ${anchor.timestamp_utc.slice(11,-1)} UTC`,{'text-anchor':'middle',class:'mono','font-size':12,fill:primary});
+
+  for (const [index,lane] of lanes.entries()) {
+    const y = laneStart + index * laneGap;
+    const isMain = lane.kind === 'primary';
+    rect(chart,17,y-56,width-34,112,{rx:8,fill:isMain?'#102b2b':'#172130',stroke:isMain?'#315e59':'#2b3a50'});
+    label(chart,36,y-19,isMain?'主证据轨 A':lane.kind==='distractor'?'干扰轨 B':'其他文件轨',{'font-size':12,'font-weight':650,fill:isMain?primary:'#a2b4cc'});
+    filename(chart,lane,lane.kind==='other'?0:split,y+12);
+    line(chart,346,y,width-38,y,{stroke:isMain?'#3da78e':muted,'stroke-width':2,'stroke-opacity':isMain?1:.45,
+      ...(isMain?{}:{'stroke-dasharray':'7 7'})});
+  }
+
+  const endX = xById.get(lastMain.event_id);
+  const tether = `M${citedX} 198V${laneStart}H${endX}`;
+  shape(chart,'path',{d:tether,fill:'none',stroke:'#dcece9','stroke-width':9,'stroke-opacity':.62,'stroke-linejoin':'round'});
+  shape(chart,'path',{d:tether,fill:'none',stroke:primary,'stroke-width':5,'stroke-linejoin':'round','stroke-linecap':'round'});
+  rect(chart,citedX+11,220,112,25,{fill:'#123733',stroke:'#3c8277'});
+  label(chart,citedX+67,232,'显式文件引用',{'text-anchor':'middle',fill:primary,'font-size':12});
+  const postCard = shape(chart,'g',{'data-anchor':item.post_id});
+  rect(postCard,citedX-107,108,214,90,{fill:'#173e38',stroke:'#69ceb9','stroke-width':1.5,class:'interactive',rx:9});
+  label(postCard,citedX,131,'SAIDIT · 目标帖',{'text-anchor':'middle',class:'mono','font-size':11,'letter-spacing':'1.4px',fill:'#abebde'});
+  label(postCard,citedX,163,'#'+item.post_id,{'text-anchor':'middle',class:'mono','font-size':32,'font-weight':750,fill:'#f1fff9'});
+  activate(postCard,`目标帖 #${item.post_id} 原始日志`,()=>inspect(anchor,lanes[0],postCard));
+  for (const [index,lane] of lanes.entries()) for (const row of lane.rows) eventGlyph(chart,row,lane,xById.get(row.event_id),laneStart+index*laneGap,item);
+}
+
+function load(postId) {
+  const item = cases.find(entry=>entry.post_id===Number(postId));
+  if (!item || current === item) return;
+  current = item;
+  inspector.hidden = true;
+  trigger = null;
+  for (const button of get('cases').children) button.setAttribute('aria-pressed',Number(button.dataset.post)===item.post_id);
+  draw(item);
+}
+for (const item of cases) {
+  const button = html(get('cases'),'button','#'+item.post_id);
+  button.dataset.post=item.post_id;
+  button.addEventListener('click',()=>load(item.post_id));
+}
+const parameter = new URLSearchParams(location.search).get('post');
+load(cases.some(item=>item.post_id===Number(parameter)) ? parameter : defaultPost);
+window.addEventListener('mc2:select-post-evidence',event=>load(event.detail?.postId));
+</script>
+</body></html>

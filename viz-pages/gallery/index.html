@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>追踪异常 · 八图展台</title>
+  <link rel="stylesheet" href="/gallery.css">
+  <script src="/gallery.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity">
+      <span class="mark" aria-hidden="true"></span>
+      <div><small>VAST 2026</small><h1>追踪异常</h1></div>
+    </div>
+    <nav aria-label="八张可视化">
+      <a href="?chart=storyline" data-chart="storyline"><span>01</span>危机故事线</a>
+      <a href="?chart=alluvial" data-chart="alluvial"><span>02</span>系统日志</a>
+      <a href="?chart=roles" data-chart="roles"><span>03</span>发言排名</a>
+      <a href="?chart=chord" data-chart="chord"><span>04</span>部门邮件</a>
+      <a href="?chart=agent-network" data-chart="agent-network"><span>05</span>Agent 回复</a>
+      <a href="?chart=heatmap" data-chart="heatmap"><span>06</span>活动热力图</a>
+      <a href="?chart=petals" data-chart="petals"><span>07</span>运行花瓣</a>
+      <a href="?chart=radar" data-chart="radar"><span>08</span>差值雷达</a>
+    </nav>
+    <a id="standalone" href="/charts/storyline/" target="_blank" rel="noopener">单独打开 <span aria-hidden="true">↗</span></a>
+  </header>
+  <section class="chart-caption" aria-labelledby="chart-title"><h2 id="chart-title"></h2><p id="chart-guide"></p></section>
+  <main id="stage" aria-label="当前可视化">
+    <noscript><p>打开图表需要 JavaScript。</p></noscript>
+  </main>
+</body>
+</html>
