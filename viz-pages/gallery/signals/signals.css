@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #08121e;
+  color: #e8f2fd;
+  font:
+    14px system-ui,
+    "PingFang SC",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  height: 100dvh;
+  display: grid;
+  align-items: center;
+  overflow: auto;
+}
+#stage {
+  position: relative;
+  margin: auto;
+  min-width: min(100vw, 880px);
+  text-align: center;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+svg [data-msg] {
+  stroke: transparent;
+  stroke-width: 7px;
+}
+svg [data-msg]:hover,
+svg [data-sample]:hover {
+  r: 6px;
+  fill: white;
+}
+[data-node],
+[data-agent],
+[data-feather],
+[data-role],
+[data-phase],
+[data-crisis],
+[data-msg],
+[data-sender],
+[data-sample],
+[data-trend] {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.active {
+  filter: drop-shadow(0 0 5px #60dacf);
+}
+.dim {
+  opacity: 0.09 !important;
+}
+[data-sender] {
+  pointer-events: stroke;
+}
+[data-sender].active {
+  opacity: 0.92;
+  stroke: #62e4d1;
+  stroke-width: 3;
+}
+#tip,
+aside {
+  position: fixed;
+  z-index: 3;
+  border: 1px solid #365573;
+  background: #091a2bf5;
+  box-shadow: 0 10px 40px #020b1580;
+  border-radius: 10px;
+  padding: 14px 18px;
+  white-space: pre-line;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#tip {
+  pointer-events: none;
+  max-width: min(360px, 90vw);
+  font-size: 13px;
+}
+aside {
+  right: 10px;
+  top: 12px;
+  max-height: 92dvh;
+  overflow: auto;
+  width: min(420px, 95vw);
+  border-top: 2px solid #62e4d1;
+}
+h3 {
+  margin: 0 55px 12px 0;
+  color: #80e2d5;
+}
+button,
+select {
+  cursor: pointer;
+  background: #102536;
+  border: 1px solid #38516a;
+  border-radius: 5px;
+  padding: 5px 10px;
+  color: #cfdeed;
+  font: inherit;
+}
+button:hover,
+button.on,
+select:hover {
+  background: #164045;
+  border-color: #5bc4be;
+  color: #a7fff1;
+}
+#close {
+  float: right;
+}
+.tools,
+input {
+  position: absolute;
+  display: flex;
+  gap: 0.5em;
+  font-size: clamp(11px, 1vw, 15px);
+  align-items: center;
+}
+input {
+  margin: 0;
+  accent-color: #ae9afc;
+  cursor: ew-resize;
+}
+[hidden] {
+  display: none !important;
+}
+svg [role="button"]:focus-visible {
+  outline: 2px solid #64dfce;
+}

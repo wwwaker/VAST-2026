@@ -97,6 +97,17 @@ def custom_comparison():
     return payload
 
 
+@app.get("/api/gallery/signals/{scene}")
+def signal_scene(scene: str):
+    # Delay the one-time aggregation until the first of the six views opens.
+    from signal_scenes import scenes
+
+    if scene not in scenes:
+        raise HTTPException(404, "未知视图")
+    return scenes[scene]
+
+
+app.mount("/signals", StaticFiles(directory=HERE / "signals", html=True))
 app.mount("/comparison", StaticFiles(directory=HERE / "comparison", html=True))
 app.mount("/charts/storyline", StaticFiles(directory=STANDALONE / "mc1-storyline", html=True))
 app.mount("/charts/alluvial", StaticFiles(directory=STANDALONE / "mc2-alluvial/dist", html=True))

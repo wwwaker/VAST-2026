@@ -1,4 +1,11 @@
 const routes = {
+  plumes: '/signals/?view=plumes',
+  river: '/signals/?view=river',
+  week: '/signals/?view=week',
+  terrain: '/signals/?view=terrain',
+  rings: '/signals/?view=rings',
+  rain: '/signals/?view=rain',
+
   storyline: '/embedded/storyline',
   alluvial: '/embedded/alluvial',
   roles: '/embedded/exhibit?view=roles',
@@ -9,6 +16,13 @@ const routes = {
   radar: '/comparison/?view=radar',
 };
 const captions = {
+  plumes: ['贡献羽谱','选中智能体，对照峰值期与常规期的组内贡献。'],
+  river: ['信息河','每颗珠点代表一条消息，选择角色或时段可筛选。'],
+  week: ['七日走势','拖动游标，同步比较七天内同一小时的操作差额。'],
+  terrain: ['活动地形','移动时间截面，比较文件操作与任务派发次数。'],
+  rings: ['任务双环','外环为智能体，内环为接收人。点击节点锁定任务关系。'],
+  rain: ['雨云分布','比较峰值期与常规期的小时分布，移动游标读取累计占比。'],
+
   storyline: ['危机故事线','每条线代表一个角色，沿时间排列发言。'],
   alluvial: ['日志流向','色带连接执行者、操作和对象，橙色表示未记录执行者。'],
   roles: ['发言排名','位置表示发言名次，线宽表示公开发言占比。'],
@@ -30,6 +44,7 @@ function show() {
     if (link.dataset.chart === chart) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
+  document.querySelector('nav [aria-current]')?.scrollIntoView({block:'nearest', inline:'nearest'});
   const [title, guide] = captions[chart];
   document.querySelector('#chart-title').textContent = title;
   document.querySelector('#chart-guide').textContent = guide;
