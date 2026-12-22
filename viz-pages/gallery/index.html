@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>追踪异常 · 十四图展台</title>
-  <link rel="stylesheet" href="/gallery.css">
-  <script src="/gallery.js" defer></script>
+  <link rel="icon" href="data:,"><title>追踪异常 · 可视调查</title>
+  <link rel="stylesheet" href="/gallery.css?rev=gallery25">
+  <link rel="stylesheet" href="/lab/theme.css?rev=gallery25">
+  <script src="/lab/guide.js?rev=gallery25" defer></script>
+  <script src="/gallery.js?rev=gallery25" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -13,7 +15,21 @@
       <span class="mark" aria-hidden="true"></span>
       <div><small>VAST 2026</small><h1>追踪异常</h1></div>
     </div>
-    <nav aria-label="十四张可视化">
+    <div id="cases" class="tabs"></div>
+    <button id="all">图表目录</button><button id="focus-chart">专注读图</button>
+  </header>
+  <section class="rail">
+    <div id="questions" class="tabs"></div>
+    <button id="analysis">数据映射与结论 ↗</button>
+  </section>
+  <section class="charts">
+    <div id="choices" class="tabs"></div>
+    <a id="standalone" target="_blank" rel="noopener">单独打开 ↗</a>
+  </section>
+  <main id="stage" aria-label="当前可视化"></main>
+  <dialog id="overview">
+    <header><h2>图表目录</h2><button aria-label="关闭">关闭 ×</button></header>
+    <nav aria-label="三十张可视化">
       <a href="?chart=storyline" data-chart="storyline"><span>01</span>危机故事线</a>
       <a href="?chart=alluvial" data-chart="alluvial"><span>02</span>系统日志</a>
       <a href="?chart=roles" data-chart="roles"><span>03</span>发言排名</a>
@@ -24,16 +40,26 @@
       <a href="?chart=radar" data-chart="radar"><span>08</span>差值雷达</a>
       <a href="?chart=plumes" data-chart="plumes"><span>09</span>贡献羽谱</a>
       <a href="?chart=river" data-chart="river"><span>10</span>信息河</a>
-      <a href="?chart=week" data-chart="week"><span>11</span>七日走势</a>
       <a href="?chart=terrain" data-chart="terrain"><span>12</span>活动地形</a>
       <a href="?chart=rings" data-chart="rings"><span>13</span>任务双环</a>
       <a href="?chart=rain" data-chart="rain"><span>14</span>雨云分布</a>
+<a href="?chart=align" data-chart="align"><span>16</span>路径对齐</a>
+<a href="?chart=lineage" data-chart="lineage"><span>17</span>信息演化</a>
+<a href="?chart=arcs" data-chart="arcs"><span>18</span>异常传播</a>
+<a href="?chart=metro" data-chart="metro"><span>19</span>行为轨迹</a>
+<a href="?chart=matrix" data-chart="matrix"><span>20</span>异常矩阵</a>
+<a href="?chart=conflict" data-chart="conflict"><span>21</span>决策冲突</a>
+<a href="?chart=pulse" data-chart="pulse"><span>22</span>异常脉冲</a>
+<a href="?chart=migration" data-chart="migration"><span>25</span>行为迁移</a>
+<a href="?chart=embargo" data-chart="embargo"><span>26</span>禁令决策</a>
+<a href="?chart=relay" data-chart="relay"><span>27</span>任务接力</a>
+<a href="?chart=gate" data-chart="gate"><span>28</span>发布干预</a>
+<a href="?chart=system" data-chart="system"><span>29</span>协作架构</a>
     </nav>
-    <a id="standalone" href="/charts/storyline/" target="_blank" rel="noopener">单独打开 <span aria-hidden="true">↗</span></a>
-  </header>
-  <section class="chart-caption" aria-labelledby="chart-title"><h2 id="chart-title"></h2><p id="chart-guide"></p></section>
-  <main id="stage" aria-label="当前可视化">
-    <noscript><p>打开图表需要 JavaScript。</p></noscript>
-  </main>
+  </dialog>
+  <dialog id="report">
+    <header><b></b><button aria-label="关闭">关闭 ×</button></header>
+    <article></article>
+  </dialog>
 </body>
 </html>

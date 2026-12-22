@@ -185,7 +185,7 @@ export function Discover({
 
   const roleTracks = agentIds.map((id) => ({
     id,
-    opacity: activeRole && activeRole !== id ? 0.23 : 1,
+    opacity: activeRole && activeRole !== id ? 0.12 : 1,
     points: rankRows.map((row, index) => {
       const entry = row.agents.find((agent) => agent.agent === id);
 
@@ -194,7 +194,7 @@ export function Discover({
           ...entry,
           x: 145 + index * 246,
           y: 90 + (entry.rank - 1) * 55,
-          width: 1.4 + entry.share * 17,
+          width: 0.9 + entry.share * 24,
         }
       );
     }),
@@ -415,6 +415,9 @@ export function Discover({
               <g
                 key={id}
                 opacity={opacity}
+                data-track={id}
+                style={{ cursor: "pointer" }}
+                onClick={() => setRoleFilter(roleFilter === id ? "" : id)}
                 onPointerEnter={() => setRoleHover(id)}
                 onPointerLeave={() => setRoleHover("")}
               >
@@ -427,14 +430,21 @@ export function Discover({
                   const path = `M${point.x},${point.y - point.width} C${mid},${point.y - point.width} ${mid},${next.y - next.width} ${next.x},${next.y - next.width} L${next.x},${next.y + next.width} C${mid},${next.y + next.width} ${mid},${point.y + point.width} ${point.x},${point.y + point.width} Z`;
 
                   return (
-                    <path
-                      key={index}
-                      d={path}
-                      fill={roleInfo(id)[1]}
-                      fillOpacity=".43"
-                      stroke={roleInfo(id)[1]}
-                      strokeWidth="1"
-                    />
+                    <g key={index}>
+                      <path
+                        d={`M${point.x},${point.y} C${mid},${point.y} ${mid},${next.y} ${next.x},${next.y}`}
+                        stroke="transparent"
+                        strokeWidth={16}
+                        fill="none"
+                      />
+                      <path
+                        d={path}
+                        fill={roleInfo(id)[1]}
+                        fillOpacity={activeRole === id ? 0.95 : 0.65}
+                        stroke={roleInfo(id)[1]}
+                        strokeWidth="1"
+                      />
+                    </g>
                   );
                 })}
               </g>
@@ -507,6 +517,66 @@ export function Discover({
                 </g>
               );
             })}
+            <g
+              pointerEvents="none"
+              fontSize={15}
+            >
+              {activeRole ? (
+                <>
+                  <text
+                    x={145}
+                    y={42}
+                    fill={roleInfo(activeRole)[1]}
+                    fontWeight="bold"
+                  >
+                    {roleInfo(activeRole)[0]}
+                  </text>
+                  {roleTracks
+                    .find((t) => t.id === activeRole)
+                    ?.points.map((p, i) => (
+                      <text
+                        key={i}
+                        x={235 + i * 213}
+                        y={42}
+                        fill="var(--ex-muted)"
+                      >
+                        {p
+                          ? `公开 ${p.external}/${p.count} · ${(p.share * 100).toFixed(1)}%`
+                          : "无发言"}
+                      </text>
+                    ))}
+                </>
+              ) : (
+                <>
+                  <text
+                    x={150}
+                    y={40}
+                    fill="var(--ex-muted)"
+                  >
+                    悬停查看 Agent 各阶段占比 · 点击曲线锁定
+                  </text>
+                  {[0, 0.25, 0.5, 1].map((v, i) => (
+                    <g
+                      key={i}
+                      transform={`translate(${640 + i * 140} 32)`}
+                    >
+                      <line
+                        x2={55}
+                        stroke="var(--mc1-role-legal)"
+                        strokeWidth={1.8 + 48 * v}
+                      />
+                      <text
+                        x={65}
+                        y={5}
+                        fill="var(--ex-muted)"
+                      >
+                        {v * 100}%
+                      </text>
+                    </g>
+                  ))}
+                </>
+              )}
+            </g>
           </svg>
         </div>
         <div className="ex-stage-bottom ex-role-legend">
@@ -515,6 +585,8 @@ export function Discover({
               <button
                 key={id}
                 className="ex-legend-button"
+                onPointerEnter={() => setRoleHover(id)}
+                onPointerLeave={() => setRoleHover("")}
                 aria-label={`高亮${roleInfo(id)[0]}`}
                 aria-pressed={roleFilter === id}
                 onClick={() => setRoleFilter(roleFilter === id ? "" : id)}

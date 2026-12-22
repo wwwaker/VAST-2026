@@ -1,4 +1,4 @@
-"""Generate the six interactive gallery scenes from the local challenge snapshot."""
+"""Generate the five interactive gallery scenes from the local challenge snapshot."""
 from pathlib import Path
 from collections import Counter
 from math import sin, cos, tau, pi, ceil, log2, exp, sqrt, degrees
@@ -158,7 +158,6 @@ reg = [d for d in ds if d not in peak]
 init(805)
 tx(33, 44, '09', V, 18)
 tx(75, 45, '五位智能体贡献羽谱', W, 21)
-tx(1460, 45, '羽长为组内占比，中心为五人合计', M, 16, 'end')
 for (j, t) in enumerate(['文件操作', '任务派发', '其他操作']):
     legend(481 + j * 147, 94, t, [Y, V, C][j])
 ln(480, 106, 567, 106, Y, 2)
@@ -286,71 +285,8 @@ close()
 finish('river', messages=messages)
 
 
-# 七日走势
-init(652)
-ln(0, 2, 1500, 2, V, 3)
-ico(51, 43, 19, 1)
-tx(90, 55, '七日走势总览', W, 28)
-tx(32, 85, '每小时文件操作数减去任务派发数   ·   UTC', M)
-for (j, t) in enumerate(['文件更多', '任务更多']):
-    legend(1240 + 120 * j, 55, t, [B, R][j])
-tx(32, 118, '共用游标', W)
-mark(field='time')
-dates3 = ds[5:12]
-
 def diff(d):
     return [hours[d, h, 0] - hours[d, h, 2] for h in range(24)]
-lim = ceil(max((abs(v) for d in dates3 for v in diff(d))) / 10) * 10
-vs = []
-for j in range(8):
-    x = 30 + j % 4 * 363
-    y = 137 + j // 4 * 237
-    box(x, y, 350, 224, '#102134' if j < 7 else '#233052', 5, 1, V if j == 0 else G)
-    if j == 7:
-        tx(x + 19, y + 61, '文件操作更多', M)
-        mark(field='summary')
-        tx(x + 19, y + 116, str(sum((v > 0 for v in vs))), V, 46)
-        mark(field='positive')
-        tx(x + 60, y + 115, '/ 7 天', W, 20)
-        ln(x + 20, y + 136, x + 330, y + 136, M)
-        for (k, t) in enumerate(['文件多', '持平', '任务多']):
-            tx(x + 20 + k * 100, y + 170, t, M)
-            tx(x + 20 + k * 100, y + 198, sum(((v > 0) - (v < 0) == 1 - k for v in vs)), W, 20)
-            mark(count=k)
-        break
-    d = dates3[j]
-    v = diff(d)
-    vs.append(v[10])
-    tx(x + 13, y + 29, d[5:], W, 18)
-    tx(x + 13, y + 52, '文件 − 任务', M, 13)
-    tx(x + 335, y + 43, f'{v[10]:+} 条', C, 17, 'end')
-    mark(day=j)
-    u = x + 53
-    z = y + 121
-    box(u, z - 50, 273, 50, B, 0, 0.09)
-    box(u, z, 273, 50, R, 0, 0.07)
-    for k in [-1, 0, 1]:
-        tx(u - 6, z + k * 50 + 4, -k * lim, M, 11, 'end')
-    ln(u, z, u + 273, z, M, 0.6)
-    ln(u + 118.7, z - 51, u + 118.7, z + 52, V, 1)
-    mark(cursor=j)
-    for (h, val) in enumerate(v):
-        px = u + h * 273 / 23
-        py = z - val * 50 / lim
-        co = B if val >= 0 else R
-        if h:
-            ln(*last, px, py, co, 2)
-        dot(px, py, 4 if h == 10 else 2.2, co)
-        mark(hour=h)
-        last = (px, py)
-    box(u - 6, z - 55, 285, 110, 'transparent')
-    mark(trend=j)
-    tx(u, y + 187, '00', M, 11)
-    tx(u + 274, y + 187, '23', M, 11, 'end')
-    tx(x + 14, y + 212, '全天差额', M, 13)
-    tx(x + 330, y + 212, f'{sum(v):+} 条', W, 14, 'end')
-tx(32, 635, '各日共用纵轴和小时刻度   ·   竖线对应同一小时', M)
-finish('week', days=dates3, series=[diff(d) for d in dates3])
 
 
 # 活动地形
@@ -456,7 +392,6 @@ for (i, (x, y)) in enumerate(p):
         center(x, 966, f'{i + 2:02}:00', M, 13)
 ln(p[idx][0], 840, p[idx][0], 942, Y)
 mark(needle=1)
-tx(35, 998, '高度表示每小时操作次数差的绝对值，颜色表示差额方向。', M, 14)
 finish('terrain', hours=[[hours[ds[4], h, g] for g in (0, 2)] for h in range(2, 18)])
 
 
@@ -500,7 +435,6 @@ def rain(metric):
     box(2, 43, 1496, 775, '#102032', 6)
     samples = []
     ico(45, 68, 17, 4)
-    tx(77, 74, '曲线越高，该范围内的小时越集中', M)
     legend(1150, 75, '峰值期', V)
     legend(1270, 75, '常规期', C)
 
@@ -551,7 +485,6 @@ def rain(metric):
         tx(66, 745 - j * 75, str(50 * j) + '%', M, 13, 'end')
         ln(80, 741 - j * 75, 1450, 741 - j * 75, M, 0.5, 0.4)
     tx(1466, 794, '每小时日志量（条，log₂ 刻度）', M, 15, 'end')
-    tx(22, 832, '每点代表一个小时，单组最多展示 130 个分位样本。分布按全部小时统计。', M, 14)
     finish('rain-' + metric, samples=samples)
 for metric in ['all', '0', '1', '2', '3', '4']:
     rain(metric)

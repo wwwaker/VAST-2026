@@ -42,7 +42,7 @@ def workspace_embed():
 
 @app.get("/embedded/exhibit", include_in_schema=False)
 def embedded_exhibit():
-    trim = """<style>
+    trim = """<link rel="stylesheet" href="/lab/theme.css?rev=atlas1"><style>
         .exhibit .ex-masthead, .exhibit .ex-chapter-label,
         .exhibit .ex-heading, .exhibit .ex-view-tabs, .exhibit .ex-footer,
         .exhibit .ex-notes, .exhibit .ex-stage-top .ex-kpis { display:none }
@@ -72,7 +72,7 @@ def embedded_standalone(chart: str):
             </style><script src="/alluvial-copy.js" defer></script>"""
     else:
         raise HTTPException(404, "图表不存在")
-    return HTMLResponse(index.read_text(encoding="utf-8").replace("<head>", "<head>" + trim, 1))
+    return HTMLResponse(index.read_text(encoding="utf-8").replace("<head>", "<head>" + trim, 1).replace("</head>", '<link rel="stylesheet" href="/lab/theme.css?rev=atlas1"></head>', 1))
 
 
 @app.get("/api/gallery/custom-comparison", include_in_schema=False)
@@ -107,6 +107,25 @@ def signal_scene(scene: str):
     return scenes[scene]
 
 
+from investigation import bundle, sample
+
+
+@app.get("/api/investigation")
+def lab_data():
+    return bundle()
+
+
+@app.get("/api/investigation/sample")
+def lab_sample(actor: str, start: str, end: str, column: int):
+    return sample(actor,start,end,column)
+
+
+@app.get("/lab/d3.js")
+def lab_d3():
+    return FileResponse(REPO / "frontend/node_modules/d3/dist/d3.min.js")
+
+
+app.mount("/lab", StaticFiles(directory=HERE / "lab", html=True))
 app.mount("/signals", StaticFiles(directory=HERE / "signals", html=True))
 app.mount("/comparison", StaticFiles(directory=HERE / "comparison", html=True))
 app.mount("/charts/storyline", StaticFiles(directory=STANDALONE / "mc1-storyline", html=True))

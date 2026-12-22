@@ -195,11 +195,11 @@ function drawRadar(card, pair) {
 
 function render() {
   const selected = $('condition').value;
-  const visible = pairs.filter(pair => pair.current.scenario === selected);
+  const visible = selected==="all" ? pairs : pairs.filter(pair => pair.current.scenario === selected);
   $('counts').textContent = `${visible.length} 组对照`;
   $('matrix').replaceChildren();
   $('summary').textContent = describe(visible,selected);
-  $('summary').hidden = false;
+  $('summary').hidden = true;
   for (const pair of visible) {
     const card = document.createElement('button');
     card.className = 'card';
@@ -211,7 +211,7 @@ function render() {
     model.className = 'model';
     model.textContent = pair.current.model;
     task.className = 'task';
-    task.textContent = taskName(pair.current.fixture);
+    task.textContent = (selected==='all'?variants[pair.current.scenario]+' · ':'')+taskName(pair.current.fixture);
     card.append(model,task);
     addText(card,'span',outcomeLabel(pair),'outcome');
     card.addEventListener('click',() => inspect(pair));
@@ -246,12 +246,13 @@ async function load() {
   maxima = axes.map((_,i) => Math.max(0,...data.runs.map(run => run.metrics[i] ?? 0)));
   deltaMaxima = axes.map((_,i) => Math.max(0,...pairs.map(pair => Math.abs(deltaAt(pair,i) ?? 0))));
   $('scale').textContent = radar ? '差值 = 变体减正常运行 · 同一指标共用刻度' : '瓣长按各指标的全量最大值换算';
+  $('condition').add(new Option('全部情形','all'));
   for (const [id,label] of Object.entries(variants)) {
     if (pairs.some(pair => pair.current.scenario === id)) $('condition').add(new Option(label,id));
   }
   $('condition').disabled = false;
   $('status').hidden = true;
-  const preferred = sessionStorage.getItem(preference);
-  applyCondition(Object.hasOwn(variants,preferred) && pairs.some(pair => pair.current.scenario === preferred) ? preferred : $('condition').value);
+  const preferred = 'all';
+  applyCondition(preferred);
 }
 load().catch(error => { $('status').textContent = error.message; });

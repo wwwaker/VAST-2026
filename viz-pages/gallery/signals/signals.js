@@ -107,28 +107,75 @@ function river({ messages }) {
   const dots = all("[data-msg]"),
     filters = all("[data-role],[data-phase],[data-crisis]");
   let selected;
-  function choose(el) {
-    selected = selected === el ? null : el;
-    filters.forEach((g) => g.classList.toggle("active", g === selected));
+  const publicPost = (m) => m[4] === "public_post";
+  const summary = (rows) =>
+    rows.filter(publicPost).length +
+    " / " +
+    rows.length +
+    " 条 · " +
+    ((100 * rows.filter(publicPost).length) / rows.length).toFixed(1) +
+    "%";
+  const title = Array.from(svg.querySelectorAll("text")).find((n) =>
+    n.textContent.includes("912"),
+  );
+  const original = title?.textContent;
+  function paint(el) {
+    filters.forEach((g) => g.classList.toggle("active", g === el));
+    const rows = [];
     dots.forEach((dot) => {
-      const [ts, role] = messages[dot.dataset.msg],
-        d = selected?.dataset;
+      const m = messages[dot.dataset.msg],
+        [ts, role] = m,
+        d = el?.dataset;
       const match =
         !d ||
         d.role === role ||
         d.phase === dot.dataset.stage ||
         (d.crisis && ts.startsWith("2046-06-05"));
+      if (match) rows.push(m);
       dot.style.opacity = match ? "1" : ".055";
       dot.style.pointerEvents = match ? "" : "none";
     });
+    if (title) title.textContent = el ? "公开 " + summary(rows) : original;
   }
-  filters.forEach((el) => bind(el, el.textContent, () => choose(el)));
+  function choose(el) {
+    selected = selected === el ? null : el;
+    paint(selected);
+  }
+  filters.forEach((el) => {
+    bind(el, el.textContent, () => choose(el));
+    const actor = el.dataset.role;
+    if (!actor) return;
+    const a = messages.filter((m) => m[1] === actor);
+    const before = a.filter((m) => m[0] < "2046-06-05"),
+      day = a.filter(
+        (m) => m[0] >= "2046-06-05" && m[0] <= "2046-06-05T17:25:00",
+      );
+    const label =
+      actor +
+      " · 公开发言占比\n危机前　" +
+      summary(before) +
+      "\n6/5 至 17:25　" +
+      summary(day) +
+      "\n亮圈为公开发言，点击锁定";
+    el.onpointerenter = () => paint(el);
+    el.onpointermove = (e) => hint(e, label);
+    el.onpointerleave = () => {
+      hide();
+      paint(selected);
+    };
+  });
   dots.forEach((dot) => {
     const [ts, role, body, id, action] = messages[dot.dataset.msg];
+    if (action === "public_post") dot.classList.add("public-bead");
     dot.onpointermove = (e) =>
       hint(
         e,
-        role + "  " + ts.replace("T", " ") + "\n" + String(body).slice(0, 115),
+        (action === "public_post" ? "公开 · " : "内部 · ") +
+          role +
+          "  " +
+          ts.replace("T", " ") +
+          "\n" +
+          String(body).slice(0, 115),
       );
     dot.onclick = () =>
       detail(
@@ -137,56 +184,6 @@ function river({ messages }) {
       );
   });
   reset = () => choose(null);
-}
-function week({ series }) {
-  const slider = document.createElement("input");
-  Object.assign(slider, { type: "range", min: 0, max: 23, value: 10 });
-  slider.setAttribute("aria-label", "共用小时");
-  slider.style.cssText = "left:11.3%;width:85%;top:15.7%";
-  stage.append(slider);
-  const points = all("[data-hour]");
-  function select(h) {
-    slider.value = h;
-    const v = series.map((row) => row[h]),
-      counts = [1, 0, -1].map(
-        (s) => v.filter((n) => Math.sign(n) === s).length,
-      );
-    $("[data-field=time]").textContent = "游标 " + time(h);
-    $("[data-field=summary]").textContent = time(h) + " / 文件操作更多";
-    $("[data-field=positive]").textContent = counts[0];
-    all("[data-count]").forEach(
-      (t) => (t.textContent = counts[t.dataset.count]),
-    );
-    all("[data-day]").forEach((t) => {
-      const n = v[t.dataset.day];
-      t.textContent = (n > 0 ? "+" : "") + n + " 条";
-      t.setAttribute("fill", n < 0 ? "#ff9384" : "#62e4d1");
-    });
-    all("[data-cursor]").forEach((t) =>
-      t.setAttribute(
-        "transform",
-        "translate(" + ((h * 273) / 23 - 118.7) + " 0)",
-      ),
-    );
-    points.forEach((p) => p.setAttribute("r", +p.dataset.hour === h ? 5 : 2.2));
-  }
-  slider.oninput = () => select(+slider.value);
-  all("[data-trend]").forEach(
-    (p) =>
-      (p.onpointermove = p.onclick =
-        (e) =>
-          select(
-            Math.max(
-              0,
-              Math.min(
-                23,
-                Math.round(((point(e).x - p.x.baseVal.value - 6) * 23) / 273),
-              ),
-            ),
-          )),
-  );
-  reset = () => select(10);
-  reset();
 }
 function terrain({ hours }) {
   const row = tools(36, 102),
@@ -447,7 +444,7 @@ async function load(metric = "all") {
     const h = svg.viewBox.baseVal.height;
     stage.style.width = "min(100vw," + 150000 / h + "dvh)";
     svg.onpointerleave = hide;
-    ({ plumes, river, week, terrain, rings, rain })[view](data, metric);
+    ({ plumes, river, terrain, rings, rain })[view](data, metric);
   } catch (err) {
     stage.textContent = err.message;
     console.error(err);

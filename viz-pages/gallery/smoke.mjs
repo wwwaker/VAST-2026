@@ -8,7 +8,7 @@ const b = await p.launch({
 try {
   const page = await b.newPage();
   await page.setViewport({ width: 1440, height: 860 });
-  page.setDefaultTimeout(6500);
+  page.setDefaultTimeout(12000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
@@ -19,8 +19,11 @@ try {
   const links = await page.$$eval("nav a", (els) =>
     els.map((a) => a.dataset.chart),
   );
-  assert.equal(links.length, 14);
+  assert.equal(links.length, 25);
+  const removed = ["week", "trace", "stars", "replay", "inference"];
+  for (const key of removed) assert.ok(!links.includes(key));
   for (const k of links) {
+    await page.click("#all");
     await page.click('nav [data-chart="' + k + '"]');
     const f = await (await page.$("iframe:not([hidden])")).contentFrame();
     await f.waitForFunction(() => {
@@ -31,6 +34,185 @@ try {
     });
     await new Promise((r) => setTimeout(r, 350));
     console.log("Rendered", k);
+    if (["petals", "radar"].includes(k))
+      assert.equal((await f.$$(".card")).length, 24);
+    if (k === "roles") {
+      await f.waitForSelector("[data-track] path");
+      await f.evaluate(() =>
+        document
+          .querySelector("[data-track]")
+          .dispatchEvent(new MouseEvent("click", { bubbles: true })),
+      );
+      await f.waitForFunction(() =>
+        document.querySelector(".ex-series")?.textContent.includes("公开 "),
+      );
+    }
+    if (k === "agent-network") {
+      assert.equal(
+        await f.$eval("main", (e) => getComputedStyle(e).backgroundColor),
+        "rgb(9, 22, 38)",
+      );
+      assert.equal((await f.$$("g.network")).length, 7);
+      assert.equal((await f.$$("g.network use")).length, 7);
+      assert.ok((await f.$$(".net-band")).length > 0);
+      await f.click("g.network circle");
+      await f.select('select[aria-label="时段"]', "3");
+      await f.select('select[aria-label="关系"]', "2");
+      await f.click(".net-row");
+      await f.click(".net-row");
+      await f.waitForSelector("aside:not([hidden])");
+      await f.click("#close");
+      await f.click("#reset");
+    }
+    if (["lineage", "arcs", "relay"].includes(k)) {
+      assert.equal(
+        await f.$("#atlas-overview, #atlas-detail, #atlas-stars"),
+        null,
+      );
+    }
+    if (f.url().includes("/lab/") && k !== "agent-network") {
+      if (await f.$("#atlas-detail")) {
+        if (["matrix", "pulse"].includes(k))
+          assert.equal((await f.$$(".atlas-row")).length, 49);
+        if (["system", "align", "metro", "conflict"].includes(k))
+          assert.equal((await f.$$(".atlas-item")).length, 32);
+        if (await f.$("#atlas-stars")) {
+          await f.click("#atlas-stars");
+          assert.ok(await f.$("main svg"));
+          if (["matrix", "pulse"].includes(k)) {
+            await f.click(".atlas-item");
+            assert.match(await f.$eval("svg", (s) => s.textContent), /100.0%/);
+            await f.evaluate(() =>
+              Array.from(document.querySelectorAll("section button"))
+                .find((b) => b.textContent === "细查选中项")
+                .click(),
+            );
+            await f.waitForSelector("#atlas-detail.on");
+            await f.click("#undo");
+            await f.waitForSelector("#atlas-stars.on");
+          }
+          await f.click("#atlas-overview");
+        }
+        await f.click("#atlas-detail");
+      }
+      const pick = async (label, n) => {
+        const selector = 'select[aria-label="' + label + '"]';
+        await f.select(selector, String(n));
+        assert.equal(
+          await f.$eval(selector, (el) => el.value),
+          String(n),
+          label,
+        );
+      };
+      const button = async (label) => {
+        await f.evaluate((t) => {
+          const b = [...document.querySelectorAll("section button")].find(
+            (el) => el.textContent === t,
+          );
+          if (!b) throw Error(t);
+          b.click();
+        }, label);
+      };
+      const result = () => f.$eval("svg", (s) => s.textContent);
+      if (k === "align") {
+        for (let i = 0; i < 8; i++) {
+          await pick("模型与任务", i);
+          assert.match(await result(), /100.0%/);
+        }
+        await button("真实时间");
+        await button("真实时间");
+        await button("只看差异");
+      }
+      if (k === "lineage") {
+        await button("MC2 文件字段");
+        await f.waitForFunction(() =>
+          document.querySelector("svg")?.textContent.includes("SwiftWren"),
+        );
+        await button("MC1 回复");
+        await pick("粒度", 1);
+        await button("展开");
+      }
+      if (k === "arcs") {
+        await button("步进");
+        await button("多跳回复");
+      }
+      if (k === "metro") {
+        for (let i = 0; i < 8; i++) {
+          await pick("模型与任务", i);
+          const s = await result();
+          assert.equal(s.match(/跳过 2 站/g)?.length, 1);
+          assert.match(s, /任务退回/);
+          assert.match(s, /v1 → v2/);
+          assert.equal((await f.$$(".station")).length, 36);
+        }
+        await pick("运行", 3);
+        assert.match(await result(), /任务退回/);
+        await button("步进");
+      }
+      if (k === "matrix") {
+        await pick("排序", 1);
+        await pick("分页", 2);
+        await pick("分页", 0);
+        await f.click("svg [data-cell]");
+        await f.waitForSelector("aside:not([hidden])");
+      }
+      if (k === "conflict") {
+        await button("只看冲突");
+        await f.click("svg g.hit");
+        await f.waitForSelector("aside:not([hidden])");
+      }
+      if (k === "pulse") {
+        await pick("粒度", 2);
+        await button("文件");
+      }
+      if (k === "migration") {
+        assert.match(await result(), /全部角色/);
+        await button("全体角色");
+        assert.match(await result(), /6 \/ 132/);
+        await f.click('[data-channel="2"] rect');
+        assert.match(await result(), /33 \/ 132/);
+        await button("按条数");
+        for (let i = 0; i < 7; i++) await pick("角色", i);
+      }
+      if (k === "embargo") {
+        assert.match(await result(), /35 分钟/);
+        await button("合规裁决 · 2");
+        assert.equal((await f.$$("g.moment")).length, 2);
+        await f.click("circle.moment");
+        await f.waitForSelector("aside:not([hidden])");
+        await f.click("#close");
+        await button("仅公开");
+        assert.equal((await f.$$("g.moment")).length, 3);
+      }
+      if (k === "relay") {
+        assert.match(await result(), /未归属 15 次/);
+        for (let i = 0; i < 3; i++) {
+          await pick("目标帖", i);
+          await button("汇总关系");
+          assert.match(await result(), /次发出方未归属/);
+          await button("汇总关系");
+          await button("最后 10 次");
+          await button("全程");
+        }
+      }
+      if (k === "gate") {
+        await pick("复核时间窗", 0);
+        assert.match(await result(), /0 \/ 108/);
+        await pick("复核时间窗", 1);
+        assert.match(await result(), /3 \/ 108/);
+        assert.match(await result(), /3 \/ 3/);
+      }
+      if (k === "system") {
+        for (let g = 0; g < 8; g++) {
+          await pick("模型与任务", g);
+          for (let i = 0; i < 4; i++) {
+            await pick("运行", i);
+            assert.match(await result(), /选定/);
+          }
+        }
+      }
+      await f.click("#reset");
+    }
     if (links.indexOf(k) < 8) continue;
 
     if (k === "plumes") {
@@ -42,18 +224,11 @@ try {
     }
     if (k === "river") {
       assert.equal((await f.$$("[data-msg]")).length, 912);
+      assert.equal((await f.$$(".public-bead")).length, 77);
       await f.click("[data-role]");
       await f.click("[data-role]");
       await f.click('[data-msg="39"]');
       await f.waitForSelector("aside:not([hidden])");
-    }
-    if (k === "week") {
-      await f.focus("input");
-      await page.keyboard.press("End");
-      assert.match(
-        await f.$eval("[data-field=time]", (n) => n.textContent),
-        /23:00/,
-      );
     }
     if (k === "terrain") {
       await f.click(".tools button:nth-child(2)");
@@ -77,6 +252,23 @@ try {
       );
       await new Promise((r) => setTimeout(r, 350));
       console.log(await f.$eval("select", (s) => s.value));
+    }
+  }
+  for (const c of ["MC1", "MC2", "MC3"]) {
+    await page.click('#cases a[href*="case=' + c + '"]');
+    await page.click("#analysis");
+    const reportKeys = await page.$$eval("#report article a", (els) =>
+      els.map((a) => new URL(a.href).searchParams.get("chart")),
+    );
+    assert.ok(reportKeys.length && reportKeys.every((k) => links.includes(k)));
+    await page.click("#report button");
+    const count = (await page.$$("#questions a")).length;
+    for (let i = 1; i <= count; i++) {
+      await page.click("#questions a:nth-child(" + i + ")");
+      const active = await page.$eval("#choices [aria-current]", (a) =>
+        new URL(a.href).searchParams.get("chart"),
+      );
+      assert.equal(new URL(page.url()).searchParams.get("chart"), active);
     }
   }
   assert.deepEqual(errors, []);

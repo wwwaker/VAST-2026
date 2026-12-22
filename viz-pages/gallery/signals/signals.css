@@ -33,6 +33,7 @@ svg [data-msg] {
   stroke: transparent;
   stroke-width: 7px;
 }
+svg .public-bead { r: 3.8px; stroke: #f5ffff; stroke-width: 1.25px; }
 svg [data-msg]:hover,
 svg [data-sample]:hover {
   r: 6px;

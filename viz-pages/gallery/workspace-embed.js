@@ -26,7 +26,10 @@ if (workspace) {
     if (!root) return false;
     const style = document.createElement('style');
     style.textContent = rules[workspace];
-    root.append(style);
+    const theme = document.createElement('link');
+    theme.rel = 'stylesheet';
+    theme.href = '/lab/theme.css?rev=atlas1';
+    root.append(style,theme);
     return true;
   }
 
