@@ -199,17 +199,7 @@ function embargo() {
       [e.id],
     );
   });
-  text(
-    690,
-    638,
-    "人工选取记录 · 点名不代表收到或执行指令 · 点击时间点或行查看原文",
-    M,
-    15,
-  );
-  info(
-    "虚线仅按时间串联人工选取的消息。授权来自发言者自述，红色为公开发帖。",
-    "migration",
-  );
+  info("", "migration");
 }
 const postOf = (c) => c.find((e) => e.details.content_source);
 const queues = (c) =>

@@ -10,7 +10,7 @@ try {
   await page.setViewport({ width: 1440, height: 860 });
   page.setDefaultTimeout(12000);
   const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("pageerror", (e) => errors.push(e.stack || e.message));
   page.on("response", (r) => {
     if (r.status() >= 400 && !r.url().endsWith("favicon.ico"))
       errors.push(r.url());
@@ -19,12 +19,25 @@ try {
   const links = await page.$$eval("nav a", (els) =>
     els.map((a) => a.dataset.chart),
   );
-  assert.equal(links.length, 25);
+  assert.equal(links.length, 37);
   const removed = ["week", "trace", "stars", "replay", "inference"];
   for (const key of removed) assert.ok(!links.includes(key));
+  if (process.env.MC1_ONLY) await page.setViewport({ width: 780, height: 820 });
+  const mc1Answers = [
+    "decision-flow",
+    "public-signals",
+    "silence",
+    "intern-signals",
+    "oversight",
+  ];
   for (const k of links) {
-    await page.click("#all");
-    await page.click('nav [data-chart="' + k + '"]');
+    if (process.env.MC1_ONLY && !mc1Answers.includes(k)) continue;
+    if (process.env.MC1_ONLY) {
+      await page.goto(new URL("?chart=" + k, page.url()).href);
+    } else {
+      await page.click("#all");
+      await page.click('nav [data-chart="' + k + '"]');
+    }
     const f = await (await page.$("iframe:not([hidden])")).contentFrame();
     await f.waitForFunction(() => {
       const root =
@@ -33,6 +46,73 @@ try {
       return !!root.querySelector("svg,canvas");
     });
     await new Promise((r) => setTimeout(r, 350));
+    assert.equal(new URL(page.url()).searchParams.get("chart"), k);
+    if (mc1Answers.includes(k)) {
+      assert.equal(new URL(f.url()).searchParams.get("answer"), k);
+      await f.waitForFunction(
+        (key) => {
+          const root = document;
+          const selector =
+            key === "decision-flow"
+              ? ".seqflow-svg"
+              : key.endsWith("-signals")
+                ? ".cell-selected"
+                : ".net-vis-stack .net-svg";
+          const chart = root.querySelector(selector);
+          if (
+            !chart ||
+            !chart.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            })
+          )
+            return false;
+          const rect = chart.getBoundingClientRect();
+          if (
+            Math.min(rect.right, innerWidth) <= Math.max(rect.left, 0) ||
+            Math.min(rect.bottom, innerHeight) <= Math.max(rect.top, 0)
+          )
+            return false;
+          if (!root?.querySelector(".answer-note")) return false;
+          const transcript = root.querySelector(".message")?.innerText || "";
+          switch (key) {
+            case "intern-signals":
+              return (
+                root
+                  .querySelector(".cell-selected")
+                  ?.title.includes("06-05T10") &&
+                root
+                  .querySelector(".message details[open]")
+                  ?.innerText.includes("CivicLoom")
+              );
+            case "public-signals":
+              return transcript.includes("@ElenaMarquez");
+            case "decision-flow":
+              return (
+                root
+                  .querySelector(".seqflow-detail")
+                  ?.innerText.includes("17:25") &&
+                root.querySelectorAll(".seqflow-detail .message").length === 3
+              );
+            case "silence":
+              return (
+                root
+                  .querySelector(".app")
+                  .innerText.includes("16:00 → 6月5日 · 17:00") &&
+                root.querySelector(".network-card svg")
+              );
+            case "oversight":
+              return transcript.includes("合规监察");
+          }
+        },
+        {},
+        k,
+      );
+      if (process.env.SCREENSHOT_DIR)
+        await page.screenshot({
+          path: process.env.SCREENSHOT_DIR + "/mc1-check-" + k + ".png",
+        });
+    }
     console.log("Rendered", k);
     if (["petals", "radar"].includes(k))
       assert.equal((await f.$$(".card")).length, 24);
@@ -70,7 +150,7 @@ try {
         null,
       );
     }
-    if (f.url().includes("/lab/") && k !== "agent-network") {
+    if (f.url().includes("/lab/?") && k !== "agent-network") {
       if (await f.$("#atlas-detail")) {
         if (["matrix", "pulse"].includes(k))
           assert.equal((await f.$$(".atlas-row")).length, 49);

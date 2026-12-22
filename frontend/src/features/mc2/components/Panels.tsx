@@ -499,9 +499,6 @@ export function ObjectFacets({
                 />
               </button>
             </div>
-            <p className="mc2-note">
-              条长使用此类对象全量最大值，翻页与名称搜索不改变比例。此列表跟随全局条件与活动选择，保留文件和关系筛选前的对象分布。点击执行者只筛选其执行的活动；图中节点另可查看入向参与。各条数量不能直接相加。
-            </p>
           </>
         )}
       </PendingRegion>

@@ -261,7 +261,7 @@ function agentNetwork() {
   text(
     800,
     79,
-    selected ? "点击记录查看完整消息" : "发言者 → 关联角色",
+    "发言者 → 关联角色",
     dim,
     16,
   );
@@ -334,7 +334,6 @@ function agentNetwork() {
     dim,
     16,
   );
-  text(800, 615, "两类关系分开计数，点名不能证明对方收到指令。", dim, 16);
   layer = svg;
   text(
     42,

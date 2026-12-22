@@ -13,6 +13,7 @@ export default defineConfig({
     },
   },
   build: {
+    rollupOptions: { input: ["index.html", "mc1.html"] },
     outDir: "dist",
     sourcemap: false,
   },

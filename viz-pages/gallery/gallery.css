@@ -45,21 +45,18 @@ dialog header,
   gap: 9px;
 }
 .mark {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid var(--mint);
-  border-right-color: #294765;
-  transform: rotate(-32deg);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
+  color: var(--mint);
+  background: radial-gradient(circle at 30% 30%, #1d4a52, #0f2436);
+  box-shadow: 0 0 0 1px #24505a inset, 0 0 14px #2fd3b033;
 }
-.mark:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--mint);
-  border-radius: 50%;
+.mark .ico {
+  margin: 0;
+  opacity: 1;
 }
 .identity small {
   display: block;
@@ -100,6 +97,27 @@ button:hover {
 .tabs a {
   padding: 8px 14px;
   border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.ico {
+  flex: none;
+  margin-right: 7px;
+  opacity: 0.72;
+  vertical-align: -3px;
+}
+[aria-current] .ico,
+.chosen .ico,
+a:hover .ico {
+  opacity: 1;
+  color: var(--mint);
+}
+.masthead button,
+.rail > button,
+#standalone {
+  display: inline-flex;
+  align-items: center;
 }
 a span {
   font:

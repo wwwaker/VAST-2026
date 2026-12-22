@@ -896,8 +896,7 @@ function Mc2Workspace({ onDatasetChange }: { onDatasetChange: (id: DatasetId) =>
                 {!activity.loading && !activity.error && activity.data
                   ? number(activity.data.meta.matched_events)
                   : "…"}{" "}
-                条记录 ·
-                顶部时间轴设置全局窗口；点击数量柱临时筛选一天，类型名称或格子选择事件类型。
+                条记录
               </p>
               <RequestStatus {...activity} />
               <PendingRegion
@@ -929,7 +928,7 @@ function Mc2Workspace({ onDatasetChange }: { onDatasetChange: (id: DatasetId) =>
                     : "…"}{" "}
                   条
                   <small>
-                    日期：{dateLabel} · {notice || "选择类型或单日后，点击右侧查看关系。"}
+                    {dateLabel}{notice ? " · " + notice : ""}
                   </small>
                 </span>
                 <button
@@ -1289,9 +1288,6 @@ function Mc2Workspace({ onDatasetChange }: { onDatasetChange: (id: DatasetId) =>
                           types={cap?.types ?? []}
                         />
                       )}
-                      {!state.edge && !state.nodeId && (
-                        <p className="mc2-note">选择一种关系，再点击边或矩阵格查看对应事件。</p>
-                      )}
                       <ObjectFacets
                         cache={facetCache.current}
                         enabled={visible.relations}
@@ -1368,9 +1364,6 @@ function Mc2Workspace({ onDatasetChange }: { onDatasetChange: (id: DatasetId) =>
                   <Route aria-hidden="true" />
                   <div>
                     <b>从一条记录开始，查看前后发生了什么</b>
-                    <p className="mc2-note">
-                      点击记录的“查看过程”，或使用左侧异常发布入口，按真实时间核对参与活动与入向任务。
-                    </p>
                   </div>
                 </div>
               )}
@@ -1576,7 +1569,7 @@ function RelationInspector({
           </g>
         ))}
       </svg>
-      <p className="mc2-note">时间图统计全部 {edge.count} 条，点击时间桶列出记录。</p>
+      <p className="mc2-note">{edge.count} 条</p>
       {bucket && (
         <div className="w-notice">
           桶内 {data.data?.meta.matched_events ?? "…"} 条{" "}

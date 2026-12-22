@@ -610,7 +610,7 @@ export function RunTrajectory({
       >
         完整运行 {p.events.length} 条 · 当前窗口与可见类型覆盖 {visible.length} 条 ·{" "}
         {grouped.length} 个事件标记 · {shownCalls.length}{" "}
-        个调用区间。区间与事件计数分开；点击聚合标记可逐条阅读。
+        个调用区间
       </p>
       {value.members.length > 1 && (
         <div className="cu-actions">

@@ -637,9 +637,6 @@ export function RelationCanvas({
         <span>虚线：来源未记录；× 删除标签：删除动作；线宽：事件数量</span>
       </div>
       <EntityLegend />
-      <p className="mc2-note">
-        拖动画布平移，滚轮缩放；点击节点查看一跳关系，点击边查看记录。右上角可搜索对象或使用键盘查证。
-      </p>
     </>
   );
 }

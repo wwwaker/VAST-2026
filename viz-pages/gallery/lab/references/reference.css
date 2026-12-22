@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(310px, 34%) 1fr;
+  gap: 4%;
+  max-width: 1750px;
+  margin: auto;
+  padding: 24px 4% 48px;
+}
+article {
+  align-self: start;
+  position: sticky;
+  top: 20px;
+}
+article:has(details[open]) {
+  position: static;
+}
+header {
+  font:
+    600 13px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+header,
+summary,
+a {
+  color: var(--mint);
+}
+h1 {
+  font-size: clamp(21px, 1.7vw, 30px);
+  line-height: 1.42;
+  margin: 13px 0 8px;
+  text-wrap: balance;
+}
+.author,
+footer,
+dialog p {
+  color: var(--dim);
+  font-size: 13px;
+}
+#summary {
+  margin: 22px 0;
+}
+#note {
+  padding: 12px 16px;
+  background: var(--panel);
+  border-left: 2px solid var(--mint);
+  color: #bdd4e7;
+  font-size: 14px;
+}
+details {
+  border-block: 1px solid var(--edge);
+  padding: 12px 0;
+  margin: 20px 0;
+}
+summary,
+button {
+  cursor: pointer;
+}
+section {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+section p:first-child {
+  color: var(--dim);
+}
+a {
+  margin-right: 16px;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+#related a {
+  display: block;
+}
+figure {
+  margin: 0 0 24px;
+}
+figcaption {
+  font-size: 15px;
+  margin: 0 0 8px;
+  color: #c7dcec;
+}
+figcaption:after {
+  content: "点击放大 ↗";
+  float: right;
+  color: var(--dim);
+  font-size: 13px;
+}
+button {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  color: var(--ink);
+}
+figure button {
+  cursor: zoom-in;
+  padding: 6px;
+  width: 100%;
+}
+button:hover {
+  border-color: var(--mint);
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+dialog {
+  padding: 12px;
+  max-width: 96vw;
+  width: fit-content;
+  max-height: 94vh;
+  background: var(--sea);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+dialog::backdrop {
+  background: #030912db;
+}
+dialog img {
+  width: auto;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: auto;
+}
+dialog p {
+  max-width: 950px;
+  margin: 12px auto;
+}
+#close {
+  margin: 0 0 8px auto;
+  padding: 6px 12px;
+}
+@media (max-width: 850px) {
+  main {
+    display: block;
+  }
+  article {
+    position: static;
+    margin-bottom: 24px;
+  }
+  figcaption:after {
+    display: none;
+  }
+}

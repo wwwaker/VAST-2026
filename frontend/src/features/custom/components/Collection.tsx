@@ -474,7 +474,7 @@ export function CoverageIndex({
       <div className="cu-coverage-foot">
         <span>
           {groups.filter((g) => g.runs.length).length}/{groups.length} 组已采集 · {runs.length}{" "}
-          次运行 · 点击模型或任务表头筛选，点击柱图选择交叉组合；再次点击取消
+          次运行
         </span>
       </div>
     </div>
@@ -754,7 +754,7 @@ export function RunGroupTable({
             )}
           </>
         ) : (
-          <span>点击任一运行格子查看独立状态，或从左侧案例直接进入调查。</span>
+          <span />
         )}
       </div>
     </div>

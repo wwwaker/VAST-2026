@@ -1,0 +1,54 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-theme="dark"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <link
+      rel="icon"
+      href="data:,"
+    />
+    <title>MC1 · 并购泄密调查</title>
+    <style>
+      body {
+        margin: 0;
+        background: #091626;
+        color: #d7e8f6;
+      }
+      #loading {
+        padding: 24px;
+        font: 14px system-ui;
+      }
+      #loading a {
+        color: #71dfc6;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div
+        id="loading"
+        role="status"
+      >
+        正在加载 MC1 图表…
+      </div>
+    </div>
+    <script>
+      function showRetry() {
+        const note = document.getElementById("loading");
+        if (note) note.innerHTML = '图表资源加载失败。<a href="">重新加载</a>';
+      }
+      window.addEventListener("error", showRetry, true);
+      setTimeout(showRetry, 12000);
+    </script>
+    <script
+      type="module"
+      src="/src/mc1-gallery.jsx"
+    ></script>
+  </body>
+</html>

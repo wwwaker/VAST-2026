@@ -1083,7 +1083,7 @@ export default function NetworkVisualization({
             </span>
           ))
         ) : (
-          <span className="nl-item">连线颜色 = 渠道 · 节点大小 = 消息数 · 悬停查看名称</span>
+          <span className="nl-item">连线 = 渠道 · 节点 = 消息数</span>
         )}
         {hasSilent && (
           <span

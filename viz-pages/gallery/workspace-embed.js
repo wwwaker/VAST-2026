@@ -1,7 +1,15 @@
 const params = new URLSearchParams(location.search);
 const workspace = params.has('mc1') ? 'mc1' : params.has('mc2') ? 'mc2' : null;
 const rules = {
-  mc1: `
+  mc1: params.has('answer') ? `
+    .app .compact-header, .app > .global-controls > :is(.check,.gc-label,.gc-compare-toggle,.gc-counts) {display:none!important}
+    .app .answer-note {display:flex;align-items:center;gap:20px;justify-content:space-between;color:#d7e8f6;background:#102337;padding:10px 16px;font-size:14px;line-height:1.6;border-left:3px solid #4dd5cb}
+    .answer-channels,.answer-channels span {display:flex;align-items:center;gap:8px}
+    .answer-channels {flex-wrap:wrap;gap:20px;margin:12px 0;font-size:13px;color:#d7e8f6}
+    .answer-channels i {display:inline-block;height:8px;min-width:2px;border-radius:2px}
+    .answer-note strong {color:#70e4db}
+    .answer-note button {white-space:nowrap}
+  ` : `
     .app .compact-header, .app .heatmap-section,
     .app > .global-controls > :is(.check,.gc-label),
     .app > .global-controls > button[title^="热力图 / 网络并排"] { display:none !important }
@@ -21,6 +29,7 @@ const rules = {
 };
 
 if (workspace) {
+  if (workspace === 'mc1' && params.has('answer')) document.documentElement.dataset.theme = 'dark';
   function install() {
     const root = document.querySelector('[data-testid="' + workspace + '-reference"]')?.shadowRoot;
     if (!root) return false;

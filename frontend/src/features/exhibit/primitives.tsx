@@ -15,7 +15,7 @@ export function activate(event: KeyboardEvent<SVGElement>, action: () => void) {
 export function Notes({ children }: { children: ReactNode }) {
   return (
     <details className="ex-notes">
-      <summary>读图说明</summary>
+      <summary aria-label="读图说明">ⓘ</summary>
       <p>{children}</p>
     </details>
   );

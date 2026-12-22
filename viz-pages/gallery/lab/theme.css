@@ -1,12 +1,12 @@
 :root,
 :host {
   color-scheme: dark;
-  --sea: #091626;
-  --panel: #102337;
-  --edge: #263e55;
-  --mint: #71dfc6;
-  --ink: #e2edf7;
-  --dim: #a3bcd4;
+  --sea: #07121f;
+  --panel: #0e1e30;
+  --edge: #21384d;
+  --mint: #5fe0c2;
+  --ink: #e8f1f9;
+  --dim: #8da8c2;
 }
 html,
 body,
@@ -22,13 +22,21 @@ body,
 .topbar {
   background: var(--sea) !important;
   color: var(--ink);
-  font-family: system-ui, "PingFang SC", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 button,
 select,
 input {
   accent-color: var(--mint);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
 }
 button.on,
 .ex-toggle button.active,

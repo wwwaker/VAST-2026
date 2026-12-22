@@ -8,6 +8,7 @@ import { WorkspaceHeader } from "../../shared/ui/WorkspaceHeader";
 
 import {
   API,
+  EXTERNAL_CHANNELS,
   TEXT_SOURCE_LABELS,
   visibilityGroupOf,
   CELL,
@@ -39,17 +40,34 @@ import {
   ConversationFlowModal,
 } from "./components/messagePanels.jsx";
 
+const answerNotes = {
+  "decision-flow": "17:19 法务称已获口头同意，17:25 在个人账号确认并购。点选事件核对原文，连线表示分析者标注的关联。",
+  "public-signals": "5 月 29 日 09:11，社媒经理在个人帖中点名双方高管。对比 6 月 5 日法务的公开措辞，区分暗示与确认。",
+  silence: "6 月 5 日 16 至 17 时两轮中，法务仍在请求确认。将起点拖回 15 时，对比合规监察的发言和被点名记录。",
+  "intern-signals": "6 月 5 日 10 时，实习生的内部反应提到听见 CivicLoom。点击同列两格对照内部想法和实际发言，判断信息是否外传。",
+  oversight: "合规监察最后发言在 15:08。点击节点核查发言渠道，点击连线查看对话。记录中未见后续回复，无法据此推断访问权限或线下授权。",
+};
+
 export default function Mc1Workspace({ onDatasetChange }) {
+  const preset = new URLSearchParams(window.location.search).get("answer");
+  const answer = Object.hasOwn(answerNotes, preset) ? preset : null;
+  const interns = answer === "intern-signals";
+  const publicPosts = answer === "public-signals";
+  const heat = interns || publicPosts;
+  const sequence = answer === "decision-flow";
+  const net = answer === "silence" || answer === "oversight";
+  const seeded = useRef(false);
+  const [timelineReady, setTimelineReady] = useState(false);
   const requests = useRef({});
   const nextRequest = (key) => (requests.current[key] = (requests.current[key] || 0) + 1);
   const isCurrent = (key, token) => requests.current[key] === token;
 
   const [granularity, setGranularity] = useState("hourly");
-  const [mergerOnly, setMergerOnly] = useState(false);
-  const [selectedCombos, setSelectedCombos] = useState([]);
-  const [selectedTextSources, setSelectedTextSources] = useState([]);
+  const [mergerOnly, setMergerOnly] = useState(heat);
+  const [selectedCombos, setSelectedCombos] = useState(publicPosts ? EXTERNAL_CHANNELS.map(channel => channel + "|public_post") : []);
+  const [selectedTextSources, setSelectedTextSources] = useState(publicPosts ? ["content"] : interns ? ["reacting", "rationalizing", "deliberating"] : []);
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [agentFilter, setAgentFilter] = useState([]);
+  const [agentFilter, setAgentFilter] = useState(interns ? ["intern_agent", "pr_intern_agent"] : []);
 
   const [heatmapMode, setHeatmapMode] = useState("count"); // count | sentiment
   const [heatmapSort, setHeatmapSort] = useState({ key: "agent_id", dir: "asc" }); // key: agent_id|total|sentiment
@@ -73,12 +91,12 @@ export default function Mc1Workspace({ onDatasetChange }) {
   const [netMergerOnly, setNetMergerOnly] = useState(false);
   const [netAgentFilter, setNetAgentFilter] = useState([]);
 
-  const [filtersOpen, setFiltersOpen] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(!answer);
 
-  const [showHeatmap, setShowHeatmap] = useState(true);
-  const [showLineChart, setShowLineChart] = useState(true);
-  const [showNetwork, setShowNetwork] = useState(true);
-  const [showSeqFlow, setShowSeqFlow] = useState(true);
+  const [showHeatmap, setShowHeatmap] = useState(!answer || heat);
+  const [showLineChart, setShowLineChart] = useState(!answer);
+  const [showNetwork, setShowNetwork] = useState(!answer || net);
+  const [showSeqFlow, setShowSeqFlow] = useState(!answer || sequence);
 
   const [sideBySide, setSideBySide] = useState(false);
   const [showStockPriceLine, setShowStockPriceLine] = useState(true);
@@ -133,7 +151,7 @@ export default function Mc1Workspace({ onDatasetChange }) {
   const [contextStatus, setContextStatus] = useState(""); // '', 'loading', 'error'
   const [flowOpen, setFlowOpen] = useState(false); // Conversation Flow modal
 
-  const [seqEventId, setSeqEventId] = useState(null);
+  const [seqEventId, setSeqEventId] = useState(sequence ? "legal_early_announcement" : null);
   const [seqEventMessages, setSeqEventMessages] = useState([]);
   const [seqMsgStatus, setSeqMsgStatus] = useState(""); // '', 'loading', 'error'
 
@@ -243,9 +261,18 @@ export default function Mc1Workspace({ onDatasetChange }) {
 
       if (rounds.length) {
         setTimelineIdx(rounds.length - 1);
+        if (answer === "silence") {
+          const index = hour => rounds.findIndex(r => r.hour?.startsWith("2046-06-05T" + hour));
+          if (index(16) >= 0 && index(17) >= 0) {
+            setTimelineStartIdx(index(16));
+            setTimelineIdx(index(17));
+          }
+        }
       }
     } catch {
       setTimeline([]);
+    } finally {
+      setTimelineReady(true);
     }
   }
 
@@ -314,6 +341,10 @@ export default function Mc1Workspace({ onDatasetChange }) {
       const data = await res.json();
       if (isCurrent("network", token)) {
         setNetwork(data);
+        if (answer === "oversight" && !seeded.current) {
+          seeded.current = true;
+          setSelectedNetworkNode("judge_agent");
+        }
       }
     } catch {
       if (isCurrent("network", token)) {
@@ -336,14 +367,14 @@ export default function Mc1Workspace({ onDatasetChange }) {
       .catch(() => {});
   }, []);
   useEffect(() => {
-    loadHeatmap();
-  }, [loadHeatmap]);
+    if (!answer || (!net && timelineReady)) loadHeatmap();
+  }, [loadHeatmap, answer, net, timelineReady]);
   useEffect(() => {
-    loadLineChart();
-  }, [loadLineChart]);
+    if (!answer) loadLineChart();
+  }, [loadLineChart, answer]);
   useEffect(() => {
-    loadNetwork();
-  }, [loadNetwork]);
+    if (!answer || (net && timelineReady)) loadNetwork();
+  }, [loadNetwork, answer, net, timelineReady]);
 
   // 节点消息沿用当前网络筛选；不能只从可见回复边反推该角色的全部消息。
   useEffect(() => {
@@ -888,8 +919,36 @@ export default function Mc1Workspace({ onDatasetChange }) {
     return { ...network, nodes, edges };
   }, [network, netAgentFilter, netMirrorsHeatmap, agentFilter]);
 
+  const channelCounts = useMemo(() => {
+    const counts = new Map();
+    for (const {channel} of nodeMessages) {
+      counts.set(channel, (counts.get(channel) || 0) + 1);
+    }
+    return [...counts].sort((a, b) => b[1] - a[1]);
+  }, [nodeMessages]);
+
   const cell = CELL[granularity];
   const buckets = heatmap.time_buckets || [];
+
+  useEffect(() => {
+    if (seeded.current || loading || !buckets.length || !answer) return;
+    if (sequence && seqScrollRef.current) {
+      seqScrollRef.current.scrollLeft = seqScrollRef.current.scrollWidth;
+      seeded.current = true;
+    } else if (heat) {
+      const agent = sortedAgents.find(a => a.agent_id === (interns ? "intern_agent" : "social_media_agent"));
+      const bucket = buckets.find(b => b.startsWith(interns ? "2046-06-05T10" : "2046-05-29T09"));
+      if (agent && bucket) {
+        seeded.current = true;
+        selectCell(agent, bucket);
+      }
+    }
+  }, [loading, heatmap, answer]);
+
+  useEffect(() => {
+    if (heat && selected) heatmapScrollRef.current?.querySelector(".cell-selected")
+      ?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [selected, heat]);
 
   // 将人工事件标记映射到时间桶，供表头和单元格共用；不自动生成事件事实。
   const markersByBucket = useMemo(() => {
@@ -924,7 +983,10 @@ export default function Mc1Workspace({ onDatasetChange }) {
         </button>
       </WorkspaceHeader>
 
-      <ViewControls
+      {answer && <aside className="answer-note">
+        <button className="fp-toggle" onClick={() => window.location.reload()}>恢复初始视图</button>
+      </aside>}
+      {!sequence && <ViewControls
         views={[
           { id: "heatmap", label: "热力图", checked: showHeatmap, change: setShowHeatmap },
           {
@@ -972,7 +1034,7 @@ export default function Mc1Workspace({ onDatasetChange }) {
           全库含合并关键词：<b>{options.combined_merger_count}</b> / {options.total_count}
           {" · "}内容：{options.merger_count} {" · "}内心想法：{options.internal_merger_count}
         </div>
-      </ViewControls>
+      </ViewControls>}
 
       {/* ============================================
           Crisis timeline slider (drives all three views)
@@ -1226,7 +1288,7 @@ export default function Mc1Workspace({ onDatasetChange }) {
                     >
                       {!selected && (
                         <div className="muted small">
-                          点击热力图单元格，即可从其消息中提取关键词。
+                          —
                         </div>
                       )}
                       {keywords.close_keywords?.length > 0 && (
@@ -1442,6 +1504,7 @@ export default function Mc1Workspace({ onDatasetChange }) {
               {/* ---- Message Detail Panel (collapsible, directly under heatmap) ---- */}
               {showHeatmap && (
                 <MessageDetailPanel
+                  expandInternal={interns}
                   selected={selected}
                   requestStatus={cellStatus}
                   onRetry={() => selected && selectCell(selected.agent, selected.bucket)}
@@ -1753,9 +1816,6 @@ export default function Mc1Workspace({ onDatasetChange }) {
                       title="选中节点"
                       defaultOpen={true}
                     >
-                      {!selectedNetworkNode && (
-                        <div className="muted small">点击节点可查看其统计信息。</div>
-                      )}
                       {selectedNetworkNode &&
                         (() => {
                           const n = (displayNetwork.nodes || []).find(
@@ -1812,7 +1872,7 @@ export default function Mc1Workspace({ onDatasetChange }) {
                       {displayNetwork.edges?.length || 0} 条连线
                     </span>
                   </div>
-                  <div className="nv-head-right">
+                  {!net && <div className="nv-head-right">
                     <div
                       className="netmode-toggles"
                       role="group"
@@ -1830,13 +1890,24 @@ export default function Mc1Workspace({ onDatasetChange }) {
                         镜像热力图筛选
                       </label>
                     </div>
-                  </div>
+                  </div>}
                 </div>
                 {/* 网络图始终跟随危机时间轴：小型播放 HUD 让轮次 / 日期 / 标题与播放控制
                   直接显示在网络图上方。 */}
                 <p className="provenance-note">
                   实线仅包含明确且时间有效的回复，虚线为正文点名；未来引用保留在消息原文中。
                 </p>
+                {net && selectedNetworkNode && nodeMessages.length > 0 && (
+                  <div className="answer-channels">
+                    <strong>{agentLabelOf(selectedNetworkNode)} · {nodeMessages.length} 条发言</strong>
+                    {channelCounts.map(([channel, count]) => (
+                      <span key={channel}>
+                        <i style={{ width: 110 * count / nodeMessages.length, background: channelColor(channel) }} />
+                        {channelLabelOf(channel)} {count}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <div className="net-vis-stack">
                   {timeline.length > 0 && (
                     <div className="net-time-hud">

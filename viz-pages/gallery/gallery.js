@@ -1,4 +1,19 @@
 const routes = {
+  "file-origin": "/lab/mc2q2/?view=file-origin",
+  "post-sequence": "/lab/mc2q2/?view=post-sequence",
+  "post-flow": "/lab/mc2q2/?view=post-flow",
+
+  "crew": "/lab/mc3/?view=crew",
+  "path-diff": "/lab/mc3/?view=path-diff",
+  "run-map": "/lab/mc3/?view=run-map",
+  "version-trace": "/lab/mc3/?view=version-trace",
+
+  "decision-flow": "/mc1.html?answer=decision-flow",
+  "public-signals": "/mc1.html?answer=public-signals",
+  "silence": "/mc1.html?answer=silence",
+  "intern-signals": "/mc1.html?answer=intern-signals",
+  "oversight": "/mc1.html?answer=oversight",
+
   migration: "/lab/?v=migration",
   embargo: "/lab/?v=embargo",
   relay: "/lab/?v=relay",
@@ -46,6 +61,47 @@ const chartKey = (n) => byNumber.get(n).dataset.chart;
 const chartLabel = (n) => byNumber.get(n).innerHTML;
 const matches = (q, k) => q[3].some(([n]) => n === number(k));
 let current, question, chart;
+// Lucide-style 24px stroke icons (MIT, lucide.dev)
+const ICON_PATHS = {
+  megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  bot: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4H8"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
+  flask: '<path d="M10 2v7.5L4.2 19a2 2 0 0 0 1.7 3h12.2a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7M7 16h10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  network: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="m10.8 7.2-4.6 9.6M13.2 7.2l4.6 9.6M7.5 19h9"/>',
+  git: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="9" r="3"/><path d="M6 9v6M18 12c0 3-3 4-9 5"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  external: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  radar: '<path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M16.24 7.76A6 6 0 1 0 18 12"/><circle cx="12" cy="12" r="2"/><path d="m13.4 10.6 6-6"/>',
+};
+const icon = (name, size = 16) =>
+  '<svg class="ico" width="' + size + '" height="' + size +
+  '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  (ICON_PATHS[name] || ICON_PATHS.chart) + "</svg>";
+const CASE_ICON = { MC1: "megaphone", MC2: "bot", MC3: "flask" };
+const QUESTION_ICON = {
+  MC1: ["clock", "route", "activity", "network", "shield"],
+  MC2: ["activity", "route", "file", "shield", "network"],
+  MC3: ["network", "git", "layers", "shield", "activity"],
+};
+const CHART_ICON = {
+  "file-origin": "file", "post-sequence": "clock", "post-flow": "layers",
+  storyline: "route", alluvial: "layers", roles: "chart", chord: "network",
+  "agent-network": "network", heatmap: "grid", petals: "flask", radar: "radar",
+  plumes: "activity", river: "activity", terrain: "layers", rings: "radar",
+  rain: "chart", align: "git", lineage: "file", arcs: "git", metro: "route",
+  matrix: "grid", conflict: "shield", pulse: "activity", migration: "route",
+  embargo: "clock", relay: "bot", gate: "shield", system: "network",
+  "decision-flow": "git", "public-signals": "megaphone", silence: "clock",
+  "intern-signals": "eye", oversight: "shield", crew: "network",
+  "path-diff": "git", "run-map": "grid", "version-trace": "file",
+};
 function address(k, c, q) {
   return "?chart=" + k + "&case=" + c.code + "&q=" + c.questions.indexOf(q);
 }
@@ -85,6 +141,10 @@ function updateReport() {
         "</h2><p>" +
         result +
         "</p>" +
+        (current.code === "MC1"
+          ? '<a href="' + address(chartKey(rows[0][0]), current, q) +
+            '&ref=konstanz"><strong>分析设计参考 · 康斯坦茨大学</strong><span>查看原答卷与配图 ↗</span></a>'
+          : "") +
         rows
           .map(
             ([n, goal, mapping]) =>
@@ -116,6 +176,11 @@ function show() {
     : chartKey((active || investigations[0]).questions[0][3][0][0]);
   const supports = (c) => c?.questions.some((q) => matches(q, chart));
   current = supports(active) ? active : investigations.find(supports);
+  // A cached guide may predate a chart that is already listed in the catalog.
+  if (!current) {
+    location.replace(routes[chart]);
+    return;
+  }
   const wanted = current.questions[Number(params.get("q"))];
   question =
     wanted && matches(wanted, chart)
@@ -125,7 +190,7 @@ function show() {
   tabs(
     $("#cases"),
     investigations.map((c) => [
-      "<span>" + c.code + "</span>" + c.title,
+      icon(CASE_ICON[c.code] || "chart", 18) + "<span>" + c.code + "</span>" + c.title,
       first(c, c.questions[0]),
       c === current,
     ]),
@@ -133,35 +198,45 @@ function show() {
   tabs(
     $("#questions"),
     current.questions.map((q, i) => [
-      "<span>0" + (i + 1) + "</span>" + q[0],
+      icon((QUESTION_ICON[current.code] || [])[i] || "chart", 15) +
+        "<span>" + (current.code === "MC2" ? ["01a", "01b", "02", "03"][i] : "0" + (i + 1)) + "</span>" + q[0],
       first(current, q),
       q === question,
     ]),
   );
-  tabs(
-    $("#choices"),
-    question[3].map(([n]) => [
-      chartLabel(n),
-      address(chartKey(n), current, question),
-      chartKey(n) === chart,
-    ]),
+  const qIndex = current.questions.indexOf(question);
+  const reference = current.code === "MC1" && params.get("ref") === "konstanz";
+  const choices = question[3].map(([n]) => [
+    icon(CHART_ICON[chartKey(n)] || "chart", 14) + chartLabel(n),
+    address(chartKey(n), current, question),
+    !reference && chartKey(n) === chart,
+  ]);
+  tabs($("#choices"), choices);
+  links.forEach((a) =>
+    a.classList.toggle("chosen", !reference && a.dataset.chart === chart),
   );
-  links.forEach((a) => a.classList.toggle("chosen", a.dataset.chart === chart));
   document.title =
-    current.title + " · " + byNumber.get(number(chart)).lastChild.textContent;
-  const mode = chart === "lineage" ? current.code : "";
-  const url =
-    routes[chart] +
-    (routes[chart].includes("?") ? "&" : "?") +
-    "rev=gallery25" +
-    (mode ? "&case=" + mode : "");
+    current.title +
+    " · " +
+    (reference
+      ? question[0] + " · 康斯坦茨大学参考答卷"
+      : byNumber.get(number(chart)).lastChild.textContent);
+  const mode = !reference && chart === "lineage" ? current.code : "";
+  const url = reference
+    ? "/lab/references/?q=" + (qIndex + 1)
+    : routes[chart] +
+      (routes[chart].includes("?") ? "&" : "?") +
+      "rev=gallery36" +
+      (mode ? "&case=" + mode : "");
   external.href = url;
-  const key = chart;
+  const linked = routes[chart].startsWith("/lab/mc3/") ? "mc3" : routes[chart].startsWith("/lab/mc2q2/") ? "q2" : "";
+  const key = linked ? linked + "-workspace" : reference ? "konstanz-" + qIndex : chart;
   const revisit = frames.has(key);
   if (!revisit) {
     const f = document.createElement("iframe");
     f.addEventListener("load", () => {
       f.dataset.loaded = "1";
+      if (linked) f.contentWindow.postMessage({[linked]: f.dataset.view}, location.origin);
       if (f.dataset.mode && f.dataset.mode !== mode)
         f.contentWindow.postMessage(
           { refresh: true, mode: f.dataset.mode },
@@ -182,8 +257,15 @@ function show() {
   for (const [id, f] of frames) f.hidden = id !== key;
   frames.get(key).title = document.title;
   frames.get(key).dataset.mode = mode;
+  if (linked) {
+    const frame = frames.get(key);
+    frame.dataset.view = chart;
+    if (revisit) frame.contentWindow.postMessage({[linked]: chart}, location.origin);
+    return;
+  }
   if (
     revisit &&
+    !reference &&
     routes[chart].startsWith("/lab/") &&
     frames.get(key).dataset.loaded
   ) {
@@ -213,6 +295,11 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   move(a.search);
 });
+$(".mark").innerHTML = icon("radar", 18);
+$("#all").innerHTML = icon("grid", 15) + "图表目录";
+$("#focus-chart").innerHTML = icon("eye", 15) + "专注读图";
+$("#analysis").innerHTML = icon("flask", 15) + "数据映射与结论";
+external.innerHTML = icon("external", 14) + "单独打开";
 $("#all").onclick = () => catalog.showModal();
 $("#analysis").onclick = () => {
   updateReport();
@@ -229,7 +316,7 @@ for (const d of [catalog, report]) {
 }
 $("#focus-chart").onclick = () => {
   const focus = document.body.classList.toggle("reading");
-  $("#focus-chart").textContent = focus ? "返回图集" : "专注读图";
+  $("#focus-chart").innerHTML = icon("eye", 15) + (focus ? "返回图集" : "专注读图");
 };
 window.addEventListener("popstate", () => {
   report.close();

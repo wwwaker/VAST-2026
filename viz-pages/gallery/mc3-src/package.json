@@ -1,0 +1,29 @@
+{
+  "name": "mc3-upstream-views",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "@viz-js/viz": "^3.31.0",
+    "@xyflow/react": "^12.12.1",
+    "antd": "^5.29.3",
+    "classnames": "^2.5.1",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "echarts": "^6.1.0",
+    "elkjs": "^0.12.2",
+    "lodash": "^4.18.1",
+    "lucide-react": "^0.460.0",
+    "memoize-one": "^7.0.0",
+    "postcss": "^8.5.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.7.0",
+    "tailwindcss": "^3.4.19",
+    "vite": "^5.4.21",
+    "zod": "^3.25.76"
+  }
+}

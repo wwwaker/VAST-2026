@@ -222,7 +222,7 @@ export function HistoricalComparison({
             {typeLabel(action, types)}
           </span>
         ))}
-        <span>橙色虚线＝发布时刻 · 点击标记核对记录</span>
+        <span>┆ 发布时刻</span>
       </div>
       <RequestStatus
         {...resource}

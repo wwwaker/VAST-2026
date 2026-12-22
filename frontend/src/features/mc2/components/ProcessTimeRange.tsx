@@ -86,7 +86,7 @@ export function ProcessTimeRange({
       </div>
       <div className="w-process-range-labels">
         <span title={time(start)}>{labels[0]}</span>
-        <span>拖动两端调整范围 · 拖动中间平移 · 仅调整图中时间</span>
+        <span />
         <span title={time(end)}>{labels[1]}</span>
       </div>
     </div>

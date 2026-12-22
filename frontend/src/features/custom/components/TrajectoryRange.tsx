@@ -71,7 +71,7 @@ export function TrajectoryRange({
       />
       <div className="cu-time-scale">
         <span>0 s</span>
-        <span>全程事件分布 · 拖动两端缩放，拖动选区平移</span>
+        <span />
         <span>{duration.toFixed(2)} s</span>
       </div>
     </div>

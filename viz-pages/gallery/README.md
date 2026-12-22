@@ -1,6 +1,6 @@
 # 追踪异常 · 三项调查
 
-项目按 MC1 并购泄密、MC2 异常发帖、MC3 协作失效组织。选择问题后可打开“数据映射与结论”。[调查索引](调查索引.md)与网页共用 lab/guide.js 中的分析内容。共 25 张图，沿用原图号，跨题视图使用 case 参数切换数据源。
+项目按 MC1 并购泄密、MC2 异常发帖、MC3 协作失效组织。选择问题后可打开“数据映射与结论”。[调查索引](调查索引.md)与网页共用 lab/guide.js 中的分析内容。共 37 张图，沿用原图号，跨题视图使用 case 参数切换数据源。
 
 前八张依次展示危机故事线、日志流向、发言排名、部门邮件往来、Agent 沟通网络、活动热力图、运行对照花瓣和差值雷达图。
 
@@ -46,3 +46,19 @@ MC2 以 UTC 统计。操作名含 file 归文件，含 task 归任务，含 post
 ## 25–29 专题图
 
 图 27 直接打开发帖案例的派发详情。见[调查案例与读图说明](CASES.md)。
+
+## MC1 参考答卷
+
+MC1 图 31–35 复用本仓库 Mc1Workspace 的事件流、热力图和沟通网络，按题目预设筛选，使用本地 MC1 数据接口。各题「数据映射与结论」里的参考链接另行显示 [UniKonstanz-Ilgaz-MC1](https://github.com/keremilgaz/VAST_Challenge_2026/tree/8a509c3f14d44fb6df190b707ef98f7b069a6ee3/submission) 的原答卷、配图及中文阅读摘要。页面中的原图为静态截图，可点击放大。另两个团队的链接指向 IEEE VIS 项目摘要。
+
+本地查看时，在本目录执行以下命令。参数指向独立克隆的参考仓库根目录。
+
+```sh
+python3 import-mc1-reference.py ../../../MC1-references/UniKonstanz
+```
+
+导入器只提取三题正文和六幅图。生成的 lab/references/local/ 已排除在 Git 外，缺少本地材料时页面提供原答卷链接。对外部署时请排除此目录。
+
+## MC3 上游交互组件
+
+图 36–39 分别接入 React Flow、Jaeger UI、ECharts、Langfuse。共享一份选中的运行记录。[源码、版本、数据映射与构建方法](mc3-src/SOURCES.md)。

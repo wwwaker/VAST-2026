@@ -1,0 +1,144 @@
+@tailwind utilities;
+:root {
+  font:
+    14px system-ui,
+    "PingFang SC",
+    sans-serif;
+  --surface-component-background: #142d43;
+  --text-primary: #dfedfb;
+  --border-default: 1px solid #395875;
+  --shadow-sm: 0 2px 8px #030c1633;
+  --surface-tertiary: #0a192a;
+  color-scheme: dark;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 0 1.8%;
+}
+header,
+footer,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 0;
+  justify-content: space-between;
+}
+header strong {
+  color: #7fe4cf;
+  font-size: 16px;
+}
+footer {
+  color: #a7bfd4;
+  font-size: 13px;
+}
+.actions {
+  justify-content: flex-start;
+  border-top: 1px solid #253e56;
+}
+.area,
+.heat {
+  flex: 1;
+  position: relative;
+  min-height: 340px;
+  background: #0b1b2c;
+  border: 1px solid #263e55;
+  border-radius: 9px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.heat {
+  min-height: 680px;
+}
+input[type="range"] {
+  flex: 1;
+  accent-color: #6be0c4;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.react-flow.dark {
+  --xy-background-color: #0b1b2c;
+  --xy-background-pattern-dots-color: #39536b;
+  --xy-node-background-color: #142e44;
+  --xy-edge-label-background-color: #102940;
+  --xy-edge-label-color: #d5e7f4;
+  --xy-minimap-background-color: #162d42;
+  --xy-minimap-mask-background-color: #071522aa;
+  --xy-controls-button-background-color: #1b354e;
+}
+.react-flow__node {
+  font-size: 15px;
+  border-radius: 8px;
+  padding: 13px;
+}
+.react-flow__panel button,
+.elk button {
+  background: #162f46;
+  color: #d2e8ff;
+  border: 1px solid #34516b;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 5px 8px;
+  margin: 2px;
+}
+.react-flow__panel button:hover,
+.elk button:hover {
+  color: #68e4cd;
+  border-color: #68e4cd;
+}
+.TraceDiffGraph--dag {
+  z-index: 0;
+}
+.TraceDiffGraph--dag.is-small .DiffNode--body {
+  opacity: 1;
+}
+.DiffNode {
+  border-radius: 6px;
+  color: #e5efff;
+}
+.DiffNode.is-added,
+.DiffNode.is-more {
+  background: #136453;
+}
+.DiffNode.is-removed,
+.DiffNode.is-less {
+  background: #983f56;
+}
+.elk * {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: 0;
+}
+.elk .border-2 {
+  border-width: 2px;
+}
+.elk .h-full {
+  height: 100%;
+}
+.elk button {
+  padding: 3px;
+}
+.react-flow__edge-text {
+  font-size: 12px;
+}
+.react-flow__controls button {
+  padding: 4px;
+}
+.react-flow__node-output {
+  color: #acc6e0;
+}
+.elk [role="button"] {
+  border-style: solid;
+}
+.DiffNode {
+  font-size: 16px;
+}

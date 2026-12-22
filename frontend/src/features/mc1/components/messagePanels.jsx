@@ -16,6 +16,7 @@ import { messageNumber } from "../commIdMap.js";
 import { AGENTS } from "./NetworkVisualization.jsx";
 
 export function MessageDetailPanel({
+  expandInternal = false,
   requestStatus,
   onRetry,
   selected,
@@ -32,7 +33,7 @@ export function MessageDetailPanel({
   if (!selected) {
     return (
       <div className="detail-card empty">
-        <span className="muted">点击热力图单元格或时间表头，即可在此查看对应消息。</span>
+        <span className="muted">—</span>
       </div>
     );
   }
@@ -81,6 +82,7 @@ export function MessageDetailPanel({
 
           <h3>消息（{messages.length}）</h3>
           <MessageList
+            expandInternal={expandInternal}
             status={requestStatus}
             messages={messages}
             selectedMessageId={selectedMessageId}
@@ -125,7 +127,7 @@ export function MessageDetailPanel({
   );
 }
 
-export function MessageList({ status, messages, selectedMessageId, onSelectMessage, renderExtra }) {
+export function MessageList({ expandInternal = false, status, messages, selectedMessageId, onSelectMessage, renderExtra }) {
   if (status === "loading") {
     return (
       <p
@@ -211,7 +213,7 @@ export function MessageList({ status, messages, selectedMessageId, onSelectMessa
         <p className="provenance-note">原文引用了晚于本消息的记录；保留引用，不计入历史回复链。</p>
       )}
       {(m.internal_reacting || m.internal_rationalizing || m.internal_deliberating) && (
-        <details onClick={(e) => e.stopPropagation()}>
+        <details open={expandInternal} onClick={(e) => e.stopPropagation()}>
           <summary>内心状态</summary>
           {m.internal_reacting && (
             <p>
@@ -248,7 +250,7 @@ export function EdgeMessagesPanel({
   if (!selectedEdge) {
     return (
       <div className="detail-card empty">
-        <span className="muted">点击网络图中的一条连线，即可在此查看这条关系背后的消息。</span>
+        <span className="muted">—</span>
       </div>
     );
   }

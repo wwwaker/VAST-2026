@@ -553,7 +553,6 @@ export function Discover({
                     y={40}
                     fill="var(--ex-muted)"
                   >
-                    悬停查看 Agent 各阶段占比 · 点击曲线锁定
                   </text>
                   {[0, 0.25, 0.5, 1].map((v, i) => (
                     <g

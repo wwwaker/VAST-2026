@@ -275,7 +275,7 @@ function EventContent({
           )}
         </div>
         <div className="provenance-note">
-          原始记录：{displayId(event.event_id)} · 点击执行者姓名可筛选主页面
+          {displayId(event.event_id)}
         </div>
       </article>
       <CompactSource
