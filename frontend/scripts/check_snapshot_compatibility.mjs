@@ -1,4 +1,4 @@
-/** Behavior checks against the same TS modules imported by WorkspaceProvider. No test framework. */
+/** Legacy snapshot conversion and validation, including shared backend contract fixtures. */
 import assert from "node:assert/strict";
 import { build } from "esbuild";
 import fs from "node:fs";

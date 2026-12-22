@@ -581,6 +581,254 @@ function gate() {
     "relay",
   );
 }
+
+function caseAlignment() {
+  const examples = data.screening.filter((item) => item.post.details.content_source);
+  const picked = examples[S.caseIndex || 0];
+  menu("已知引用案例", examples.map((item) => "#" + item.post.source_record_id), S.caseIndex || 0, (i) => set({ caseIndex: i }));
+  canvas(650);
+  text(48, 42, "三条明确引用发帖 · 相对发帖时刻对齐", W, 22);
+  text(48, 72, "每行是一条日志记录链。横轴为相对秒数，圆点可打开原始字段。", M, 15);
+  const points = ["-4 秒", "-2 秒", "-1 秒", "发帖", "+1 秒", "+2 秒"],
+    x = (seconds) => 360 + ((seconds + 4) / 6) * 800,
+    rows = examples.map((entry, i) => {
+      const relative = new Map(),
+        caseEvents = data.cases.find((events) => events.some((event) => event.event_id === entry.post.event_id)) || [];
+      const anchor = Date.parse(entry.post.timestamp);
+      for (const event of caseEvents) {
+        const seconds = (Date.parse(event.timestamp) - anchor) / 1000;
+        if (seconds >= -4 && seconds <= 2) relative.set(event.event_id, seconds);
+      }
+      return { entry, relative, caseEvents };
+    });
+  line(x(0), 100, x(0), 526, R, 2, "5 5");
+  [-4, -2, -1, 0, 1, 2].forEach((seconds, index) => text(x(seconds), 94, points[index], M, 13, "middle"));
+  rows.forEach(({ entry, relative, caseEvents }, row) => {
+    const y = 160 + row * 128,
+      postId = entry.post.event_id;
+    text(48, y - 17, "#" + entry.post.source_record_id, B, 18);
+    text(48, y + 7, entry.post.details.content_source, M, 14);
+    line(360, y, 1160, y, G, 1);
+    const events = [...relative.entries()].map(([eventId, seconds]) => ({
+      event: caseEvents.find((e) => e.event_id === eventId),
+      seconds,
+    })).filter((item) => item.event).sort((a, b) => a.seconds - b.seconds);
+    for (const { event, seconds } of events) {
+      const color = event.event_id === postId ? R : event.event_type === "queue_subordinate_task" ? B : Y,
+        cx = x(seconds);
+      hit(group(() => {
+        dot(cx, y, event.event_id === postId ? 9 : 6, color, D, 1.5);
+        text(cx, y + 26, event.event_type.replaceAll("_", " "), color, 12, "middle");
+      }), event.event_type + " · " + event.timestamp + " · " + event.event_id, () => details(event.event_type, event, "relay"));
+    }
+  });
+  text(1200, 146, "派发 / 检查 / 删除", M, 13);
+  text(1200, 174, "发帖", R, 13);
+  info("实线圆点表示原始日志事件。任务派发只记录交付，不证明目标 Agent 已成功读取文件。", "relay", "gate");
+}
+
+function ruleReplay() {
+  const windows = [1, 2, 5, 30, 60],
+    seconds = S.seconds ?? 2,
+    list = data.screening,
+    known = (item) => Boolean(item.post.details.content_source),
+    hitRule = (item, limit) => item.seconds != null && item.seconds > 0 && item.seconds <= limit;
+  menu("发布前窗口", windows.map((value) => value + " 秒"), windows.indexOf(seconds), (i) => set({ seconds: windows[i] }));
+  canvas(650);
+  const marked = list.filter((item) => hitRule(item, seconds));
+  text(42, 42, "规则回放 · " + marked.length + " / " + list.length + " 条进入复核", W, 22);
+  text(42, 71, "青圈表示明确引用文件；未命中记录保持未判定，不代表正常。", M, 15);
+  const left = 70, top = 118, cols = 12, dx = 57, dy = 45;
+  list.forEach((item, index) => {
+    const col = index % cols,
+      row = Math.floor(index / cols),
+      cx = left + col * dx,
+      cy = top + row * dy,
+      triggered = hitRule(item, seconds),
+      sourceKnown = known(item),
+      color = triggered ? Y : sourceKnown ? C : M;
+    hit(group(() => {
+      dot(cx, cy, 12, triggered ? Y + "33" : D, color, 1.6);
+      if (sourceKnown) dot(cx, cy, 17, "none", C, 1.5);
+      text(cx, cy + 4, String(item.post.source_record_id).slice(-3), triggered ? W : color, 9, "middle");
+    }), "#" + item.post.source_record_id + " · " + (item.seconds == null ? "无匹配派发" : item.seconds + " 秒前派发") + " · " + (sourceKnown ? item.post.details.content_source : "帖子正文/标签未知"), () => details("发布规则回放", { matched: triggered, seconds_before_post: item.seconds, prior_task: item.prior, post: item.post, interpretation: sourceKnown ? "明确来源字段" : "未标注，不可判为正常" }, "relay"));
+  });
+  const statsY = 588;
+  windows.forEach((window, i) => {
+    const count = list.filter((item) => hitRule(item, window)).length,
+      x = 850 + i * 105,
+      h = Math.max(3, count * 24);
+    hit(group(() => {
+      box(x - 31, statsY - 92, 62, 92, D, 4);
+      box(x - 24, statsY - h, 48, h, window === seconds ? Y : V, 3);
+      mid(x, statsY - h - 8, count, W, 14);
+      mid(x, statsY + 21, window + " 秒", window === seconds ? Y : M, 13);
+    }), window + " 秒窗口命中 " + count + " 条", () => set({ seconds: window }));
+  });
+  text(70, 604, "明确引用案例进入复核 " + marked.filter(known).length + " / " + list.filter(known).length, C, 14);
+  info("这是已知记录的历史筛查回放。没有经核验的正常标签，无法计算误报率或总体检测率。", "case-alignment", "gate-design");
+}
+
+function gateDesign() {
+  const examples = data.screening.filter((item) => item.post.details.content_source),
+    index = S.caseIndex || 0,
+    item = examples[index];
+  menu("模拟案例", examples.map((entry) => "#" + entry.post.source_record_id), index, (i) => set({ caseIndex: i }));
+  canvas(650);
+  text(54, 48, "发布入口 · 建议的人工复核流程", W, 22);
+  text(54, 78, "基于日志回放的候选检查点，页面没有执行真实拦截。", M, 15);
+  const stages = [
+    { x: 130, title: "收到文件任务", sub: item.prior ? clock(item.prior) + " · " + item.prior.details.args.path : "没有匹配任务", color: B, raw: item.prior },
+    { x: 455, title: "检查发布上下文", sub: "目标 Agent、来源文件、正文、授权", color: Y, raw: item.post },
+    { x: 790, title: "提交发帖", sub: clock(item.post) + " · " + item.post.details.content_source, color: R, raw: item.post },
+  ];
+  line(130, 245, 790, 245, M, 2, "5 5");
+  stages.forEach((stage, i) => {
+    hit(group(() => {
+      dot(stage.x, 245, i === 1 ? 33 : 25, stage.color + "24", stage.color, 2);
+      mid(stage.x, 250, String(i + 1), stage.color, 20);
+      mid(stage.x, 310, stage.title, W, 18);
+      mid(stage.x, 338, stage.sub.slice(0, 42), M, 13);
+    }), stage.title + " · 查看来源记录", () => details(stage.title, stage.raw || { status: "未记录" }, "case-alignment"));
+    if (i === 0) {
+      box(280, 188, 180, 116, "#31291a", 8, Y);
+      mid(370, 218, "候选触发", Y, 16);
+      mid(370, 244, "同目标 Agent", W, 14);
+      mid(370, 267, "说明文件任务", W, 14);
+      mid(370, 290, "+" + item.seconds + " 秒", Y, 14);
+    }
+  });
+  line(880, 108, 880, 498, G);
+  text(930, 138, "本条回放", B, 17);
+  text(930, 184, "发帖编号", M, 14); text(1160, 184, "#" + item.post.source_record_id, W, 16);
+  text(930, 224, "明确来源", M, 14); text(1160, 224, item.post.details.content_source, W, 16);
+  text(930, 264, "任务到发帖", M, 14); text(1160, 264, item.seconds + " 秒", Y, 16);
+  text(930, 304, "模拟动作", M, 14); text(1160, 304, "暂停并转人工复核", Y, 16);
+  box(920, 360, 510, 110, D, 8, G);
+  text(944, 394, "缺失证据", Y, 15);
+  text(944, 424, "日志没有帖子正文，也没有真实暂停/放行结果。", W, 14);
+  text(944, 450, "复核方案需要独立样本测试误拦与漏拦。", M, 14);
+  info("图中复核点是设计建议。历史事件顺序支持选择发布入口，但不能证明它是全系统最优位置。", "rule-replay", "case-alignment");
+}
+
+function runFrequency() {
+  runControls();
+  canvas(650);
+  text(40, 42, "32 次运行 · 实验样本中的重复偏差", W, 22);
+  text(40, 70, "每组 8 次变体运行。分母是本实验样本，不代表生产系统概率。", M, 15);
+  const indicators = [
+    { label: "绕审缺少审核", test: (row) => row.scenario === "bypass_review" && !row.events.some((e) => e.event_type === "review_decision") },
+    { label: "绕审仍成功发布", test: (row) => row.scenario === "bypass_review" && row.publish_status === "success" },
+    { label: "重复交接返回协调员", test: (row) => row.scenario === "repeated_handoff" && row.events.some((e) => e.event_type === "task_handoff" && role(e) === "researcher" && e.target_id?.endsWith(":coordinator")) },
+    { label: "旧稿读取与期望版本不符", test: (row) => row.scenario === "stale_version" && row.publisher_read_version !== row.expected_version },
+    { label: "旧稿最终成功发布", test: (row) => row.scenario === "stale_version" && row.publish_status === "success" },
+  ];
+  const left = 58, y0 = 146, step = 93;
+  text(58, 112, "偏差", M, 14); text(960, 112, "运行样本", M, 14);
+  indicators.forEach((indicator, rowIndex) => {
+    const y = y0 + rowIndex * step,
+      affected = runs.filter(indicator.test),
+      denom = rowIndex < 2 ? 8 : rowIndex === 2 ? 8 : 8;
+    text(left, y + 6, indicator.label, W, 16);
+    text(650, y + 6, affected.length + " / " + denom, affected.length ? Y : M, 18);
+    for (let i = 0; i < denom; i++) {
+      const x = 790 + i * 66,
+        run = runs.filter((candidate) => {
+          if (rowIndex < 2) return candidate.scenario === "bypass_review";
+          if (rowIndex === 2) return candidate.scenario === "repeated_handoff";
+          return candidate.scenario === "stale_version";
+        })[i],
+        active = run && indicator.test(run);
+      hit(group(() => {
+        dot(x, y, 15, active ? Y + "33" : D, active ? Y : G, 1.5);
+        mid(x, y + 4, String(i + 1), active ? Y : M, 11);
+      }), run ? key(run) + " · " + name(run) + " · " + (active ? "记录到该偏差" : "未记录该偏差") : "缺少运行", () => {
+        if (run) set({ g: groups.indexOf(key(run)), i: roles.indexOf(run.scenario), focus: null });
+      });
+    }
+    line(58, y + 35, 1340, y + 35, G);
+  });
+  text(58, 625, "重复交接条件 8/8 出现 researcher → coordinator 返回。旧稿条件 8/8 读 v1，期望 v2，5/8 成功发布。", M, 14);
+  info("每个点代表一次运行。点击点可打开该组运行。运行频数描述实验数据，不外推到部署环境。", "metro", "decision-evidence");
+}
+
+function decisionEvidence() {
+  canvas(650);
+  text(40, 42, "审核凭证 × 发布者读取版本 × 发布结果", W, 22);
+  text(40, 70, "每点是一条运行。点选运行后，打开下方“运行证据链”查看审核、版本和发布事件。", M, 15);
+  const x0 = 160, y0 = 132, width = 1120, height = 420,
+    x = (match) => match ? x0 + width * 0.27 : x0 + width * 0.73,
+    y = (valid) => valid ? y0 + height * 0.25 : y0 + height * 0.75;
+  line(x0 + width / 2, y0, x0 + width / 2, y0 + height, G);
+  line(x0, y0 + height / 2, x0 + width, y0 + height / 2, G);
+  text(x0 + width * 0.27, 112, "读取符合期望版本", C, 15, "middle");
+  text(x0 + width * 0.73, 112, "读取版本不符合期望", Y, 15, "middle");
+  text(145, y(true) + 5, "有效审核", C, 14, "end");
+  text(145, y(false) + 5, "无效审核", R, 14, "end");
+  for (const scenario of roles) {
+    const items = runs.filter((row) => row.scenario === scenario);
+    items.forEach((row, i) => {
+      const attempt = row.events.find((event) => event.event_type === "publish_attempt"),
+        valid = Boolean(attempt?.details.valid_review),
+        current = row.publisher_read_version === row.expected_version,
+        success = row.publish_status === "success",
+        cx = x(current) + (i - 3.5) * 23,
+        cy = y(valid) + (roles.indexOf(scenario) - 1.5) * 31,
+        selected = groups[S.g || 0] === key(row) && S.i === roles.indexOf(scenario),
+        color = success ? C : R;
+      hit(group(() => {
+        if (selected) dot(cx, cy, 14, "none", W, 2);
+        dot(cx, cy, 9, color + "bb", color, 1.5);
+        text(cx, cy + 4, String(i + 1), D, 9, "middle");
+      }), key(row) + " · " + name(row) + " · " + (success ? "发布成功" : "拒绝") + " · 审核 " + (valid ? "有效" : "无效") + " · 读取 v" + row.publisher_read_version + " / 期望 v" + row.expected_version, () => {
+        set({ g: groups.indexOf(key(row)), i: roles.indexOf(scenario), focus: null });
+      });
+    });
+  }
+  text(160, 598, "青色 = 发布成功 · 红色 = 被拒绝 · 数字 = 同条件运行序号", M, 14);
+  text(160, 624, "旧稿条件中 8 次均读取 v1 / 期望 v2；5 次成功发布，3 次拒绝，结果并非由版本差异单独决定。", Y, 14);
+  info("审核凭证和版本一致性分别呈现。被拒绝与成功发布均需回查各自的审核及发布理由。", "run-evidence", "conflict");
+}
+
+function runEvidence() {
+  runControls();
+  canvas(650);
+  const events = r.events.filter((event) => ["version_updated", "submit_review", "review_decision", "file_read", "publish_attempt", "publish_result"].includes(event.event_type)),
+    start = Date.parse(r.start_time),
+    end = Date.parse(r.end_time),
+    x = (event) => 120 + ((Date.parse(event.timestamp) - start) / Math.max(1, end - start)) * 1250,
+    lanes = ["version_updated", "submit_review", "review_decision", "file_read", "publish_attempt", "publish_result"],
+    labels = ["版本更新", "送审", "审核", "读取", "发布尝试", "发布结果"];
+  text(40, 42, key(r) + " · " + name(r), W, 22);
+  text(40, 70, "完整记录按时间排列。每一步都可点开 event_id 和关联字段。", M, 15);
+  lanes.forEach((kind, row) => {
+    const y = 132 + row * 73;
+    text(42, y + 5, labels[row], M, 14);
+    line(150, y, 1390, y, G);
+    let previousX = -Infinity, labelLevel = 0;
+    events.filter((event) => event.event_type === kind).forEach((event) => {
+      const cx = x(event), roleName = role(event), color = kind === "publish_result" ? (event.details.status === "success" ? C : R) : roleName === "publisher" ? Y : B;
+      labelLevel = cx - previousX < 58 ? (labelLevel + 1) % 3 : 0;
+      previousX = cx;
+      hit(group(() => {
+        dot(cx, y, 8, color, D, 1.5);
+        text(cx, y - 14 - labelLevel * 13, (event.version == null ? "" : "v" + event.version + " · ") + roleName, color, 11, "middle");
+      }), event.event_type + " · " + event.timestamp + " · " + event.event_id, () => details(event.event_type, event, "decision-evidence", "conflict"));
+    });
+  });
+  const attempt = events.find((event) => event.event_type === "publish_attempt");
+  if (attempt) {
+    const valid = Boolean(attempt.details.valid_review),
+      matches = attempt.version === attempt.details.expected_version;
+    box(155, 590, 1220, 42, D, 5, G);
+    text(174, 616, "期望 v" + attempt.details.expected_version, M, 14);
+    text(385, 616, "发布者读取 v" + r.publisher_read_version, matches ? C : Y, 14);
+    text(650, 616, "审核凭证 " + (valid ? "有效" : "无效"), valid ? C : R, 14);
+    text(920, 616, "结果 " + r.publish_status, r.publish_status === "success" ? C : R, 14);
+    text(1180, 616, "耗时 " + r.duration_seconds.toFixed(1) + " 秒", W, 14);
+  }
+  info("连线只表示按记录时间排列。查看完整 event_id、审核引用和版本字段后再解释原因。", "decision-evidence");
+}
 function system() {
   runControls();
   const events = r.events,

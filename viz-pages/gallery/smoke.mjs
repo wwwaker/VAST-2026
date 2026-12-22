@@ -19,7 +19,7 @@ try {
   const links = await page.$$eval("nav a", (els) =>
     els.map((a) => a.dataset.chart),
   );
-  assert.equal(links.length, 37);
+  assert.equal(links.length, 43);
   const removed = ["week", "trace", "stars", "replay", "inference"];
   for (const key of removed) assert.ok(!links.includes(key));
   if (process.env.MC1_ONLY) await page.setViewport({ width: 780, height: 820 });
@@ -238,7 +238,7 @@ try {
       }
       if (k === "conflict") {
         await button("只看冲突");
-        await f.click("svg g.hit");
+        await f.click("svg g.hit circle");
         await f.waitForSelector("aside:not([hidden])");
       }
       if (k === "pulse") {
@@ -281,6 +281,51 @@ try {
         await pick("复核时间窗", 1);
         assert.match(await result(), /3 \/ 108/);
         assert.match(await result(), /3 \/ 3/);
+      }
+      if (k === "case-alignment") {
+        assert.match(await result(), /373902/);
+        assert.match(await result(), /27290/);
+        assert.match(await result(), /queue subordinate task/);
+        await f.click("svg g.hit circle");
+        await f.waitForSelector("aside:not([hidden])");
+        await f.click("#close");
+      }
+      if (k === "rule-replay") {
+        assert.match(await result(), /3 \/ 108/);
+        assert.match(await result(), /3 \/ 3/);
+        await pick("发布前窗口", 0);
+        assert.match(await result(), /0 \/ 108/);
+        await pick("发布前窗口", 1);
+        assert.match(await result(), /3 \/ 108/);
+      }
+      if (k === "gate-design") {
+        assert.match(await result(), /暂停并转人工复核/);
+        assert.match(await result(), /没有帖子正文/);
+        await pick("模拟案例", 2);
+        assert.match(await result(), /373902/);
+      }
+      if (k === "run-frequency") {
+        assert.match(await result(), /8 \/ 8/);
+        assert.match(await result(), /5 \/ 8/);
+        await f.click("svg g.hit circle");
+        await f.waitForFunction(() => document.querySelector("select[aria-label='运行']")?.value === "1");
+      }
+      if (k === "decision-evidence") {
+        assert.match(await result(), /读取版本不符合期望/);
+        assert.match(await result(), /期望 v2/);
+        assert.match(await result(), /5 次成功发布/);
+        assert.match(await result(), /打开下方“运行证据链”查看/);
+      }
+      if (k === "run-evidence") {
+        await pick("运行", 2);
+        assert.match(await result(), /期望 v2/);
+        assert.match(await result(), /发布者读取 v1/);
+        assert.match(await result(), /审核凭证 有效/);
+        const footerButtons = await f.$$eval("footer button", (buttons) =>
+          buttons.map((button) => button.textContent),
+        );
+        assert.ok(footerButtons.includes("审核版本结果 ↗"));
+        assert.ok(!footerButtons.some((label) => label.includes("undefined")));
       }
       if (k === "system") {
         for (let g = 0; g < 8; g++) {

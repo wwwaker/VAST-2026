@@ -6,7 +6,7 @@
 
 ## 课堂答辩
 
-[三个赛题的回答与图表证据](viz-pages/gallery/赛题答辩与图表证据.md) · [37 张图的启动说明](viz-pages/gallery/README.md) · [MC3 离线答题页](MC3-Submission/index.htm)
+[三个赛题的回答与图表证据](viz-pages/gallery/赛题答辩与图表证据.md) · [43 张图的启动说明](viz-pages/gallery/README.md) · [MC3 离线答题页](MC3-Submission/index.htm)
 
 ## 可以做什么
 

@@ -64,7 +64,7 @@ class UiSnapshotTest(unittest.TestCase):
         # The checked-in frontend script produces this artifact from its actual serializer.
         fixture = os.path.join(helpers.ROOT, "build", "ui-refactor", "S0", "snapshot-v1-fixture.json")
         if not os.path.exists(fixture):
-            self.skipTest("run node frontend/scripts/check_workspace.mjs for cross-language fixture")
+            self.skipTest("run npm run check:snapshot-compatibility in frontend for cross-language fixture")
         with open(fixture, encoding="utf-8") as handle:
             value = json.load(handle)
         created = self.create(value, "CUSTOM")

@@ -201,6 +201,12 @@ dialog {
   max-height: 85dvh;
   overscroll-behavior: contain;
 }
+.catalog-note {
+  margin: 0;
+  padding: 0 22px 10px;
+  color: #aabbd0;
+  font-size: 13px;
+}
 dialog::backdrop {
   background: #020810a6;
 }

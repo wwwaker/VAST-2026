@@ -39,10 +39,10 @@ echarts.use([
 ]);
 const views = ["crew", "path-diff", "run-map", "version-trace"];
 const sources = [
-  "React Flow · Layouting",
-  "Jaeger · Trace Diff",
-  "Apache ECharts · Heatmap",
-  "Langfuse · Agent Graph",
+  "协作网络 · 角色布局",
+  "路径差异 · 执行轨迹",
+  "运行全景 · 阶段热力图",
+  "版本溯源 · Agent 关系图",
 ];
 const notes = [
   "数字表示事件数，虚框表示产出。点击角色或连线查看日志。",

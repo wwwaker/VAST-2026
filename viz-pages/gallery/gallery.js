@@ -2,6 +2,12 @@ const routes = {
   "file-origin": "/lab/mc2q2/?view=file-origin",
   "post-sequence": "/lab/mc2q2/?view=post-sequence",
   "post-flow": "/lab/mc2q2/?view=post-flow",
+  "case-alignment": "/lab/?v=case-alignment",
+  "rule-replay": "/lab/?v=rule-replay",
+  "gate-design": "/lab/?v=gate-design",
+  "run-frequency": "/lab/?v=run-frequency",
+  "decision-evidence": "/lab/?v=decision-evidence",
+  "run-evidence": "/lab/?v=run-evidence",
 
   "crew": "/lab/mc3/?view=crew",
   "path-diff": "/lab/mc3/?view=path-diff",
@@ -101,6 +107,8 @@ const CHART_ICON = {
   "decision-flow": "git", "public-signals": "megaphone", silence: "clock",
   "intern-signals": "eye", oversight: "shield", crew: "network",
   "path-diff": "git", "run-map": "grid", "version-trace": "file",
+  "case-alignment": "clock", "rule-replay": "shield", "gate-design": "activity",
+  "run-frequency": "grid", "decision-evidence": "shield", "run-evidence": "file",
 };
 function address(k, c, q) {
   return "?chart=" + k + "&case=" + c.code + "&q=" + c.questions.indexOf(q);
@@ -226,7 +234,7 @@ function show() {
     ? "/lab/references/?q=" + (qIndex + 1)
     : routes[chart] +
       (routes[chart].includes("?") ? "&" : "?") +
-      "rev=gallery36" +
+      "rev=gallery37" +
       (mode ? "&case=" + mode : "");
   external.href = url;
   const linked = routes[chart].startsWith("/lab/mc3/") ? "mc3" : routes[chart].startsWith("/lab/mc2q2/") ? "q2" : "";

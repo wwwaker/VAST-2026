@@ -6,11 +6,11 @@ const $ = (s) => document.querySelector(s),
   foot = $("footer");
 const id = new URLSearchParams(location.search).get("v"),
   views =
-    "align lineage arcs metro matrix conflict pulse migration embargo relay gate system agent-network roles river".split(
+    "align lineage arcs metro matrix conflict pulse migration embargo relay gate system agent-network roles river case-alignment rule-replay gate-design run-frequency decision-evidence run-evidence".split(
       " ",
     ),
   titles =
-    "路径对齐 信息演化 异常传播 行为轨迹 异常矩阵 决策冲突 异常脉冲 行为迁移 禁令决策 任务接力 发布干预 协作架构 Agent回复 发言排名 信息河".split(
+    "路径对齐 信息演化 异常传播 行为轨迹 异常矩阵 决策冲突 异常脉冲 行为迁移 禁令决策 任务接力 发布干预 协作架构 Agent回复 发言排名 信息河 三案过程对齐 规则回放 发布复核点 偏差样本频数 审核版本结果 运行证据链".split(
       " ",
     );
 const C = "#38d6be",
@@ -130,7 +130,7 @@ function range(k, n, min, max, fn) {
 }
 function info(msg, ...links) {
   foot.replaceChildren();
-  links.forEach((v) =>
+  links.filter((v) => views.includes(v)).forEach((v) =>
     btn(titles[views.indexOf(v)] + " ↗", () => go(v), foot),
   );
 }
@@ -359,7 +359,13 @@ function render() {
       "agent-network": "MC1",
       relay: "MC2 · UTC",
       gate: "MC2 · UTC",
+      "case-alignment": "MC2 · UTC",
+      "rule-replay": "MC2 · UTC",
+      "gate-design": "MC2 · UTC",
       system: "CUSTOM",
+      "run-frequency": "CUSTOM",
+      "decision-evidence": "CUSTOM",
+      "run-evidence": "CUSTOM",
     }[id] || "CUSTOM";
   try {
     if (!views.includes(id)) {
@@ -381,6 +387,12 @@ function render() {
       relay,
       gate,
       system,
+      "case-alignment": caseAlignment,
+      "rule-replay": ruleReplay,
+      "gate-design": gateDesign,
+      "run-frequency": runFrequency,
+      "decision-evidence": decisionEvidence,
+      "run-evidence": runEvidence,
     })[id]();
   } catch (e) {
     main.textContent = "无法绘制该选择 · " + e.message;

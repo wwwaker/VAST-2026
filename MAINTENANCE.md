@@ -92,7 +92,21 @@ npm run check:mc2 -- http://127.0.0.1:8000
 npm run check:custom -- http://127.0.0.1:8000
 ```
 
-后面三个检查需要真实后端；浏览器检查为 `check:mc2-browser`、`check:mc2-controls`、`check:readability-browser`。虚拟 DOM 检查不代替浏览器布局和输入验收。`check:mc1` 不再依赖第三方 clone 的文件。
+后面三个检查需要真实后端。`frontend/scripts/` 保留以下回归检查：
+
+| npm 命令 | 检查内容 | 运行条件 |
+| --- | --- | --- |
+| `check:navigation` | 数据集 URL、旧书签与应用依赖边界 | 安装前端依赖 |
+| `check:snapshot-compatibility` | 旧快照转换、校验与前后端共享契约样本 | 安装前端依赖 |
+| `check:readability` | 时间精度、比较选择与市场数据来源区分 | 安装前端依赖 |
+| `check:mc2-optimizations` | 密集事件计数、主选与上下文、图布局及时间范围提交 | 安装前端依赖 |
+| `check:mc1`、`check:mc2`、`check:custom` | 三个工作区的组件交互与真实 API | 运行后端 |
+| `check:mc2-browser` | 文件模式、发布比较与局部过程的浏览器布局和输入 | 运行后端并构建前端 |
+| `check:mc2-controls` | 关系选择、矩阵操作与窄屏控件 | 运行后端并构建前端 |
+| `check:readability-browser` | 三个工作区的实际字号、对比度与滚动布局 | 运行后端并构建前端 |
+| `check:theme-browser` | 主题初始化、持久化、跨标签同步与调查状态保留 | 运行后端并构建前端 |
+
+浏览器检查需要已安装 Chrome，当前使用脚本中指定的可执行文件路径，可在命令末尾传入服务地址，例如 `npm run check:theme-browser -- http://127.0.0.1:8000`。虚拟 DOM 检查不代替浏览器布局和输入验收。可读性浏览器检查支持 `MAS_UI_THEME` 选择 `light`／`dark`／`system`，并可用 `MAS_UI_REVIEW_OUT` 指定结果目录。
 
 后端在 `backend/` 运行 `python -m unittest discover -s tests -t . -q`。自动检查和开发服务器可用 `MAS_NOTES_DB` 指定临时笔记库，与用户笔记隔离。导入管线仍是 `python -m app.ingest.cli --all --fresh`，不应为代码清理重新导入数据。
 
