@@ -41,6 +41,15 @@ try {
       });
     await sleep(600);
     console.log(k, await frame.$$eval(selectors[i], (els) => els.length));
+    if (k === "version-trace") {
+      assert.equal(
+        await frame.$eval(
+          ".actions .ant-segmented-item-selected",
+          (el) => el.innerText,
+        ),
+        "横向",
+      );
+    }
     if (process.env.SCREENSHOT_DIR)
       await page.screenshot({
         path: process.env.SCREENSHOT_DIR + "/mc3-" + k + ".png",
@@ -94,6 +103,19 @@ try {
       }
     }
   }
+  await page.setViewport({ width: 640, height: 920, deviceScaleFactor: 0.62 });
+  await page.goto(url + "/?chart=version-trace");
+  const narrowFrame = await (
+    await page.waitForSelector("iframe:not([hidden])")
+  ).contentFrame();
+  await narrowFrame.waitForSelector(".elk [role=button]", { visible: true });
+  assert.equal(
+    await narrowFrame.$eval(
+      ".actions .ant-segmented-item-selected",
+      (el) => el.innerText,
+    ),
+    "纵向",
+  );
   assert.deepEqual(errors, []);
 } finally {
   await b.close();

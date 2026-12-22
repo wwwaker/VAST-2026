@@ -375,6 +375,20 @@
 .ex-chord-status {
   color: var(--ex-text);
 }
+.ex-chord-density {
+  padding: 5px 9px;
+  border: 1px solid var(--ex-line);
+  border-radius: 6px;
+  background: var(--ex-toggle);
+  color: var(--ex-text);
+  font: inherit;
+  cursor: pointer;
+}
+.ex-chord-density:hover,
+.ex-chord-density:focus-visible {
+  border-color: var(--ex-accent);
+  color: var(--ex-accent);
+}
 .ex-swatch {
   display: inline-flex;
   gap: 7px;

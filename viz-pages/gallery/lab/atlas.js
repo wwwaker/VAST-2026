@@ -49,7 +49,7 @@ function item(draw, tip, select) {
 function legendAtlas(labels, inks, x = 360, step = 152) {
   labels.forEach((s, i) => {
     dot(x + i * step, 27, 5, inks[i]);
-    text(x + i * step + 12, 32, s, M, 15);
+    text(x + i * step + 12, 32, s, M, 16);
   });
 }
 function runOverview() {
@@ -89,8 +89,8 @@ function runOverview() {
       normal = family.find((t) => t.scenario === "normal"),
       y = 88 + g * 73;
     const [model, task] = k.split(" · ");
-    text(28, y + 26, model, W, 16);
-    text(28, y + 49, task, M, 15);
+    text(28, y + 26, model, W, 17);
+    text(28, y + 49, task, M, 16);
     roles.forEach((s, i) => {
       const row = family.find((t) => t.scenario === s),
         x = 256 + i * 305,
@@ -151,7 +151,7 @@ function runOverview() {
                 h = (n / max) * 34,
                 cx = x + 26 + j * 48;
               box(cx - 14, y + 56 - h, 28, h, tones[j], 3);
-              mid(cx, y + 51 - h, n, W, 13);
+              mid(cx, y + 51 - h, n, W, 14);
             });
           } else {
             const pts = row.events.map((e, j) => [
@@ -243,7 +243,7 @@ function agentOverview() {
     if (j % half === 0)
       days.forEach((e, i) => {
         if (i % 10 === 0)
-          text(x + 151 + i * step, 62, e.start.slice(5, 10), M, 13);
+          text(x + 151 + i * step, 62, e.start.slice(5, 10), M, 14);
       });
     const left = x + 151;
 
@@ -299,7 +299,7 @@ function agentOverview() {
       );
     });
     hit(
-      text(x, y + 14, key, W, 13),
+      text(x, y + 14, key, W, 14),
       key + " · 峰值 " + peak.start.slice(0, 10),
       () => inspectAtlas(patch),
     );

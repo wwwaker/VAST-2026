@@ -63,6 +63,7 @@ function MailChord({ data, state, onChange }: MailProps) {
   } | null>(null);
 
   const [showEvidence, setShowEvidence] = useState(false);
+  const [showAllChords, setShowAllChords] = useState(false);
   const mail = useMemo(() => aggregateMail(data, mode), [data, mode]);
   const { groups, matrix } = mail;
   const selected = mailDirection(mail, state.direction);
@@ -71,6 +72,31 @@ function MailChord({ data, state, onChange }: MailProps) {
     () => chordDirected().padAngle(mode === "department" ? 0.035 : 0.022)(matrix),
     [matrix, mode],
   );
+  const visibleChords = useMemo(() => {
+    if (showAllChords) {
+      return chords;
+    }
+
+    const top = [...chords]
+      .sort(
+        (a, b) => matrix[b.source.index][b.target.index] - matrix[a.source.index][a.target.index],
+      )
+      .slice(0, 12);
+
+    if (
+      selected &&
+      !top.some(
+        (edge) => edge.source.index === selected.source && edge.target.index === selected.target,
+      )
+    ) {
+      const selectedChord = chords.find(
+        (edge) => edge.source.index === selected.source && edge.target.index === selected.target,
+      );
+      if (selectedChord) top.push(selectedChord);
+    }
+
+    return top;
+  }, [chords, matrix, selected, showAllChords]);
 
   const inner = 200;
   const outer = 221;
@@ -149,6 +175,13 @@ function MailChord({ data, state, onChange }: MailProps) {
               团队
             </button>
           </div>
+          <button
+            className="ex-chord-density"
+            aria-pressed={showAllChords}
+            onClick={() => setShowAllChords((show) => !show)}
+          >
+            {showAllChords ? "仅看主要关系" : `显示全部关系（${chords.length}）`}
+          </button>
         </div>
         <div className="ex-plot-scroll ex-chord-scroll">
           <svg
@@ -162,7 +195,7 @@ function MailChord({ data, state, onChange }: MailProps) {
                 className="ex-petal-grid"
                 r="237"
               />
-              {chords.map((edge) => {
+              {visibleChords.map((edge) => {
                 const source = edge.source.index;
                 const target = edge.target.index;
 
@@ -261,7 +294,9 @@ function MailChord({ data, state, onChange }: MailProps) {
             className="ex-chord-status"
             aria-live="polite"
           >
-            {describeActive()}
+            {!showAllChords && !active
+              ? `主要关系 ${visibleChords.length} / ${chords.length} 条 · ${describeActive()}`
+              : describeActive()}
           </span>
         </div>
       </div>

@@ -376,7 +376,9 @@ const observations = {};
 function Versions({ r, pick }) {
   const { graph, events } = useMemo(() => lineage(r), [r]);
   const [id, setId] = useState(null),
-    [dir, setDir] = useState("DOWN");
+    [dir, setDir] = useState(() =>
+      window.matchMedia("(min-width: 720px)").matches ? "RIGHT" : "DOWN",
+    );
   return (
     <>
       <div className="actions">

@@ -303,7 +303,7 @@ function relay() {
   const range =
     S.relayRange?.id === post.event_id
       ? S.relayRange.bounds
-      : [0, all.length - 1];
+      : [Math.max(0, all.length - 10), all.length - 1];
   btn("最后 10 次", () =>
     set({
       relayRange: {

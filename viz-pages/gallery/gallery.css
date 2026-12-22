@@ -119,6 +119,18 @@ a:hover .ico {
   display: inline-flex;
   align-items: center;
 }
+#dataset-note {
+  flex: none;
+  padding: 5px 9px;
+  border: 1px solid #34516a;
+  border-radius: 999px;
+  color: #b8c8d7;
+  font-size: 11px;
+  white-space: nowrap;
+}
+#dataset-note[hidden] {
+  display: none;
+}
 a span {
   font:
     600 12px ui-monospace,
@@ -164,6 +176,30 @@ dialog header b {
 #choices a {
   font-size: 13px;
   padding: 6px 12px;
+}
+#choices .evidence-role,
+article .evidence-role {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 5px;
+  padding: 2px 5px;
+  border: 1px solid #315665;
+  border-radius: 999px;
+  color: var(--mint);
+  font: 600 10px/1.3 system-ui, "PingFang SC", sans-serif;
+  vertical-align: 1px;
+}
+.evidence-role[data-role="supporting"] {
+  border-color: #33485e;
+  color: #aebfd0;
+}
+#primary-evidence {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid #315665;
+  border-radius: 5px;
+  color: var(--mint);
+  font-size: 12px;
 }
 #standalone {
   font-size: 13px;

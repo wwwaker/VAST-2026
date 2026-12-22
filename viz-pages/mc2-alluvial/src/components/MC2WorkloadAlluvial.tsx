@@ -198,7 +198,7 @@ function MiniBars({
           x={x + width + 6}
           y={y + 8}
           fill="#475569"
-          fontSize={9}
+          fontSize={10}
           fontWeight={700}
         >
           ×{node.growth.toFixed(1)}
@@ -457,7 +457,7 @@ export function MC2WorkloadAlluvial({
                   y={32}
                   textAnchor="middle"
                   fill="#0F172A"
-                  fontSize={compact ? 11 : 12.5}
+                  fontSize={compact ? 12 : 14}
                   fontWeight={700}
                 >
                   {column.title}
@@ -662,15 +662,15 @@ export function MC2WorkloadAlluvial({
                             fontSize={
                               lineIndex === 0
                                 ? tiny
+                                  ? 9
+                                  : compact
+                                    ? 10.5
+                                    : 12
+                                : tiny
                                   ? 8.5
                                   : compact
-                                    ? 9.5
-                                    : 10.5
-                                : tiny
-                                  ? 8
-                                  : compact
-                                    ? 8
-                                    : 9
+                                    ? 9
+                                    : 10
                             }
                             fontWeight={lineIndex === 0 ? 650 : 400}
                             paintOrder="stroke"
@@ -711,7 +711,7 @@ export function MC2WorkloadAlluvial({
               x={plotLeft + 15}
               y={size.height - 13}
               fill="#475569"
-              fontSize={9}
+              fontSize={10}
             >
               峰值 3 天
             </text>
@@ -728,7 +728,7 @@ export function MC2WorkloadAlluvial({
               x={plotLeft + 87}
               y={size.height - 13}
               fill="#475569"
-              fontSize={9}
+              fontSize={10}
             >
               常规 67 天
             </text>
@@ -744,7 +744,7 @@ export function MC2WorkloadAlluvial({
               x={plotLeft + 175}
               y={size.height - 13}
               fill="#475569"
-              fontSize={9}
+              fontSize={10}
             >
               未归属异常
             </text>
@@ -760,7 +760,7 @@ export function MC2WorkloadAlluvial({
               x={plotLeft + 261}
               y={size.height - 13}
               fill="#475569"
-              fontSize={9}
+              fontSize={10}
             >
               显式引用发布
             </text>

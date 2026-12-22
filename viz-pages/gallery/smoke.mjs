@@ -114,6 +114,12 @@ try {
         });
     }
     console.log("Rendered", k);
+    if (k === "alluvial") {
+      assert.equal(
+        await f.$eval(".alluvial-svg text", (el) => el.getAttribute("font-size")),
+        "14",
+      );
+    }
     if (["petals", "radar"].includes(k))
       assert.equal((await f.$$(".card")).length, 24);
     if (k === "roles") {
@@ -126,6 +132,24 @@ try {
       await f.waitForFunction(() =>
         document.querySelector(".ex-series")?.textContent.includes("公开 "),
       );
+    }
+    if (k === "chord") {
+      const visible = () => f.$$(".ex-chord path[role=button]");
+      await f.waitForFunction(
+        () => document.querySelectorAll(".ex-chord path[role=button]").length > 0,
+      );
+      assert.equal((await visible()).length, 12);
+      await f.click(".ex-chord-density");
+      await f.waitForFunction(
+        () => document.querySelectorAll(".ex-chord path[role=button]").length > 12,
+      );
+      assert.ok((await visible()).length > 12);
+      assert.match(
+        await f.$eval(".ex-chord-density", (button) => button.textContent),
+        /仅看主要关系/,
+      );
+      await f.click(".ex-chord-density");
+      assert.equal((await visible()).length, 12);
     }
     if (k === "agent-network") {
       assert.equal(
@@ -143,6 +167,12 @@ try {
       await f.waitForSelector("aside:not([hidden])");
       await f.click("#close");
       await f.click("#reset");
+    }
+    if (k === "relay") {
+      assert.match(
+        await f.$eval("svg", (svg) => svg.textContent),
+        /第\s*177\s*–\s*186 次/,
+      );
     }
     if (["lineage", "arcs", "relay"].includes(k)) {
       assert.equal(
@@ -265,7 +295,7 @@ try {
         assert.equal((await f.$$("g.moment")).length, 3);
       }
       if (k === "relay") {
-        assert.match(await result(), /未归属 15 次/);
+        assert.match(await result(), /第\s*177\s*–\s*186 次/);
         for (let i = 0; i < 3; i++) {
           await pick("目标帖", i);
           await button("汇总关系");
@@ -390,12 +420,50 @@ try {
     const count = (await page.$$("#questions a")).length;
     for (let i = 1; i <= count; i++) {
       await page.click("#questions a:nth-child(" + i + ")");
+      assert.equal(
+        await page.$eval("#choices [aria-current] .evidence-role", (el) => el.innerText),
+        "主证据",
+      );
+      assert.equal(await page.$eval("#primary-evidence", (el) => el.hidden), true);
       const active = await page.$eval("#choices [aria-current]", (a) =>
         new URL(a.href).searchParams.get("chart"),
       );
       assert.equal(new URL(page.url()).searchParams.get("chart"), active);
     }
   }
+  await page.goto(
+    "http://127.0.0.1:" +
+      (process.argv[2] || 8094) +
+      "/?chart=storyline&case=MC1&q=0",
+  );
+  await page.waitForFunction(
+    () => document.querySelector("#choices [aria-current] .evidence-role")?.textContent === "辅助证据",
+  );
+  assert.equal(await page.$eval("#primary-evidence", (el) => el.hidden), false);
+  assert.equal(
+    new URL(await page.$eval("#primary-evidence", (el) => el.href)).searchParams.get("chart"),
+    "decision-flow",
+  );
+  await page.goto(
+    "http://127.0.0.1:" +
+      (process.argv[2] || 8094) +
+      "/?chart=crew&case=MC3&q=0",
+  );
+  await page.waitForFunction(
+    () => document.querySelector("#dataset-note")?.hidden === false,
+  );
+  assert.match(
+    await page.$eval("#dataset-note", (el) => el.textContent),
+    /MC3 项目自建实验数据/,
+  );
+  await page.goto(
+    "http://127.0.0.1:" +
+      (process.argv[2] || 8094) +
+      "/?chart=storyline&case=MC1&q=0",
+  );
+  await page.waitForFunction(
+    () => document.querySelector("#dataset-note")?.hidden === true,
+  );
   assert.deepEqual(errors, []);
 } finally {
   await b.close();

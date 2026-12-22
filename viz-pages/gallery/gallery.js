@@ -51,6 +51,7 @@ const routes = {
 const links = [...document.querySelectorAll("nav [data-chart]")];
 const stage = document.querySelector("#stage");
 const external = document.querySelector("#standalone");
+const primaryEvidence = document.querySelector("#primary-evidence");
 const frames = new Map();
 
 const $ = (s) => document.querySelector(s);
@@ -155,12 +156,16 @@ function updateReport() {
           : "") +
         rows
           .map(
-            ([n, goal, mapping]) =>
+            ([n, goal, mapping], evidenceIndex) =>
               '<a href="' +
               address(chartKey(n), current, q) +
               '" class="' +
               (chart === chartKey(n) && q === question ? "chosen" : "") +
-              '"><strong>' +
+              '"><strong><small class="evidence-role" data-role="' +
+              (evidenceIndex === 0 ? "primary" : "supporting") +
+              '">' +
+              (evidenceIndex === 0 ? "主证据" : "辅助证据") +
+              "</small> " +
               chartLabel(n) +
               "</strong><div><b>" +
               goal +
@@ -213,13 +218,22 @@ function show() {
     ]),
   );
   const qIndex = current.questions.indexOf(question);
+  $("#dataset-note").hidden = current.code !== "MC3";
   const reference = current.code === "MC1" && params.get("ref") === "konstanz";
-  const choices = question[3].map(([n]) => [
-    icon(CHART_ICON[chartKey(n)] || "chart", 14) + chartLabel(n),
+  const choices = question[3].map(([n], evidenceIndex) => [
+    icon(CHART_ICON[chartKey(n)] || "chart", 14) +
+      '<small class="evidence-role" data-role="' +
+      (evidenceIndex === 0 ? "primary" : "supporting") +
+      '">' +
+      (evidenceIndex === 0 ? "主证据" : "辅助证据") +
+      "</small> " +
+      chartLabel(n),
     address(chartKey(n), current, question),
     !reference && chartKey(n) === chart,
   ]);
   tabs($("#choices"), choices);
+  primaryEvidence.href = address(chartKey(question[3][0][0]), current, question);
+  primaryEvidence.hidden = chart === chartKey(question[3][0][0]);
   links.forEach((a) =>
     a.classList.toggle("chosen", !reference && a.dataset.chart === chart),
   );
