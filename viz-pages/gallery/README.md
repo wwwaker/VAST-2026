@@ -6,7 +6,7 @@
 
 ## 图集主题
 
-右上角的 English · Light 与深色中文按钮切换图集主题。浏览器记住选择，切换时重新加载当前图，图内临时选择会重置。也可以用 [英文图 17](http://127.0.0.1:8094/?chart=lineage&case=MC1&q=2&style=paper) 或 [中文图 17](http://127.0.0.1:8094/?chart=lineage&case=MC1&q=2&style=classic) 指定模式。英文模式的 Findings 按题列出核心结论和对应图表。
+首次打开默认使用英文白色主题。右上角的 English · Light 与深色中文按钮切换图集主题。浏览器记住选择，切换时重新加载当前图，图内临时选择会重置。也可以用 [英文图 17](http://127.0.0.1:8094/?chart=lineage&case=MC1&q=2&style=paper) 或 [中文图 17](http://127.0.0.1:8094/?chart=lineage&case=MC1&q=2&style=classic) 指定模式。英文模式的 Findings 按题列出核心结论和对应图表。
 
 启动服务后在本目录执行 `node smoke-paper.mjs` 检查英文视图和主题切换。用 `ONLY=alluvial,lineage,recurrence` 选择图表子集。离线版 [AgentScope](../../MC3-Submission/AgentScope.html) 单独记忆深浅色设置，构建与验证步骤见 [MC3 说明](mc3-src/agentscope/README.md)。
 

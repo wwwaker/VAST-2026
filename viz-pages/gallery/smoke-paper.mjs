@@ -13,8 +13,9 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("http://127.0.0.1:8094/?chart=lineage&case=MC1&q=2");
-  if (!process.env.INVENTORY)
+  if (process.env.INVENTORY)
     await Promise.all([page.waitForNavigation(), page.click("#paper")]);
+  else assert.equal(await page.$eval("html", (n) => n.lang), "en");
   if (!process.env.INVENTORY) {
     await page.click("#analysis");
     await wait(150);
@@ -35,19 +36,28 @@ try {
       await page.waitForSelector("iframe:not([hidden])")
     ).contentFrame();
     await f.waitForSelector("body");
-    await wait(650);
-    assert.ok(
-      await f.evaluate(
-        () =>
-          !!(
-            document.querySelector("svg,canvas") ||
-            document
-              .querySelector('[data-testid$="-reference"]')
-              ?.shadowRoot?.querySelector("svg,canvas")
-          ),
-      ),
-      k,
+    await f.waitForFunction(
+      () =>
+        document.querySelector("svg,canvas") ||
+        document
+          .querySelector('[data-testid$="-reference"]')
+          ?.shadowRoot?.querySelector("svg,canvas"),
     );
+    await wait(650);
+    if (!process.env.INVENTORY) {
+      const surfaces = await f.evaluate(() => {
+        const root =
+          document.querySelector('[data-testid$="-reference"]')?.shadowRoot ||
+          document;
+        return [
+          ...root.querySelectorAll(
+            ".net-svg,.alluvial-svg,.alluvial-shell,.ex-plot-scroll,#graph",
+          ),
+        ].map((el) => getComputedStyle(el).backgroundColor);
+      });
+      for (const color of surfaces)
+        assert.equal(color, "rgb(255, 255, 255)", k);
+    }
     const zh = await f.evaluate(() => {
       let words = [];
       function walk(n) {

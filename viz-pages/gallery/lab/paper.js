@@ -1,20 +1,44 @@
 (() => {
   const url = new URL(location.href);
   const style = url.searchParams.get("style");
-  if (style === "paper" || style === "classic") {
-    localStorage.setItem("gallery-appearance", style);
-    url.searchParams.delete("style");
-    history.replaceState(history.state, "", url);
+  const explicit = style === "paper" || style === "classic";
+  let theme = explicit ? style : "paper";
+  try {
+    if (explicit) {
+      localStorage.setItem("gallery-appearance", style);
+      url.searchParams.delete("style");
+      history.replaceState(history.state, "", url);
+    } else {
+      theme = localStorage.getItem("gallery-appearance") || theme;
+    }
+  } catch {
+    // Restricted webviews can still use the URL to select a theme.
   }
-  const active = localStorage.getItem("gallery-appearance") === "paper";
-  const button = document.getElementById("paper");
-  button.textContent = active ? "深色中文" : "English · Light";
-  button.onclick = () => {
-    localStorage.setItem("gallery-appearance", active ? "classic" : "paper");
-    location.reload();
-  };
-  if (!active) return;
-  const dict = window.galleryTerms;
+  const active = theme !== "classic";
+  if (active) {
+    document.documentElement.lang = "en";
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/lab/paper.css";
+    document.head.append(css);
+  }
+  // The router reads the language before DOMContentLoaded.
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+  function init() {
+    const button = document.getElementById("paper");
+    button.textContent = active ? "深色中文" : "English · Light";
+    button.onclick = () => {
+      const next = new URL(location.href);
+      next.searchParams.set("style", active ? "classic" : "paper");
+      location.replace(next);
+    };
+    if (!active) return;
+    document.querySelector("h1").innerHTML = "Agent<span>Scope</span>";
+    dict = window.galleryTerms;
+    attach(document);
+    document.title = translate(document.title);
+  }
+  let dict;
   const han = /[一-龥]/;
   const translate = (s) =>
     dict[s] ||
@@ -130,10 +154,12 @@
     if (installed.has(root)) return;
     installed.add(root);
     if (root === doc) doc.documentElement.lang = "en";
-    const link = doc.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "/lab/paper.css";
-    (root.head || root).append(link);
+    if (root !== document) {
+      const link = doc.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/lab/paper.css";
+      (root.head || root).append(link);
+    }
     const pending = new Set();
     function visit(n) {
       if (n.nodeType === 3) {
@@ -216,7 +242,4 @@
     for (const n of (root.body || root).childNodes) visit(n);
     schedule();
   }
-  document.querySelector("h1").innerHTML = "Agent<span>Scope</span>";
-  attach(document);
-  document.title = translate(document.title);
 })();

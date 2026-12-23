@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MC2 · 对象身份铁路图</title>
+<script>
+if (localStorage.getItem("gallery-appearance") !== "classic")
+  document.documentElement.classList.add("paper");
+</script>
 <style>
 :root{color-scheme:dark;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#09101b;color:#edf5ff;--line:#28374c;--muted:#a1b1c7;--primary:#65edce;--amber:#ffd49f}
 *{box-sizing:border-box}
@@ -49,6 +53,19 @@ dd.file{color:#92f5df;border-color:#3c7e72}
 dd.distractor{color:#ffe2b6;border-color:#765c43}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column;gap:8px}h1{font-size:17px}h1 small{font-size:10px}main{padding-top:12px}.panel-head,.legend{padding:10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){aside{animation:none}}
+/* Match the gallery even when opened in a new tab from the alluvial view. */
+:root.paper {color-scheme:light;background:white;color:#172b3a;--line:#dce4e9;--muted:#486178;--primary:#167567;--amber:#995008}
+.paper :is(header,#cases,.panel,.inspector-head,aside,dd) {background:white;border-color:var(--line)}
+.paper :is(h1 small,.legend span,.panel-head strong,.axis-note,button,#raw p,dt,dd) {color:#34516a}
+.paper :is(button:hover,button[aria-pressed=true],dd.file) {color:var(--primary);background:#e7f5f2;border-color:#7eb9b0}
+.paper :is(.inspector-head p,dd.distractor) {color:var(--amber);background:#fff6e9;border-color:#f2ddc2}
+.paper svg text {fill:#274661}
+.paper svg text[fill="#167567"] {fill:var(--primary)}
+.paper svg text[fill="#995008"] {fill:var(--amber)}
+.paper svg rect {fill:white;stroke:#c3d4df}
+.paper svg [role=button]:is(:hover,[aria-pressed=true]) .interactive {stroke:#137567;fill:#ddf3ed}
+.paper svg .interactive {fill:#eff6fa}
+.paper :focus-visible {outline-color:var(--primary)}
 </style>
 </head>
 <body>
@@ -69,7 +86,8 @@ const chart = get('rail');
 const inspector = get('inspector');
 const defaultPost = cases.find(item => item.post_id === 373902)?.post_id ?? cases[0].post_id;
 const svgNS = 'http://www.w3.org/2000/svg';
-const primary = '#65edce', muted = '#8799b1', amber = '#ffd49f';
+const palette = getComputedStyle(document.documentElement);
+const [primary, muted, amber] = ['--primary','--muted','--amber'].map(key => palette.getPropertyValue(key).trim());
 const labels = {cite:'引用',create_file:'创建',read_file:'读取',delete_file:'删除',access_files:'访问'};
 const symbols = {
   cite:'M-3 3l6-6m-8 0l-3 3a3 3 0 004 4l3-3m0-6l3-3a3 3 0 014 4L3 1',
@@ -202,7 +220,7 @@ function filename(parent,lane,split,y) {
 
 function eventGlyph(parent,row,lane,x,y,item) {
   const isMain = lane.kind === 'primary';
-  const tint = isMain ? primary : '#b0bed1';
+  const tint = isMain ? primary : muted;
   const g = shape(parent,'g',{'data-event':row.record_id,transform:`translate(${x} ${y})`});
   shape(g,'title',{},`${labels[row.operation]} · ${row.raw_filename ?? row.file_id} · ${row.timestamp_utc}`);
   const common = {class:'interactive',fill:isMain?'#183d36':'#222e3e',stroke:tint,'stroke-width':isMain?2.6:1.6};

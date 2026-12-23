@@ -12,7 +12,7 @@ html body .alluvial-app,
 html body .alluvial-shell {
   color-scheme: light !important;
   --sea: #fff;
-  --panel: #f7fafc;
+  --panel: #fff;
   --ink: #172b3a;
   --mint: #18766d;
   --dim: #516b80;
@@ -293,9 +293,93 @@ html body #overview a:hover {
 html body .ant-select-arrow {
   color: #345 !important;
 }
-html body .alluvial-svg path[fill-opacity] {
-  fill-opacity: 0.32;
+/* Preserve the path opacity set by each lens and hover interaction. */
+html body .alluvial-app .lens-switch button.is-active {
+  color: #11695e !important;
+  background: #e7f5f2 !important;
+  border-color: #7eb9b0 !important;
 }
+html
+  body
+  .alluvial-app
+  :is(
+    .alluvial-shell,
+    .alluvial-svg,
+    .action-drawer,
+    .drawer-head,
+    .drawer-foot,
+    .alluvial-tooltip,
+    .cited-card,
+    .cited-card header,
+    .breakdown-head,
+    .lens-switch
+  ),
+html
+  body
+  :is(
+    #stage iframe,
+    .ex-plot-scroll,
+    #graph,
+    details,
+    .react-flow__background
+  ) {
+  background: #fff !important;
+}
+html body .alluvial-svg > rect:first-child {
+  fill: #fff !important;
+}
+html body .alluvial-svg [fill="#f8fafc" i] {
+  fill: #edf3f8;
+}
+html body .alluvial-svg [fill="#e2e8f0" i] {
+  fill: #c5e1ea;
+}
+html body .alluvial-app .is-warn {
+  color: #995008 !important;
+}
+html body svg rect[fill="url(#grid)"],
+html body svg.react-flow__background > rect {
+  fill: none !important;
+}
+/* Support both standalone workspace documents and embedded shadow roots. */
+html:root,
+:host {
+  --surface-page: #fff;
+  --surface-panel: #fff;
+  --surface-toolbar: #fff;
+  --surface-subtle: #fff;
+  --surface-inset: #fff;
+  --surface-header: #fff;
+  --surface-neutral: #fff;
+  --shadow-card: none;
+  --border-plot: #dce4e9;
+  --text-readable: #233f53;
+}
+:is(html body, :host)
+  :is(
+    .app,
+    .w-app,
+    .network-card,
+    .net-svg,
+    .collapsible,
+    .mc2-card,
+    .global-controls,
+    .tl-control,
+    .heatmap-card,
+    details
+  ) {
+  background: #fff !important;
+  box-shadow: none !important;
+}
+:is(html body, :host) .net-svg .net-grid {
+  display: none;
+}
+:is(html body, :host) .net-svg .n-label {
+  fill: #233f53 !important;
+  stroke: white !important;
+  paint-order: stroke;
+}
+
 html body .ex-role-key i {
   visibility: visible;
 }

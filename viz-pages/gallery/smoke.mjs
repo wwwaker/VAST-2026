@@ -15,7 +15,7 @@ try {
     if (r.status() >= 400 && !r.url().endsWith("favicon.ico"))
       errors.push(r.url());
   });
-  await page.goto("http://127.0.0.1:" + (process.argv[2] || 8094) + "/");
+  await page.goto("http://127.0.0.1:" + (process.argv[2] || 8094) + "/?style=classic");
   const links = await page.$$eval("nav a", (els) =>
     els.map((a) => a.dataset.chart),
   );
