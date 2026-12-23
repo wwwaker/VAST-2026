@@ -125,6 +125,7 @@ def lab_d3():
     return FileResponse(REPO / "frontend/node_modules/d3/dist/d3.min.js")
 
 
+app.mount("/MC3-Submission", StaticFiles(directory=REPO / "MC3-Submission"))
 app.mount("/lab", StaticFiles(directory=HERE / "lab", html=True))
 app.mount("/signals", StaticFiles(directory=HERE / "signals", html=True))
 app.mount("/comparison", StaticFiles(directory=HERE / "comparison", html=True))

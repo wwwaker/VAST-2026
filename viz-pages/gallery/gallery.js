@@ -250,6 +250,8 @@ function show() {
     ]),
   );
   const qIndex = current.questions.indexOf(question);
+  $("#mc3-pages").hidden = current.code !== "MC3";
+  $("#mc3-report").textContent = paperMode ? "Submission ↗" : "答题页 ↗";
   $("#dataset-note").hidden = current.code !== "MC3";
   const reference = current.code === "MC1" && params.get("ref") === "konstanz";
   const choices = question[3].map(([n], evidenceIndex) => [

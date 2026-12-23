@@ -6,7 +6,9 @@
 
 ## 课堂答辩
 
-[三个赛题的回答与图表证据](viz-pages/gallery/赛题答辩与图表证据.md) · [44 张图的启动说明](viz-pages/gallery/README.md) · [MC3 离线答题页](MC3-Submission/index.htm)
+[三个赛题的回答与图表证据](viz-pages/gallery/赛题答辩与图表证据.md) · [44 张图的启动说明](viz-pages/gallery/README.md) · [MC3 交互 HTML](MC3-Submission/AgentScope.html) · [MC3 官方格式答题页](MC3-Submission/index.htm)
+
+下载 `AgentScope.html` 可直接离线打开。答题页 `index.htm` 需保留同目录的 `assets/` 和 `AgentScope.html`。
 
 ## 可以做什么
 

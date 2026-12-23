@@ -166,6 +166,17 @@ dialog header b {
   border-bottom-color: var(--mint);
   color: var(--mint);
 }
+#mc3-pages:not([hidden]) {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+#mc3-pages a { color: var(--mint); text-decoration: none; }
+#mc3-pages a:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+  #mc3-pages:not([hidden]) { flex-direction: column; gap: 3px; font-size: 11px; }
+}
 #analysis {
   color: var(--mint);
   border: none;
