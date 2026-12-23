@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>历史复发与发布复核</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <main>
+      <header>
+        <h1>历史复发与干预</h1>
+        <select id="scope" aria-label="样本范围">
+          <option>全部发布</option>
+          <option>仅历史异常</option>
+          <option>仅对照</option>
+        </select>
+        <input type="date" id="start" aria-label="开始日期" />至<input
+          type="date"
+          id="end"
+          aria-label="结束日期"
+        />
+        <select id="add" aria-label="添加案例"></select
+        ><button id="reset">重置</button>
+        <div class="switch">
+          <button id="before" class="active">原始发布</button
+          ><button id="after">启用复核</button>
+        </div>
+      </header>
+      <section id="history">
+        <div class="row">
+          <b>发布历史　<span id="count"></span></b><span>◆ 异常　● 对照</span>
+        </div>
+        <svg id="time"></svg>
+      </section>
+      <div class="grid">
+        <section id="sequences">
+          <div class="row">
+            <b>案例路径</b
+            ><select id="filter" aria-label="路径模式">
+              <option>全部阶段</option>
+              <option>共同阶段</option>
+              <option>差异阶段</option></select
+            ><button id="detail">展开重复</button
+            ><button id="evidence">证据</button>
+          </div>
+          <nav></nav>
+          <div id="scroll"><svg id="braid"></svg></div>
+        </section>
+        <section id="signatures">
+          <div class="row">
+            <b>行为交集</b
+            ><select id="sort" aria-label="交集排序">
+              <option>异常覆盖优先</option>
+              <option>对照影响优先</option>
+            </select>
+          </div>
+          <div id="numbers"></div>
+          <div id="matrix"></div>
+        </section>
+      </div>
+      <section id="replay">
+        <div id="stats"></div>
+        <button id="method">判定依据</button>
+      </section>
+    </main>
+    <dialog>
+      <button id="close">关闭 ✕</button>
+      <h2></h2>
+      <div id="records"></div>
+    </dialog>
+    <div id="tip" hidden></div>
+    <script src="vendor/d3.min.js"></script>
+    <script src="vendor/align_pair_quad.js"></script>
+    <script src="vendor/pairwise_alignment_dna.js"></script>
+    <script src="vendor/util.js"></script>
+    <script src="vendor/SequenceBraiding.js"></script>
+    <script src="vendor/upsetjs.umd.production.min.js"></script>
+    <script type="module" src="view.js"></script>
+  </body>
+</html>

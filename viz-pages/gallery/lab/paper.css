@@ -1,0 +1,304 @@
+:root,
+:host,
+html body,
+html body #root,
+html body #stage,
+html body .exhibit,
+html body .ex-main,
+html body .ex-stage,
+html body .app,
+html body .w-app,
+html body .alluvial-app,
+html body .alluvial-shell {
+  color-scheme: light !important;
+  --sea: #fff;
+  --panel: #f7fafc;
+  --ink: #172b3a;
+  --mint: #18766d;
+  --dim: #516b80;
+  --edge: #dae3e9;
+  --line: #dce3e8;
+  color: #172b3a !important;
+  background: #fff !important;
+  font-family: "Helvetica Neue", Arial, sans-serif !important;
+}
+html
+  body
+  :is(
+    header,
+    .masthead,
+    .rail,
+    .charts,
+    .topbar,
+    .alluvial-topbar,
+    dialog,
+    aside,
+    footer,
+    select,
+    input,
+    button,
+    .tabs,
+    .ant-select-selector,
+    .ant-segmented,
+    .ant-drawer-content,
+    .ant-drawer-header,
+    .ant-select-dropdown
+  ) {
+  background: #fff !important;
+  color: #234256 !important;
+  border-color: #dce4e9 !important;
+  box-shadow: none !important;
+}
+html body :is(select, button, input) {
+  border-radius: 4px !important;
+}
+html
+  body
+  :is(
+    button:hover,
+    button.on,
+    button.active,
+    button[aria-pressed="true"],
+    .tabs a[aria-current],
+    a.chosen,
+    .ant-segmented-item-selected
+  ) {
+  color: #11695e !important;
+  background: #e7f5f2 !important;
+  border-color: #7eb9b0 !important;
+}
+html
+  body
+  :is(
+    .tabs a,
+    #standalone,
+    #primary-evidence,
+    dialog a,
+    dialog h2,
+    dialog h3,
+    dialog b,
+    dialog span,
+    dialog small,
+    dialog p,
+    footer div
+  ) {
+  color: #314e63 !important;
+}
+html body .identity h1 {
+  font: bold 28px Georgia;
+  color: #173f5f;
+  letter-spacing: -1px;
+}
+html body .identity h1 span {
+  color: #218477;
+}
+html
+  body
+  :is(
+    .identity .mark,
+    .evidence-role,
+    #dataset-note,
+    .catalog-note,
+    .identity small,
+    .tabs .ico
+  ) {
+  display: none !important;
+}
+html body .masthead {
+  gap: 8px;
+  border-color: #d1dfe6 !important;
+}
+html body .identity {
+  margin-right: 1.4vw;
+}
+html body .tabs a {
+  padding: 7px 12px;
+  gap: 6px;
+  font: 500 14px Arial;
+}
+html body .tabs a span,
+html body nav a span {
+  color: #25827a !important;
+}
+html body .charts .tabs a {
+  font-size: 13px;
+}
+html body .rail,
+html body .charts {
+  min-height: 39px;
+}
+html body #paper {
+  background: #173f5f !important;
+  color: white !important;
+}
+html body .charts a#standalone {
+  background: white !important;
+}
+html body :is(#tip, .tooltip, #hover-card, .hover-card, .ant-tooltip-inner) {
+  background: white !important;
+  color: #173f5f !important;
+  border: 1px solid #c8d8e1 !important;
+}
+html body :is(pre, code, details) {
+  color: #25435a !important;
+  background: #f6f9fb !important;
+}
+html body .ant-select-item-option-selected {
+  background: #d2ede9 !important;
+}
+html
+  body
+  :is(
+    .ant-select-selection-item,
+    .ant-select-item,
+    .ant-btn span,
+    .ant-segmented-item-label,
+    .ant-drawer-title
+  ) {
+  color: #173f5f !important;
+}
+html body .exhibit .ex-heading,
+html body .catalog-note {
+  display: none;
+}
+html body :is(.rail, .charts, .masthead) a:hover {
+  color: #137269 !important;
+}
+html body .tabs a[aria-current] {
+  border-radius: 0;
+  border-bottom: 2px solid #208678 !important;
+  background: #fff !important;
+}
+html body .tabs a {
+  border-bottom: 2px solid transparent;
+}
+html
+  body
+  :is(
+    .tab,
+    .card,
+    .plot,
+    .section,
+    .ex-stage,
+    .ex-main,
+    .toolbar,
+    .view,
+    .board
+  ) {
+  box-shadow: none !important;
+}
+html body .charts .tabs a:not([aria-current]) {
+  background: white !important;
+}
+html body .charts .tabs a[aria-current] {
+  background: #ecf6f4 !important;
+}
+html body .report,
+html body #report article section,
+html body #report article a,
+html body #overview nav a {
+  background: #fff !important;
+  border-color: #dce4e9 !important;
+}
+html body #report article a.chosen,
+html body #overview nav a.chosen {
+  background: #e7f5f2 !important;
+}
+html body #report h2 {
+  font: 23px Georgia;
+}
+html body #overview nav a {
+  font-size: 14px;
+}
+html body .charts,
+html body .rail {
+  padding-block: 2px;
+}
+html body :is(#legend, .hint, .axis, .note, .caption) {
+  color: #476278;
+}
+html body .ant-segmented-item-selected {
+  box-shadow: none !important;
+}
+html body :is(.alluvial-app, .alluvial-shell, .alluvial-topbar) {
+  background: #fff !important;
+}
+@media (max-width: 1100px) {
+  html body .identity h1 {
+    font-size: 20px;
+  }
+  html body .masthead {
+    padding: 0 8px;
+  }
+  html body .tabs a {
+    padding: 5px 7px;
+  }
+}
+html body svg rect[fill="url(#bg)"] {
+  fill: #fff !important;
+}
+html body svg [fill="url(#halo)"] {
+  opacity: 0.09 !important;
+}
+html body .react-flow.dark {
+  --xy-background-color: #fff !important;
+  --xy-background-pattern-dots-color: #bdcedc !important;
+  --xy-minimap-mask-background-color: #ffffff66;
+  --xy-edge-label-color: #16394b;
+  --xy-edge-label-background-color: #fff;
+}
+html body :is(.react-flow, .react-flow__background, .area, .heat, .elk) {
+  background-color: white !important;
+}
+html body .react-flow__controls svg {
+  fill: #294963 !important;
+}
+html body .react-flow__edge-path,
+html body .elk path[stroke] {
+  stroke: #658ba8 !important;
+}
+html body .DiffNode.is-removed,
+html body .DiffNode.is-less {
+  background: #f8ddd9 !important;
+}
+html body .DiffNode.is-added,
+html body .DiffNode.is-more {
+  background: #d5eee6 !important;
+}
+html body :is(.DiffNode, .mc2-card, .card, .app, .w-app, .app *, .w-app *) {
+  box-shadow: none !important;
+}
+html body .ant-tag {
+  background: #eef3f7 !important;
+  color: #25445a !important;
+}
+html body .agent-layer .ribbon {
+  fill-opacity: 0.36;
+}
+html body .agent-layer .ribbon-center {
+  stroke-width: 1.3;
+}
+html body svg .ribbon-center,
+html body svg .ribbon,
+html body .alluvial-svg path {
+  filter: saturate(0.85) brightness(0.8);
+}
+html body .charts #primary-evidence {
+  background: #eef6f5 !important;
+  border-color: #cbdedd !important;
+}
+html body #overview a:hover {
+  border-color: #278479 !important;
+}
+html body .ant-select-arrow {
+  color: #345 !important;
+}
+html body .alluvial-svg path[fill-opacity] {
+  fill-opacity: 0.32;
+}
+html body .ex-role-key i {
+  visibility: visible;
+}
+html body #standalone {
+  white-space: nowrap;
+}

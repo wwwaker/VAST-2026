@@ -1,8 +1,14 @@
 # 追踪异常 · 三项调查
 
-项目按 MC1 并购泄密、MC2 异常发帖、MC3 协作失效组织。选择问题后可打开“数据映射与结论”。[调查索引](调查索引.md)与网页共用 lab/guide.js 中的分析内容。共 43 张图，沿用原图号，跨题视图使用 case 参数切换数据源。
+项目按 MC1 并购泄密、MC2 异常发帖、MC3 协作失效组织。选择问题后可打开“数据映射与结论”。[调查索引](调查索引.md)与网页共用 lab/guide.js 中的分析内容。共 44 张图，沿用原图号，跨题视图使用 case 参数切换数据源。
 
 前八张依次展示危机故事线、日志流向、发言排名、部门邮件往来、Agent 沟通网络、活动热力图、运行对照花瓣和差值雷达图。
+
+## 图集主题
+
+右上角的 English · Light 与深色中文按钮切换图集主题。浏览器记住选择，切换时重新加载当前图，图内临时选择会重置。也可以用 [英文图 17](http://127.0.0.1:8094/?chart=lineage&case=MC1&q=2&style=paper) 或 [中文图 17](http://127.0.0.1:8094/?chart=lineage&case=MC1&q=2&style=classic) 指定模式。英文模式的 Findings 按题列出核心结论和对应图表。
+
+启动服务后在本目录执行 `node smoke-paper.mjs` 检查英文视图和主题切换。用 `ONLY=alluvial,lineage,recurrence` 选择图表子集。离线版 [AgentScope](../../MC3-Submission/AgentScope.html) 单独记忆深浅色设置，构建与验证步骤见 [MC3 说明](mc3-src/agentscope/README.md)。
 
 ## 本地运行
 
@@ -66,3 +72,7 @@ python3 import-mc1-reference.py ../../../MC1-references/UniKonstanz
 ## MC3 上游交互组件
 
 图 36–39 分别接入 React Flow、Jaeger UI、ECharts、Langfuse。共享一份选中的运行记录。[源码、版本、数据映射与构建方法](mc3-src/SOURCES.md)。
+
+## MC2 第三问主图
+
+[图 49](http://127.0.0.1:8094/?chart=recurrence&case=MC2&q=3) 联动时间轴、Sequence Braiding、UpSet.js 和发布回放。见[复用记录与测试](research-viz/REUSE_REPORT.md)。

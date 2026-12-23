@@ -1,3 +1,4 @@
+const useChineseUnits = !new URLSearchParams(location.search).has("paper");
 const labels = new Map([
   ['全量生态概览', '全部日志'],
   ['聚焦 322 条未归属', '未归属'],
@@ -14,7 +15,7 @@ function updateLabels() {
   for (const node of document.querySelectorAll('.lens-switch button, .alluvial-svg text')) {
     const before = node.textContent.trim();
     let after = labels.get(before) ?? before;
-    if (/^\d{2,3}(,\d{3})+$/.test(after)) {
+    if (useChineseUnits && /^\d{2,3}(,\d{3})+$/.test(after)) {
       after = counts.format(Number(after.replaceAll(',','')) / 10000) + '万';
     }
     if (after !== before && node.firstChild?.nodeType === Node.TEXT_NODE && node.childNodes.length === 1) {

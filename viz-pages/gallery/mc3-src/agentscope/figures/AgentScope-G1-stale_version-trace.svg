@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="trace" viewBox="0 0 1400 338" width="1400" height="338" style="width: 1400px; height: 338px;"><style>
+svg {
+  font:
+    14px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: #526778;
+  background: white;
+}
+text {
+  fill: #364f61;
+}
+svg .muted {
+  fill: #6e8290;
+}
+svg .label {
+  font-weight: 600;
+}
+svg .hit {
+  cursor: pointer;
+  transition: opacity 0.22s;
+}
+svg .hit:hover {
+  filter: brightness(0.84);
+}
+.ring,
+.spoke,
+.radar-grid {
+  fill: none;
+  stroke: #d8e3eb;
+  stroke-width: 1.2;
+}
+.baseline,
+.radar-zero {
+  stroke: #526679;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-dasharray: 4 3;
+}
+.radar-shape {
+  fill: #4878b636;
+  stroke: #4878b6;
+  stroke-width: 2;
+}
+.decrease {
+  fill: #249486;
+}
+.increase {
+  fill: #d95f4a;
+}
+.same {
+  fill: #73889b;
+}
+.axis {
+  font-size: 17px;
+}
+.variant {
+  opacity: 0.88;
+}
+.seqnode {
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.seqpath {
+  pointer-events: stroke;
+}
+.path_top_text {
+  font-size: 14px;
+  font-weight: 600;
+}
+.brush .selection {
+  fill: #4878b6;
+  fill-opacity: 0.12;
+  stroke: #4878b6;
+}
+#profiles svg {
+  width: 224px;
+  height: 202px;
+  background: transparent;
+}
+</style><text x="1" y="59" text-anchor="start" style="font-size: 14px; fill: rgb(23, 63, 95);">Controller</text><text x="1" y="97" text-anchor="start" style="font-size: 14px; fill: rgb(23, 63, 95);">Coordinator</text><text x="1" y="135" text-anchor="start" style="font-size: 14px; fill: rgb(23, 63, 95);">Researcher</text><text x="1" y="173" text-anchor="start" style="font-size: 14px; fill: rgb(23, 63, 95);">Writer</text><text x="1" y="211" text-anchor="start" style="font-size: 14px; fill: rgb(23, 63, 95);">Reviewer</text><text x="1" y="249" text-anchor="start" style="font-size: 14px; fill: rgb(23, 63, 95);">Publisher</text><path d="M137,93C170.333,93,170.333,93,203.667,93" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M203.667,93C237,93,237,93,270.333,93" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M270.333,93C303.667,93,303.667,131,337,131" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M337,131C370.333,131,370.333,131,403.667,131" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M403.667,131C437,131,437,131,470.333,131" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M470.333,131C503.667,131,503.667,169,537,169" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M537,169C570.333,169,570.333,169,603.667,169" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M603.667,169C637,169,637,169,670.333,169" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M670.333,169C703.667,169,703.667,169,737,169" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M737,169C770.333,169,770.333,55,803.667,55" stroke="#cf533f" stroke-width="4" fill="none" class="hit"/><path d="M803.667,55C837,55,837,169,870.333,169" stroke="#cf533f" stroke-width="4" fill="none" class="hit"/><path d="M603.6666666666667,169 C603.6666666666667,-36 870.3333333333334,-36 870.3333333333334,169" stroke="#9274b7" stroke-width="3" fill="none" stroke-dasharray="7 5" class="hit"/><path d="M870.333,169C903.667,169,903.667,207,937,207" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M937,207C970.333,207,970.333,207,1003.667,207" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M1003.667,207C1037,207,1037,207,1070.333,207" stroke="#4878b6" stroke-width="4" fill="none" class="hit"/><path d="M1070.333,207C1103.667,207,1103.667,245,1137,245" stroke="#cf533f" stroke-width="4" fill="none" class="hit"/><path d="M603.6666666666667,169 C603.6666666666667,-36 1137,-36 1137,245" stroke="#cf533f" stroke-width="3" fill="none" stroke-dasharray="7 5" class="hit"/><path d="M1137,245C1170.333,245,1170.333,245,1203.667,245" stroke="#cf533f" stroke-width="4" fill="none" class="hit"/><path d="M1203.667,245C1237,245,1237,245,1270.333,245" stroke="#cf533f" stroke-width="4" fill="none" class="hit"/><path d="M1137,245 C1137,332 1270.3333333333333,332 1270.3333333333333,245" stroke="#cf533f" stroke-width="3" fill="none" class="hit"/><path d="M1003.6666666666666,207 C1003.6666666666666,336 1270.3333333333333,336 1270.3333333333333,245" stroke="#cf533f" stroke-width="3" fill="none" class="hit"/><path d="M1270.333,245C1303.667,245,1303.667,245,1337,245" stroke="#cf533f" stroke-width="4" fill="none" class="hit"/><g transform="translate(137,93)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#9274b7"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">title</text></g><g transform="translate(203.66666666666669,93)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#459d93"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Create</text></g><g transform="translate(270.33333333333337,93)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#459d93"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Assign</text></g><g transform="translate(337,131)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#8972ab"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Collect</text></g><g transform="translate(403.6666666666667,131)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#9274b7"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">summary</text></g><g transform="translate(470.3333333333333,131)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#8972ab"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Deliver</text></g><g transform="translate(537,169)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#9274b7"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">markdown</text></g><g transform="translate(603.6666666666667,169)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#d8a044"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Draft</text></g><g transform="translate(670.3333333333334,169)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#9274b7"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">markdown</text></g><g transform="translate(737,169)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#d8a044"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Draft</text></g><g transform="translate(803.6666666666666,55)" opacity="1" class="hit"><path d="M0,-14.266L8.236,0L0,14.266L-8.236,0Z" stroke="white" stroke-width="2.5" fill="#cf533f"/><text x="0" y="27" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Route</text></g><g transform="translate(870.3333333333334,169)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#d8a044"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Submit</text></g><g transform="translate(937,207)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#9274b7"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">approved</text></g><g transform="translate(1003.6666666666666,207)" opacity="1" class="hit"><path d="M0,-14.266L8.236,0L0,14.266L-8.236,0Z" stroke="white" stroke-width="2.5" fill="#c66355"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Review</text></g><g transform="translate(1070.3333333333335,207)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#c66355"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Transfer</text></g><g transform="translate(1137,245)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#cf533f"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Read</text></g><g transform="translate(1203.6666666666667,245)" opacity="1" class="hit"><path d="M8.649,0A8.649,8.649,0,1,1,-8.649,0A8.649,8.649,0,1,1,8.649,0" stroke="white" stroke-width="2.5" fill="#9274b7"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">suitable</text></g><g transform="translate(1270.3333333333333,245)" opacity="1" class="hit"><path d="M0,-14.266L8.236,0L0,14.266L-8.236,0Z" stroke="white" stroke-width="2.5" fill="#cf533f"/><text x="0" y="-18" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Attempt</text></g><g transform="translate(1337,245)" opacity="1" class="hit"><path d="M0,-14.266L8.236,0L0,14.266L-8.236,0Z" stroke="#173f5f" stroke-width="2.5" fill="#cf533f"/><text x="0" y="26" text-anchor="middle" style="font-size: 14px; fill: rgb(23, 63, 95); paint-order: stroke; stroke: white; stroke-width: 4;">Result</text></g></svg>

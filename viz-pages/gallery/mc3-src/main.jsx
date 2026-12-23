@@ -37,6 +37,7 @@ echarts.use([
   DataZoomComponent,
   CanvasRenderer,
 ]);
+const paper = new URLSearchParams(location.search).has("paper");
 const views = ["crew", "path-diff", "run-map", "version-trace"];
 const sources = [
   "协作网络 · 角色布局",
@@ -253,30 +254,32 @@ function Heat({ runs, r, choose, pick, groups }) {
     return sort ? list.sort((a, b) => a.path.localeCompare(b.path)) : list;
   }, [runs, filter, sort]);
   useEffect(() => {
-    const chart = echarts.init(ref.current, "dark");
+    const chart = echarts.init(ref.current, paper ? undefined : "dark");
     const data = rows.flatMap((x, i) =>
       x.cells.map((c, j) => [j, i, c.length]),
     );
+    const stageNames=paper?["Create","Assign","Collect","Return","Deliver","Draft","Route","Submit","Review","Transfer","Read","Attempt","Outcome"]:stages;
+    const runName=x=>paper?"G"+(x.group+1)+" · "+["Control","Bypass","Repeat","Stale"][x.kind]+" · "+(x.success?"Sent":"Declined"):x.code+" · "+(x.success?"发布":"拒绝")
     const opt = heatmap(
-      stages,
-      rows.map((x) => x.code + " · " + (x.success ? "发布" : "拒绝")),
+      stageNames,
+      rows.map(runName),
       data,
     );
     opt.backgroundColor = "transparent";
     opt.grid = { top: 36, left: 166, right: 66, bottom: 85 };
     opt.xAxis.position = "top";
     opt.yAxis.inverse = true;
-    opt.yAxis.axisLabel = { interval: 0, color: "#dce8fb" };
+    opt.yAxis.axisLabel = { interval: 0, color: paper?"#244258":"#dce8fb" };
     opt.visualMap.max = Math.max(1, ...data.map((x) => x[2]));
     opt.visualMap.bottom = 0;
-    opt.visualMap.inRange = { color: ["#172d42", "#237f88", "#e3a663"] };
+    opt.visualMap.inRange = { color: paper?["#eff4f7","#247e7b","#a05920"]:["#172d42", "#237f88", "#e3a663"] };
     opt.dataZoom.forEach((z) => {
       z.end = 100;
       z.filterMode = "filter";
     });
     opt.dataZoom[1].bottom = 44;
     opt.dataZoom[0].right = 10;
-    opt.series[0].itemStyle = { borderColor: "#0a192a", borderWidth: 2 };
+    opt.series[0].itemStyle = { borderColor: paper?"white":"#0a192a", borderWidth: 2 };
     opt.series[0].label = {
       show: true,
       color: "#fff",
@@ -285,7 +288,7 @@ function Heat({ runs, r, choose, pick, groups }) {
     opt.tooltip.formatter = ({ value: [j, i, n] }) =>
       [
         groups[rows[i].group],
-        rows[i].code + " · " + stages[j] + " × " + n,
+        runName(rows[i]) + " · " + stageNames[j] + " × " + n,
         "正常参照 " + rows[i].base.cells[j].length + " 次",
         ...rows[i].cells[j].map(act),
       ].join("<br>");
@@ -449,8 +452,8 @@ function App({ runs, groups }) {
   return (
     <ConfigProvider
       theme={{
-        algorithm: theme.darkAlgorithm,
-        token: {
+        algorithm: paper ? theme.defaultAlgorithm : theme.darkAlgorithm,
+        token: paper ? {colorPrimary:"#20796c",borderRadius:4} : {
           colorPrimary: mint,
           colorBgContainer: "#11263b",
           colorBgElevated: "#152c42",

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentScope · Behavioral Divergence and Emergent Failures in Multi-Agent Systems</title>
+<!--LICENSE--><style>/*STYLE*/</style><body>
+<header><nav><h1>Agent<span>Scope</span></h1><a href="#overview">Overview</a><a href="#divergence">Divergence</a><a href="#propagation">Propagation</a><a href="#intervention">Intervention</a><button id="figure">Figure mode</button><button id="appearance">Dark</button></nav>
+<div class="controls"><select id="group" aria-label="Model and task"></select><div id="cases"></div><select id="role" aria-label="Role"></select><button id="reset">Reset</button></div></header>
+<main>
+<section id="overview"><div class="heading"><h2>System overview</h2>Who interacts with whom?</div>
+<div class="split"><article><div class="toolbar"><h3>Agent exchanges</h3><select id="relation"><option>All links</option><option>Messages</option><option>Workflow</option></select></div><svg id="net"></svg></article>
+<article><div class="toolbar"><h3>Run profiles</h3><span class="key">┄ Control</span><button id="mode">Δ Radar</button></div><svg id="profiles"></svg></article></div>
+<article><div class="toolbar"><h3>Event stream</h3><span id="range"></span><button id="clear">Full run</button></div><svg id="timeline"></svg></article>
+</section>
+<section id="divergence"><div class="heading"><h2>Behavioral divergence</h2>Where does the run depart from its matched control?</div>
+<article><div class="toolbar"><h3>Aligned actions</h3><span>○ Missing　◆ Decision　<span class="red">● Deviation</span></span><button id="compare">All conditions</button></div><svg id="braid"></svg></article>
+</section>
+<section id="propagation"><div class="heading"><h2>Failure propagation</h2>Which draft reached the publisher, and what evidence connects it to the decision?</div>
+<article><div class="toolbar"><h3 id="storyTitle">Agent storyline</h3><span id="storyKey">Band width · local activity</span><button id="storyMode">Version fingerprints</button></div><svg id="versions"></svg></article>
+<article><div class="toolbar"><h3>Evidence paths</h3><button id="words">Message evidence</button><span>━ Logged　┄ Inferred　··· Missing</span><select id="direction"><option>Upstream</option><option>Downstream</option></select><select id="certainty"><option>All evidence</option><option>Logged only</option></select></div><svg id="trace"></svg></article></section>
+<section id="intervention"><div class="heading"><h2>Intervention replay</h2>Which decisions would a single check send to review?</div>
+<article><div class="toolbar"><h3>Decision lineage</h3><select id="unit"><option>Words</option><option>Characters</option></select><select id="fragments"><option>All tokens</option><option>Changes</option><option>Matches</option></select><button id="simulation">Show original</button><select id="gate"><option>Check version at read</option><option>Check approval at attempt</option><option>Check both at attempt</option></select><span id="held"></span></div><svg id="branch"></svg></article>
+</section>
+<footer>VAST Challenge 2026　/　Design Challenge　·　Controlled multi-agent runs <button id="about">Data &amp; methods</button></footer></main><div id="tip" hidden></div><dialog><form method="dialog"><button>Close ×</button></form><h3></h3><div id="log"></div></dialog><!--JS--></body></html>

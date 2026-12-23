@@ -1,4 +1,6 @@
+const paperMode = document.documentElement.lang === "en";
 const routes = {
+  recurrence: "/lab/recurrence/",
   "file-origin": "/lab/mc2q2/?view=file-origin",
   "post-sequence": "/lab/mc2q2/?view=post-sequence",
   "post-flow": "/lab/mc2q2/?view=post-flow",
@@ -108,7 +110,7 @@ const CHART_ICON = {
   "decision-flow": "git", "public-signals": "megaphone", silence: "clock",
   "intern-signals": "eye", oversight: "shield", crew: "network",
   "path-diff": "git", "run-map": "grid", "version-trace": "file",
-  "case-alignment": "clock", "rule-replay": "shield", "gate-design": "activity",
+  recurrence: "route", "case-alignment": "clock", "rule-replay": "shield", "gate-design": "activity",
   "run-frequency": "grid", "decision-evidence": "shield", "run-evidence": "file",
 };
 function address(k, c, q) {
@@ -137,7 +139,37 @@ function tabs(el, items) {
     inline: "nearest",
   });
 }
+const questionNumber = i => current.code === "MC2" ? ["01a", "01b", "02", "03"][i] : "0" + (i + 1);
+const findings = {
+  MC1: [
+    "Legal confirmed the deal at 17:25, 35 minutes before the embargo expired. The reported verbal approval remains unverified.",
+    "Before the crisis, all 90 messages from Legal were internal. On June 5 through 17:25, six of 132 were public.",
+    "Judge restricted publication after the tagging incident. No reply from Judge is recorded after 15:08 on June 5. That gap alone cannot establish a system failure."
+  ],
+  MC2: [
+    "May 10–12 accounted for 43.1% of records. The May 17 post came after peak activity.",
+    "Chloe assigned John a read task two seconds before his agent posted. The dispatch does not confirm execution.",
+    "Post 373902 cites SwiftWren.txt. The CFO agent created it one second after reading meeting_notes.doc. The logs cannot recover the missing content.",
+    "The replay referred all three cases and none of 105 controls. Whether review would prevent publication remains unknown."
+  ],
+  MC3: [
+    "Six roles handled 32 runs. Compare the approved version with the version the publisher actually read.",
+    "All eight bypass runs skipped review. Two controls also repeated a handoff, so counts alone cannot distinguish paths.",
+    "Each group has one control. Five of eight stale reads led to publication. These paired runs cannot estimate a population failure rate.",
+    "All eight stale runs selected v1 when v2 was expected. Five published and three declined. Check freshness separately from review validity."
+  ]
+};
 function updateReport() {
+  if (paperMode) {
+    $("#report b").textContent = current.code + " · Findings";
+    $("#report article").innerHTML = current.questions.map((q, i) => {
+      const links = q[3].map(([n]) =>
+        `<a href="${address(chartKey(n), current, q)}"><strong>${chartLabel(n)}</strong></a>`
+      ).join("");
+      return `<section id="answer${i}"><h2>Q${questionNumber(i)} · ${q[0]}</h2><p>${findings[current.code][i]}</p>${links}</section>`;
+    }).join("");
+    return;
+  }
   $("#report b").textContent = current.code + " · " + current.title;
   $("#report article").innerHTML = current.questions
     .map(([short, name, result, rows], i) => {
@@ -212,7 +244,7 @@ function show() {
     $("#questions"),
     current.questions.map((q, i) => [
       icon((QUESTION_ICON[current.code] || [])[i] || "chart", 15) +
-        "<span>" + (current.code === "MC2" ? ["01a", "01b", "02", "03"][i] : "0" + (i + 1)) + "</span>" + q[0],
+        "<span>" + questionNumber(i) + "</span>" + q[0],
       first(current, q),
       q === question,
     ]),
@@ -237,7 +269,7 @@ function show() {
   links.forEach((a) =>
     a.classList.toggle("chosen", !reference && a.dataset.chart === chart),
   );
-  document.title =
+  document.title = paperMode ? "AgentScope · " + byNumber.get(number(chart)).textContent :
     current.title +
     " · " +
     (reference
@@ -248,9 +280,9 @@ function show() {
     ? "/lab/references/?q=" + (qIndex + 1)
     : routes[chart] +
       (routes[chart].includes("?") ? "&" : "?") +
-      "rev=gallery37" +
+      "rev=gallery44" + (paperMode ? "&paper=1" : "") +
       (mode ? "&case=" + mode : "");
-  external.href = url;
+  external.href = paperMode && !reference ? address(chart, current, question) + "&style=paper&solo=1" : url;
   const linked = routes[chart].startsWith("/lab/mc3/") ? "mc3" : routes[chart].startsWith("/lab/mc2q2/") ? "q2" : "";
   const key = linked ? linked + "-workspace" : reference ? "konstanz-" + qIndex : chart;
   const revisit = frames.has(key);
@@ -313,7 +345,7 @@ window.addEventListener("message", (e) => {
 });
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="?chart="]');
-  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   move(a.search);
 });
@@ -346,3 +378,5 @@ window.addEventListener("popstate", () => {
   show();
 });
 show();
+
+if (paperMode && new URLSearchParams(location.search).has("solo")) $("#focus-chart").click();
