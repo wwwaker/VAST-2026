@@ -36,7 +36,7 @@ html
     footer,
     select,
     input,
-    button,
+    button:not(.cell),
     .tabs,
     .ant-select-selector,
     .ant-segmented,
@@ -55,10 +55,10 @@ html body :is(select, button, input) {
 html
   body
   :is(
-    button:hover,
+    button:not(.cell):hover,
     button.on,
     button.active,
-    button[aria-pressed="true"],
+    button:not(.cell)[aria-pressed="true"],
     .tabs a[aria-current],
     a.chosen,
     .ant-segmented-item-selected
@@ -279,8 +279,7 @@ html body .agent-layer .ribbon-center {
   stroke-width: 1.3;
 }
 html body svg .ribbon-center,
-html body svg .ribbon,
-html body .alluvial-svg path {
+html body svg .ribbon {
   filter: saturate(0.85) brightness(0.8);
 }
 html body .charts #primary-evidence {

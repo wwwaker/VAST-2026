@@ -11,7 +11,7 @@ fs.mkdirSync(dest,{recursive:true});
 fs.writeFileSync(dest+'/runs.js','window.offlineRuns='+JSON.stringify(runs)+';');
 await build({
  plugins:[{name:'local-traces',enforce:'pre',transform(s,id){
- if(id.endsWith('/main.jsx'))return s.replace('fetch("/api/investigation")','Promise.resolve({ok:true,json:()=>({runs:window.offlineRuns})})');
+ if(id.endsWith('/main.jsx'))return s.replace('fetch("/api/investigation?scope=mc3")','Promise.resolve({ok:true,json:()=>({runs:window.offlineRuns})})');
  if(id.endsWith('/Coordinator.ts')&&s.includes('layout.worker.ts'))return 'import InlineWorker from "./layout.worker.ts?worker&inline";\n'+s.replace(/new Worker\(new URL\('\.\/layout.worker.ts'[\s\S]*?\}\) as TLayoutWorker/,'new InlineWorker() as TLayoutWorker');
  }}],
  build:{cssCodeSplit:false,outDir:dest,emptyOutDir:false,rollupOptions:{input:path.resolve('main.jsx'),output:{format:'iife',inlineDynamicImports:true,entryFileNames:'workspace.js',assetFileNames:'workspace.[ext]'}}}

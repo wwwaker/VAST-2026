@@ -13,6 +13,11 @@
       rel="icon"
       href="data:,"
     />
+    <script>
+      if (new URLSearchParams(location.search).has("paper")) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
     <title>MC1 · 并购泄密调查</title>
     <style>
       body {

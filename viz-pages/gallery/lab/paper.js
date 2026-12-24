@@ -19,7 +19,7 @@
     document.documentElement.lang = "en";
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "/lab/paper.css";
+    css.href = "/lab/paper.css?rev=home49";
     document.head.append(css);
   }
   // The router reads the language before DOMContentLoaded.
@@ -71,6 +71,8 @@
     };
   };
   function paint(el, cs) {
+    // Heatmap values determine both the background and the contrasting text.
+    if (el.matches(".cell")) return;
     if (el.namespaceURI === "http://www.w3.org/2000/svg") {
       if (el.closest("defs,pattern,marker,symbol")) return;
       const fill = parse(cs.fill),
@@ -157,14 +159,15 @@
     if (root !== document) {
       const link = doc.createElement("link");
       link.rel = "stylesheet";
-      link.href = "/lab/paper.css";
+      link.href = "/lab/paper.css?rev=home49";
       (root.head || root).append(link);
     }
     const pending = new Set();
+    const translated = new WeakMap();
     function visit(n) {
       if (n.nodeType === 3) {
         if (
-          han.test(n.data) &&
+          han.test(n.data) && translated.get(n) !== n.data &&
           !n.parentElement?.closest(
             "script,style,pre,code,textarea,[contenteditable],#paper",
           )
@@ -177,6 +180,7 @@
               !n.parentElement.hasAttribute("value")
             )
               n.parentElement.value = old;
+            translated.set(n, next);
             n.data = next;
           }
         }
@@ -197,7 +201,7 @@
         n.addEventListener("load", onload);
         onload();
       }
-      if (doc !== document && !n.matches("g,svg use,stop,br")) pending.add(n);
+      if (doc !== document && !n.matches("g,svg use,stop,br,.alluvial-svg path")) pending.add(n);
       for (const c of n.childNodes) visit(c);
     }
     let timer = 0;

@@ -224,6 +224,7 @@ export function MC2WorkloadAlluvial({
   data = DATA,
   onDrillDownToMarey,
 }: Props) {
+  const tooltipRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 1280, height: 720 });
   const [lens, setLens] = useState<LensMode>("unattributed");
@@ -335,11 +336,17 @@ export function MC2WorkloadAlluvial({
       return;
     }
     const rect = shellRef.current?.getBoundingClientRect();
-    setHover({
-      ...next,
-      x: event.clientX - (rect?.left ?? 0),
-      y: event.clientY - (rect?.top ?? 0),
-    });
+    const x = event.clientX - (rect?.left ?? 0);
+    const y = event.clientY - (rect?.top ?? 0);
+    // Moving within a ribbon should only reposition the tooltip.
+    const same = (next.kind === "path" && hover?.kind === "path" && hover.path === next.path)
+      || (next.kind === "node" && hover?.kind === "node" && hover.node === next.node);
+    if (same && tooltipRef.current) {
+      tooltipRef.current.style.left = Math.min(Math.max(12, x + 16), size.width - 292) + "px";
+      tooltipRef.current.style.top = Math.min(Math.max(12, y + 16), size.height - 220) + "px";
+      return;
+    }
+    setHover({ ...next, x, y });
   };
 
   const openCited = () => {
@@ -769,6 +776,7 @@ export function MC2WorkloadAlluvial({
 
         {hover && (
           <div
+            ref={tooltipRef}
             className="alluvial-tooltip"
             style={{
               left: Math.min(

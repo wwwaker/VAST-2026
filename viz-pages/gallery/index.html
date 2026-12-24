@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,"><title>追踪异常 · 可视调查</title>
-  <link rel="stylesheet" href="/gallery.css?rev=q2evidence2">
+  <link rel="stylesheet" href="/gallery.css?rev=home49">
   <link rel="stylesheet" href="/lab/theme.css?rev=q2evidence2">
-  <script src="/lab/guide.js?rev=q2evidence2" defer></script>
-  <script defer src="/lab/en.js"></script>
-  <script src="/lab/paper.js?rev=white2"></script>
-  <script src="/gallery.js?rev=white2" defer></script>
+  <script src="/lab/guide.js?rev=home49" defer></script>
+  <script defer src="/lab/en.js?rev=home49"></script>
+  <script src="/lab/paper.js?rev=home49"></script>
+  <script src="/gallery.js?rev=home49" defer></script>
 </head>
 <body>
   <header class="masthead">
-    <div class="identity">
+    <a class="identity" href="/?rev=home49" aria-label="AgentScope Home">
       <span class="mark" aria-hidden="true"></span>
       <div><small>VAST 2026</small><h1>追踪异常</h1></div>
-    </div>
+    </a>
     <div id="cases" class="tabs"></div>
     <span id="dataset-note" hidden>MC3 项目自建实验数据</span>
     <button id="paper">English · Light</button><button id="all">图表目录</button><button id="focus-chart">专注读图</button>
@@ -34,11 +34,15 @@
     <a id="primary-evidence" hidden>回主证据 ↗</a>
     <a id="standalone" target="_blank" rel="noopener">单独打开 ↗</a>
   </section>
+  <main id="start" hidden>
+    <div class="start-title">IEEE VAST Challenge <span>2026</span></div>
+    <div id="entries"></div>
+  </main>
   <main id="stage" aria-label="当前可视化"></main>
   <dialog id="overview">
     <header><h2>图表目录</h2><button aria-label="关闭">关闭 ×</button></header>
     <p class="catalog-note">图号沿用原合集编号，目录序号可能不连续。</p>
-    <nav aria-label="四十四张可视化">
+    <nav aria-label="四十六张可视化">
       <a href="?chart=storyline" data-chart="storyline"><span>01</span>危机故事线</a>
       <a href="?chart=alluvial" data-chart="alluvial"><span>02</span>系统日志</a>
       <a href="?chart=roles" data-chart="roles"><span>03</span>发言排名</a>
@@ -83,6 +87,8 @@
 <a href="?chart=run-frequency" data-chart="run-frequency"><span>46</span>偏差样本频数</a>
 <a href="?chart=decision-evidence" data-chart="decision-evidence"><span>47</span>审核版本结果</a>
 <a href="?chart=run-evidence" data-chart="run-evidence"><span>48</span>运行证据链</a>
+<a href="?chart=agent-heatmap" data-chart="agent-heatmap"><span>50</span>角色热力图</a>
+<a href="?chart=agent-replies" data-chart="agent-replies"><span>51</span>发布日沟通网络</a>
 </nav>
   </dialog>
   <dialog id="report">

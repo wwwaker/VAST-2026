@@ -9,7 +9,7 @@ const links = [
 ];
 const used = new Set();
 let out =
-  "# VAST 2026 · 调查索引\n\n44 张图按 3 个课题、11 个调查问题组织。点击图名进入本地系统。MC3 对应设计挑战，使用小组自建流程。结论依据完整数据或指定案例，不随页面筛选变化。\n";
+  "# VAST 2026 · 调查索引\n\n46 张图按 3 个课题、11 个调查问题组织。点击图名进入本地系统。MC3 对应设计挑战，使用小组自建流程。结论依据完整数据或指定案例，不随页面筛选变化。\n";
 for (const { code, title, questions } of topics) {
   out += "\n## " + code + " · " + title + "\n";
   questions.forEach(([short, question, result, rows], i) => {
@@ -43,6 +43,6 @@ for (const { code, title, questions } of topics) {
     }
   });
 }
-if (used.size !== links.length || links.length !== 44)
+if (used.size !== links.length || links.length !== 46)
   throw Error("图表未完全覆盖");
 writeFileSync(new URL("调查索引.md", import.meta.url), out);

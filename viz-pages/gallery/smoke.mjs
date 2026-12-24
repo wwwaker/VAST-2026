@@ -15,11 +15,11 @@ try {
     if (r.status() >= 400 && !r.url().endsWith("favicon.ico"))
       errors.push(r.url());
   });
-  await page.goto("http://127.0.0.1:" + (process.argv[2] || 8094) + "/?style=classic");
+  await page.goto("http://127.0.0.1:" + (process.argv[2] || 8094) + "/?chart=decision-flow&style=classic");
   const links = await page.$$eval("nav a", (els) =>
     els.map((a) => a.dataset.chart),
   );
-  assert.equal(links.length, 44);
+  assert.equal(links.length, 46);
   const removed = ["week", "trace", "stars", "replay", "inference"];
   for (const key of removed) assert.ok(!links.includes(key));
   if (process.env.MC1_ONLY) await page.setViewport({ width: 780, height: 820 });

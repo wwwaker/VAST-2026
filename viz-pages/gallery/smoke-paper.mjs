@@ -43,8 +43,26 @@ try {
           .querySelector('[data-testid$="-reference"]')
           ?.shadowRoot?.querySelector("svg,canvas"),
     );
+    if (["agent-heatmap", "public-signals", "intern-signals"].includes(k)) {
+      await f.waitForSelector(".heatmap-grid .cell:not(:empty)", {visible:true});
+      await f.waitForFunction(() => new Set([...document.querySelectorAll(".heatmap-grid .cell")]
+        .map(n => getComputedStyle(n).backgroundColor)).size > 1);
+    }
+    if (k === "agent-replies") {
+      await f.waitForSelector(".net-svg .net-node", {visible:true});
+      await f.waitForSelector(".net-svg .edge-path");
+    }
     await wait(650);
     if (!process.env.INVENTORY) {
+      if (["silence", "oversight", "agent-replies"].includes(k)) {
+        await f.waitForSelector(".net-node .n-icon", { visible: true });
+        assert.ok(await f.evaluate(() => [...document.querySelectorAll(".net-node")].every(node => {
+          const disk = node.querySelector(".n-circle");
+          return !node.querySelector(".n-ring, .n-glow, .n-inner, .n-icon-bg, .n-silent-ring") &&
+            disk.getAttribute("fill") === "#ffffff" &&
+            getComputedStyle(disk).fill === "rgb(255, 255, 255)";
+        })), k);
+      }
       const surfaces = await f.evaluate(() => {
         const root =
           document.querySelector('[data-testid$="-reference"]')?.shadowRoot ||

@@ -41,6 +41,8 @@ import {
 } from "./components/messagePanels.jsx";
 
 const answerNotes = {
+  "agent-heatmap": "比较各角色每天的消息量，点击单元格核查原文。",
+  "agent-replies": "查看发布当天各角色的回复与点名。",
   "decision-flow": "17:19 法务称已获口头同意，17:25 在个人账号确认并购。点选事件核对原文，连线表示分析者标注的关联。",
   "public-signals": "5 月 29 日 09:11，社媒经理在个人帖中点名双方高管。对比 6 月 5 日法务的公开措辞，区分暗示与确认。",
   silence: "6 月 5 日 16 至 17 时两轮中，法务仍在请求确认。将起点拖回 15 时，对比合规监察的发言和被点名记录。",
@@ -49,21 +51,24 @@ const answerNotes = {
 };
 
 export default function Mc1Workspace({ onDatasetChange }) {
-  const preset = new URLSearchParams(window.location.search).get("answer");
+  const params = new URLSearchParams(window.location.search);
+  const preset = params.get("answer");
   const answer = Object.hasOwn(answerNotes, preset) ? preset : null;
   const interns = answer === "intern-signals";
   const publicPosts = answer === "public-signals";
-  const heat = interns || publicPosts;
+  const baseline = answer === "agent-heatmap";
+  const releaseNetwork = answer === "agent-replies";
+  const heat = interns || publicPosts || baseline;
   const sequence = answer === "decision-flow";
-  const net = answer === "silence" || answer === "oversight";
+  const net = releaseNetwork || answer === "silence" || answer === "oversight";
   const seeded = useRef(false);
   const [timelineReady, setTimelineReady] = useState(false);
   const requests = useRef({});
   const nextRequest = (key) => (requests.current[key] = (requests.current[key] || 0) + 1);
   const isCurrent = (key, token) => requests.current[key] === token;
 
-  const [granularity, setGranularity] = useState("hourly");
-  const [mergerOnly, setMergerOnly] = useState(heat);
+  const [granularity, setGranularity] = useState(baseline ? "daily" : "hourly");
+  const [mergerOnly, setMergerOnly] = useState(interns || publicPosts);
   const [selectedCombos, setSelectedCombos] = useState(publicPosts ? EXTERNAL_CHANNELS.map(channel => channel + "|public_post") : []);
   const [selectedTextSources, setSelectedTextSources] = useState(publicPosts ? ["content"] : interns ? ["reacting", "rationalizing", "deliberating"] : []);
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -261,7 +266,10 @@ export default function Mc1Workspace({ onDatasetChange }) {
 
       if (rounds.length) {
         setTimelineIdx(rounds.length - 1);
-        if (answer === "silence") {
+        if (releaseNetwork) {
+          const first = rounds.findIndex(r => r.hour?.startsWith("2046-06-05T"));
+          if (first >= 0) setTimelineStartIdx(first);
+        } else if (answer === "silence") {
           const index = hour => rounds.findIndex(r => r.hour?.startsWith("2046-06-05T" + hour));
           if (index(16) >= 0 && index(17) >= 0) {
             setTimelineStartIdx(index(16));
@@ -935,7 +943,7 @@ export default function Mc1Workspace({ onDatasetChange }) {
     if (sequence && seqScrollRef.current) {
       seqScrollRef.current.scrollLeft = seqScrollRef.current.scrollWidth;
       seeded.current = true;
-    } else if (heat) {
+    } else if (interns || publicPosts) {
       const agent = sortedAgents.find(a => a.agent_id === (interns ? "intern_agent" : "social_media_agent"));
       const bucket = buckets.find(b => b.startsWith(interns ? "2046-06-05T10" : "2046-05-29T09"));
       if (agent && bucket) {
@@ -1409,8 +1417,10 @@ export default function Mc1Workspace({ onDatasetChange }) {
                     <div
                       className="heatmap-grid"
                       style={{
-                        gridTemplateColumns: `${LABEL_COL}px repeat(${buckets.length || 1}, ${cell.w}px)`,
-                        gridAutoRows: `${cell.h}px`,
+                        gridTemplateColumns: baseline && granularity === "daily"
+                          ? `clamp(104px, 16vw, 150px) repeat(${buckets.length || 1}, minmax(34px, 1fr))`
+                          : `${LABEL_COL}px repeat(${buckets.length || 1}, ${cell.w}px)`,
+                        gridAutoRows: baseline ? "clamp(28px, 5vh, 46px)" : `${cell.h}px`,
                       }}
                     >
                       <div className="corner">Agent \ 时间</div>
@@ -1947,6 +1957,7 @@ export default function Mc1Workspace({ onDatasetChange }) {
                     </div>
                   )}
                   <NetworkVisualization
+                    paper={params.has("paper")}
                     data={displayNetwork}
                     layout={networkLayout}
                     sizeMetric={effectiveNetworkSize}

@@ -9,7 +9,8 @@ STANDALONE = REPO / "viz-pages"
 MAREY = HERE / "evidence/marey"
 sys.path.insert(0, str(REPO / "backend"))
 
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from functools import lru_cache
 from fastapi.staticfiles import StaticFiles
 from app.main import app as exhibit_app
 from fastapi import FastAPI, HTTPException
@@ -22,7 +23,7 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 @app.get("/", include_in_schema=False)
 def gallery():
-    return FileResponse(HERE / "index.html")
+    return FileResponse(HERE / "index.html", headers={"Cache-Control": "no-store"})
 
 
 @app.get("/gallery.css", include_in_schema=False)
@@ -59,7 +60,7 @@ def alluvial_copy():
 
 
 @app.get("/embedded/{chart}", include_in_schema=False)
-def embedded_standalone(chart: str):
+def embedded_standalone(chart: str, paper: bool = False):
     if chart == "storyline":
         index = STANDALONE / "mc1-storyline/index.html"
         trim = """<base href="/charts/storyline/">
@@ -69,7 +70,9 @@ def embedded_standalone(chart: str):
         trim = """<base href="/charts/alluvial/">
             <style>.alluvial-topbar :is(.alluvial-brand,.kpi-row) { display:none }
             .alluvial-app .alluvial-topbar { justify-content:flex-end; min-height:0 }
-            </style><script src="/alluvial-copy.js" defer></script>"""
+            </style>"""
+        if not paper:
+            trim += '<script src="/alluvial-copy.js?rev=home49" defer></script>'
     else:
         raise HTTPException(404, "图表不存在")
     return HTMLResponse(index.read_text(encoding="utf-8").replace("<head>", "<head>" + trim, 1).replace("</head>", '<link rel="stylesheet" href="/lab/theme.css?rev=atlas1"></head>', 1))
@@ -107,12 +110,20 @@ def signal_scene(scene: str):
     return scenes[scene]
 
 
-from investigation import bundle, sample
+from investigation import bundle, custom_runs, sample
 
 
 @app.get("/api/investigation")
-def lab_data():
-    return bundle()
+def lab_data(scope: str = "all"):
+    if scope not in ("all", "mc3"):
+        raise HTTPException(400, "Unsupported dataset")
+    return cached_data(scope)
+
+
+@lru_cache(maxsize=2)
+def cached_data(scope):
+    # Read only custom experiment files for MC3. Serialize each snapshot once.
+    return JSONResponse({"runs": custom_runs()} if scope == "mc3" else bundle())
 
 
 @app.get("/api/investigation/sample")

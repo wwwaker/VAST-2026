@@ -26,12 +26,7 @@ def metric(t):
 
 
 @lru_cache(maxsize=1)
-def bundle():
-    messages = []
-    for e in events('official_data/MC1'):
-        messages.append(dict(id=e['source_record_id'], t=e['timestamp'],
-                             channel=e['raw']['channel'], role=e['raw']['agent_label'], body=e['details']['content'],
-                             parent=e['details']['responding_to'], action=e['event_type']))
+def custom_runs():
     runs = json.loads((ROOT/'views/custom/views.json').read_text())['runs']
     grouped = defaultdict(list)
     for e in events('custom_dataset'):
@@ -40,6 +35,17 @@ def bundle():
         r['events'] = sorted(grouped[r['run_id']], key=lambda e:e['timestamp'])
         for k in ('event_ids','stages','source_label'):
             r.pop(k,None)
+    return runs
+
+
+@lru_cache(maxsize=1)
+def bundle():
+    messages = []
+    for e in events('official_data/MC1'):
+        messages.append(dict(id=e['source_record_id'], t=e['timestamp'],
+                             channel=e['raw']['channel'], role=e['raw']['agent_label'], body=e['details']['content'],
+                             parent=e['details']['responding_to'], action=e['event_type']))
+    runs = custom_runs()
     counts = defaultdict(lambda: defaultdict(lambda: [0]*5))
     dates, posts, filenames = set(), [], defaultdict(list)
     saidit, instructions = [], defaultdict(list)

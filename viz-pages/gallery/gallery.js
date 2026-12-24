@@ -1,5 +1,7 @@
 const paperMode = document.documentElement.lang === "en";
 const routes = {
+  "agent-heatmap": "/mc1.html?answer=agent-heatmap",
+  "agent-replies": "/mc1.html?answer=agent-replies",
   recurrence: "/lab/recurrence/",
   "file-origin": "/lab/mc2q2/?view=file-origin",
   "post-sequence": "/lab/mc2q2/?view=post-sequence",
@@ -100,6 +102,7 @@ const QUESTION_ICON = {
   MC3: ["network", "git", "layers", "shield", "activity"],
 };
 const CHART_ICON = {
+  "agent-heatmap": "grid", "agent-replies": "network",
   "file-origin": "file", "post-sequence": "clock", "post-flow": "layers",
   storyline: "route", alluvial: "layers", roles: "chart", chord: "network",
   "agent-network": "network", heatmap: "grid", petals: "flask", radar: "radar",
@@ -211,11 +214,50 @@ function updateReport() {
     })
     .join("");
 }
+// Decorative miniatures keep the start page independent of the datasets.
+function cover(i) {
+  const repeat = (n, draw) => Array.from({length:n}, (_, j) => draw(j)).join("");
+  const color = ["#209b8e","#4e86c6","#ed9860","#9482c7"];
+  const plots = [
+    () => repeat(6, j => {
+      const y = 23 + j * 22, end = 23 + [3,0,4,2,1,5][j] * 22;
+      return `<g stroke="${color[j%4]}"><path d="M5 ${y} H47 C100 ${y} 107 ${end} 162 ${end} H217" stroke-width="3"/><circle cx="47" cy="${y}" r="5"/><circle cx="162" cy="${end}" r="5"/></g>`;
+    }),
+    () => repeat(4, j => repeat(3, k => {
+      const y = 18 + 35*j + k*8, end = 16 + k*46 + 8*j;
+      return `<path d="M18 ${y} C98 ${y} 128 ${end} 204 ${end}" stroke="${color[j]}" stroke-width="7" opacity=".65"/>`;
+    })),
+    () => {
+      const pts=[[18,78],[82,28],[82,128],[149,52],[149,106],[207,78]];
+      return [[0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[3,5],[4,5]].map(([a,b])=>`<path d="M${pts[a]} L${pts[b]}" stroke="#89a9bb" stroke-width="2"/>`).join("")+
+        pts.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="12" stroke="${color[j%4]}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${color[j%4]}"/>`).join("");
+    },
+    () => repeat(4, j => repeat(6,k=>`<rect x="${14+j*51}" y="${17+k*22}" rx="2" width="${[41,29,36,25,41,32][(k+j)%6]}" height="12" fill="${color[k===4&&j>1?2:j%2]}" opacity="${[.32,.55,.84,.45,.95,.6][k]}"/>`))
+  ];
+  return `<svg aria-hidden="true" viewBox="0 0 222 156" fill="none">${plots[i]()}</svg>`;
+}
+function showStart() {
+  document.title = "AgentScope · VAST 2026";
+  document.body.classList.remove("reading");
+  for (const frame of frames.values()) frame.remove();
+  frames.clear();
+  const titles = paperMode ? ["TenantThread", "SaidIT", "Agent workflows", "AgentScope"] :
+    ["并购泄密", "异常发帖", "协作失效", "交互答卷"];
+  $("#entries").innerHTML = titles.map((title,i) => {
+    const c = investigations[i], q = c?.questions[0];
+    const href = c ? address(chartKey(q[3][0][0]),c,q) : "/MC3-Submission/AgentScope.html";
+    return `<a href="${href}"><div><strong>${c?.code || "MC3 HTML"}</strong><span>${title}</span></div>${cover(i)}<b aria-hidden="true">↗</b></a>`;
+  }).join("");
+}
 function show() {
   const params = new URLSearchParams(location.search);
   let k = params.get("chart");
   if (k === "delta") k = "radar";
   const active = investigations.find((c) => c.code === params.get("case"));
+  const home = !active && !k;
+  document.body.classList.toggle("home", home);
+  $("#start").hidden = !home;
+  if (home) return showStart();
   chart = Object.hasOwn(routes, k)
     ? k
     : chartKey((active || investigations[0]).questions[0][3][0][0]);
@@ -282,12 +324,23 @@ function show() {
     ? "/lab/references/?q=" + (qIndex + 1)
     : routes[chart] +
       (routes[chart].includes("?") ? "&" : "?") +
-      "rev=gallery44" + (paperMode ? "&paper=1" : "") +
+      "rev=home49" + (paperMode ? "&paper=1" : "") +
       (mode ? "&case=" + mode : "");
   external.href = paperMode && !reference ? address(chart, current, question) + "&style=paper&solo=1" : url;
   const linked = routes[chart].startsWith("/lab/mc3/") ? "mc3" : routes[chart].startsWith("/lab/mc2q2/") ? "q2" : "";
   const key = linked ? linked + "-workspace" : reference ? "konstanz-" + qIndex : chart;
   const revisit = frames.has(key);
+  // Keep only the active chart and one recent workspace. Hidden React trees,
+  // timers and SVG layouts otherwise accumulate across all 46 charts.
+  if (revisit) {
+    const frame = frames.get(key);
+    frames.delete(key);
+    frames.set(key, frame);
+  } else if (frames.size >= 2) {
+    const oldest = frames.keys().next().value;
+    frames.get(oldest).remove();
+    frames.delete(oldest);
+  }
   if (!revisit) {
     const f = document.createElement("iframe");
     f.addEventListener("load", () => {

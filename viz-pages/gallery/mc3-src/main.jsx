@@ -530,7 +530,7 @@ function App({ runs, groups }) {
     </ConfigProvider>
   );
 }
-fetch("/api/investigation")
+fetch("/api/investigation?scope=mc3")
   .then((res) => {
     if (!res.ok) throw Error("HTTP " + res.status);
     return res.json();

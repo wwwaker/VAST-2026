@@ -1355,13 +1355,16 @@ async function loadInvestigation() {
   loading = true;
   main.textContent = "正在读取调查数据…";
   try {
-    const request = (host.investigationData ??= fetch("/api/investigation", {
+    const custom = ["align", "metro", "conflict", "system", "run-frequency", "decision-evidence", "run-evidence"].includes(id);
+    const cacheKey = custom ? "mc3Data" : "investigationData";
+    const url = custom ? "/api/investigation?scope=mc3" : "/api/investigation";
+    const request = (host[cacheKey] ??= fetch(url, {
       cache: "no-store",
       signal: AbortSignal.timeout?.(30000),
     }).then(async (response) => {
       if (!response.ok) throw Error("HTTP " + response.status);
       const result = await response.json();
-      if (!result.runs?.length || !result.hours || !result.messages?.length)
+      if (!result.runs?.length || (!custom && (!result.hours || !result.messages?.length)))
         throw Error("调查数据不完整");
       return result;
     }));
@@ -1369,12 +1372,12 @@ async function loadInvestigation() {
       data = await request;
     } catch (error) {
       // Evict only this failed request. Other tabs may already be retrying.
-      if (host.investigationData === request) delete host.investigationData;
+      if (host[cacheKey] === request) delete host[cacheKey];
       throw error;
     }
     runs = data.runs;
     groups = [...new Set(runs.map(key))];
-    agentNames = Object.keys(data.hours).sort();
+    agentNames = Object.keys(data.hours || {}).sort();
     S = contextualize(docState());
     render();
   } catch (error) {

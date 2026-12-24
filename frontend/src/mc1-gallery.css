@@ -8,7 +8,7 @@ body,
   width: 100%;
   padding: 12px 16px 48px;
 }
-.app .heatmap-section {
+.app .heatmap-section.filters-hidden {
   display: block;
 }
 @media (max-width: 850px) {
@@ -65,4 +65,60 @@ body,
 }
 .answer-note button {
   white-space: nowrap;
+}
+
+/* Keep the native heatmap scale and the network on the same light surface. */
+html[data-theme="light"] :is(body, #root, .app, .net-svg, .network-card, .heatmap-card, .answer-note) {
+  background: white;
+  color: #233f53;
+}
+html[data-theme="light"] .net-grid { display: none; }
+html[data-theme="light"] .net-edge-lbl rect { fill: white; }
+html[data-theme="light"] .answer-channels { color: #233f53; }
+
+.app .request-status:empty { display: none; }
+.app .answer-note:has(+ .global-controls) {
+  float: right;
+  padding: 7px 10px;
+  border: 0;
+  margin: 0 0 0 8px;
+}
+.app .global-controls { padding: 6px 10px; margin-bottom: 8px; }
+.app .timeline-bar { clear: both; }
+html[data-theme="light"] .timeline-bar { box-shadow: none; }
+.app .heatmap-grid { min-width: 100%; }
+@media (max-width: 850px) {
+  .app .heatmap-card, .app .network-card { padding: 8px; }
+  .app .heatmap-grid { gap: 2px; }
+  .app .agent-label { padding: 0 3px; font-size: 11px; }
+  .app .bucket-head { padding-inline: 1px; }
+}
+
+html[data-theme="light"] .net-svg {
+  border-color: #dae6eb;
+}
+html[data-theme="light"] .net-node .n-circle {
+  fill: #fff !important;
+  stroke-opacity: 1;
+}
+html[data-theme="light"] .net-node:is(:hover, .selected) .n-circle {
+  stroke: #218679;
+  stroke-width: 2;
+}
+html[data-theme="light"] .net-node .n-badge-rect {
+  fill: #d5eeea;
+}
+html[data-theme="light"] .net-node :is(.n-bc-rect, .n-hr-rect, .n-rank-bg) {
+  fill: #f4f8fb;
+  stroke: #cedde6;
+}
+html[data-theme="light"] .net-node .n-silent-rect {
+  fill: #fff3eb;
+  stroke: #efbd9d;
+}
+html[data-theme="light"] .net-node .n-silent-txt {
+  fill: #9d491d !important;
+}
+html[data-theme="light"] .net-node .n-badge-txt {
+  fill: #145e56 !important;
 }

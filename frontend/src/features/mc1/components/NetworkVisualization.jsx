@@ -147,6 +147,7 @@ export default function NetworkVisualization({
   sizeMetric = "messages",
   edgeMetric = "weight",
   colorBySentiment = false,
+  paper = false,
   selectedNode,
   onSelectNode,
   selectedEdge,
@@ -461,14 +462,13 @@ export default function NetworkVisualization({
     const isSentiment = colorBySentiment;
 
     // 静默节点保留空心样式；其他节点统一使用灰色边框与浅色填充。
-    const nodeFill = (d) =>
-      d.silent
-        ? "light-dark(#161d2b, var(--surface-neutral))"
-        : isSentiment
-          ? sentimentColor(d.bert_sentiment_score)
-          : NODE_FILL;
+    const nodeFill = (d) => {
+      if (paper) return "#ffffff";
+      if (d.silent) return "light-dark(#fff, var(--surface-neutral))";
+      return isSentiment ? sentimentColor(d.bert_sentiment_score) : NODE_FILL;
+    };
 
-    const nodeStroke = () => NODE_COLOR;
+    const nodeStroke = () => paper ? "#a7d5ce" : NODE_COLOR;
 
     const abbrColor = (d) =>
       d.silent
@@ -501,7 +501,9 @@ export default function NetworkVisualization({
       .attr("stroke-opacity", 0.18)
       .attr("stroke-dasharray", "4 3");
     nodeEnter.append("circle").attr("class", "n-glow").attr("fill-opacity", 0.09);
-    nodeEnter.append("circle").attr("class", "n-circle").attr("stroke-width", 2.5);
+    nodeEnter.append("circle").attr("class", "n-circle")
+      .attr("fill", nodeFill)
+      .attr("stroke-width", paper ? 1.2 : 2.5);
     nodeEnter.append("circle").attr("class", "n-inner").attr("fill-opacity", 0.18);
     nodeEnter
       .append("text")
@@ -626,6 +628,11 @@ export default function NetworkVisualization({
       .attr("fill", "light-dark(#dbe7f5, var(--text-readable))")
       .attr("pointer-events", "none");
 
+    // A single white disk in paper mode, including unanswered mentions.
+    // Their count is still shown by the warning badge.
+    if (paper) {
+      nodeEnter.selectAll(".n-ring,.n-glow,.n-inner,.n-icon-bg,.n-silent-ring").remove();
+    }
     const nodeSel = nodeEnter.merge(nodeData);
 
     nodeSel.classed("silent", (d) => d.has_unanswered_mentions);
@@ -650,9 +657,8 @@ export default function NetworkVisualization({
       .style("display", (d) => (d.silent ? "none" : null));
     nodeSel
       .select(".n-circle")
-      .attr("stroke", nodeStroke)
-      .transition()
-      .duration(DUR)
+      .attr("stroke", (d) => paper && isSentiment && !d.silent
+        ? sentimentColor(d.bert_sentiment_score) : nodeStroke())
       .attr("fill", nodeFill);
     nodeSel
       .select(".n-inner")
@@ -670,7 +676,7 @@ export default function NetworkVisualization({
       .style("display", (d) => (hasIcon(d) ? null : "none"))
       .attr("href", (d) => AGENT_ICONS[d.id]?.uri || null)
 
-      .attr("opacity", (d) => (d.silent ? 0.55 : 1));
+      .attr("opacity", (d) => (d.silent && !paper ? 0.55 : 1));
     nodeSel
       .select(".n-icon-bg")
       .style("display", (d) => (hasIcon(d) && (isSentiment || d.silent) ? null : "none"));
@@ -976,6 +982,7 @@ export default function NetworkVisualization({
     sizeMetric,
     edgeMetric,
     colorBySentiment,
+    paper,
     onSelectNode,
     onSelectEdge,
     followingHeatmapSort,
@@ -1041,7 +1048,7 @@ export default function NetworkVisualization({
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
-        className="net-svg"
+        className={colorBySentiment ? "net-svg net-sentiment" : "net-svg"}
       />
       <div
         ref={tooltipRef}

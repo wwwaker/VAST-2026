@@ -11,8 +11,11 @@ const labels = new Map([
   ['显式引用发布', '引用文件的帖子'],
 ]);
 const counts = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:1});
-function updateLabels() {
-  for (const node of document.querySelectorAll('.lens-switch button, .alluvial-svg text')) {
+const selector = '.lens-switch button, .alluvial-svg text';
+function updateLabels(root) {
+  if (root.nodeType === Node.TEXT_NODE) root = root.parentElement;
+  if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
+  for (const node of root.matches(selector) ? [root] : root.querySelectorAll(selector)) {
     const before = node.textContent.trim();
     let after = labels.get(before) ?? before;
     if (useChineseUnits && /^\d{2,3}(,\d{3})+$/.test(after)) {
@@ -23,6 +26,11 @@ function updateLabels() {
     }
   }
 }
-const copyObserver = new MutationObserver(updateLabels);
+const copyObserver = new MutationObserver(records => {
+  for (const record of records) {
+    if (record.type === "characterData") updateLabels(record.target);
+    else for (const node of record.addedNodes) updateLabels(node);
+  }
+});
 copyObserver.observe(document.getElementById('root'),{childList:true,subtree:true,characterData:true});
-updateLabels();
+updateLabels(document.getElementById("root"));
